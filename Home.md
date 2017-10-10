@@ -6,6 +6,8 @@
 
 Shopkeepers is a bukkit plugin for creating custom villager shops.
 
+***
+
 ### Installation
 
 1. Download the latest release version of Shopkeepers here: https://dev.bukkit.org/projects/shopkeepers/files  
@@ -21,6 +23,8 @@ Shopkeepers is a bukkit plugin for creating custom villager shops.
 
 6. Check your server log for issues, verify that everything works.
 
+***
+
 ### Updating
 
 Most updates to newer versions of Shopkeepers can be done by simply stopping the server, exchanging the Shopkeepers.jar and starting the server again.  
@@ -31,6 +35,8 @@ However, to prevent issues you should always follow these steps nevertheless:
 2. To prevent data loss backup the shopkeeper plugin folder prior to updating.
 
 3. Sometimes the default config settings get changed, new settings added or previous settings removed. Check the changelogs for any manual config updates you might have to perform. If you run into issues it might make sense to remove your config file and let the plugin regenertate the default one on the next start.
+
+***
 
 ### Directory structure
 
