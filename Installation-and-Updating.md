@@ -18,7 +18,7 @@
 Most updates to newer versions of Shopkeepers can be done by simply stopping the server, exchanging the Shopkeepers.jar and starting the server again.  
 However, to prevent issues you should always follow these steps nevertheless:
 
-1. Read the changelogs for **all** updates since your currently installed version. Sometimes potential updating issues get noted there.
+1. Read the changelogs for **all** updates since your currently installed version. Sometimes potential updating issues get noted there. And if you are updating from a very old version, you might first have to update to a version in-between in case the latest version does no longer support migration from your currently installed version.
 
 2. Backup the shopkeeper plugin folder prior to updating to prevent data loss.
 
