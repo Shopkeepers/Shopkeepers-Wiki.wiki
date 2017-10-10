@@ -4,7 +4,7 @@
 
 ### About
 
-Shopkeepers is a bukkit plugin for creating custom villager shops.
+Shopkeepers is a bukkit plugin for creating custom villager shops in minecraft.
 
 ***
 
@@ -48,6 +48,6 @@ The whole directory structure looks like this:
 ../plugins/ # The server's plugins folder
     +--Shopkeepers/ # Base directory for the plugin
         |-- config.yml # The configuration and messages
-        |-- save.yml # The saved shopkeeper data (shops, trades, ..), not meant for manual modification
-        |-- # optionally more language files, which can be referenced inside the config
+        |-- save.yml # The saved shopkeeper data (shops, trades, ..)
+        |-- # additional language files (optional)
 ```
