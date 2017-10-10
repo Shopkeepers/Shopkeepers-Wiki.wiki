@@ -20,7 +20,7 @@ However, to prevent issues you should always follow these steps nevertheless:
 
 1. Read the changelogs for **all** updates since your currently installed version. Sometimes potential updating issues get noted there.
 
-2. To prevent data loss backup the shopkeeper plugin folder prior to updating.
+2. Backup the shopkeeper plugin folder prior to updating to prevent data loss.
 
 3. Sometimes the default config settings get changed, new settings added or previous settings removed. Check the changelogs for any manual config updates you might have to perform. If you run into issues it might make sense to remove your config file and let the plugin regenertate the default one on the next start.
 
