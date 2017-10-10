@@ -33,7 +33,7 @@ The whole directory structure looks like this:
 ```ruby
 ../plugins/ # The server's plugins folder
     +--Shopkeepers/ # Base directory for the plugin
-        |-- config.yml # The configuration and messages
-        |-- save.yml # The saved shopkeeper data (shops, trades, ..)
-        |-- # additional language files (optional)
+        |-- config.yml # Configuration and messages
+        |-- save.yml # Saved shopkeeper data (shops, trades, ..)
+        |-- # Additional language files (optional)
 ```
