@@ -18,11 +18,11 @@
 Most updates to newer versions of Shopkeepers can be done by simply stopping the server, exchanging the Shopkeepers.jar and starting the server again.  
 However, to prevent issues you should always follow these steps nevertheless:
 
-1. Read the changelogs for **all** updates since your currently installed version. Sometimes potential updating issues get noted there. And if you are updating from a very old version, you might first have to update to a version in-between in case the latest version does no longer support migration from your currently installed version.
+1. Read the **changelogs** for **all** updates since your currently installed version. Sometimes those contain notes about potential issues and migration instructions. If you are updating from a very old version, you might even have to first update to a version in-between in case the latest version does no longer support migration from your currently installed version.
 
-2. Backup the shopkeeper plugin folder prior to updating to prevent data loss.
+2. **Backup** the shopkeeper plugin folder prior to updating to prevent data loss.
 
-3. Sometimes the default config settings get changed, new settings added or previous settings removed. Check the changelogs for any manual config updates you might have to perform. If you run into issues it might make sense to remove your config file and let the plugin regenertate the default one on the next start.
+3. Sometimes the default config settings get changed, new settings get added or previous settings get removed. Check the changelogs for any **config migrations** you might have to manually perform. If you run into issues it might make sense to remove your config file, let the plugin regenertate the default one on the next start, and then reapply your changes to the default config.
 
 ## Directory structure
 
