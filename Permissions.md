@@ -2,7 +2,7 @@
 
 An always up-to-date list of all **static** permission nodes, their defaults and their child-permissions can also be found in the [[plugin.yml|https://github.com/blablubbabc/Shopkeepers/blob/master/src/main/resources/plugin.yml]] of the plugin.
 
-Permission &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | Default | Description
+Permission | Default | Description
 --- | --- | ---
 shopkeeper.* | op-only | Includes all other permissions.
 shopkeeper.debug | op-only | Access to the debug command.
