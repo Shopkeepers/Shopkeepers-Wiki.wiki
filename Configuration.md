@@ -57,9 +57,10 @@ Option | Default | Description
 `show-nameplates` | `true` | Whether to show nameplates of entity shops.
 `always-show-nameplates` | `false` | Whether to always show nameplates. If this is `false`, nameplates will only be shown when looking at the shopkeeper. This might no longer work since MC 1.8.
 `nameplate-prefix` | `&a` | The prefix for nameplates (to help distinguish them from players).
-`name-regex` | `[A-Za-z0-9 ]{3,25}
-` | A regular expression used to validate shopkeeper names. See below for more info.
+`name-regex` | `[A-Za-z0-9 ]{3,25}` | A regular expression used to validate shopkeeper names. See below for more info.
+
 ### Name Regex
+
 This option will accept any regular expression. For detailed information on the regular expression format see the [[java documentation|http://docs.oracle.com/javase/9/docs/api/java/util/regex/Pattern.html]]. If you don't know regular expressions, here are a few examples:
 
 Regex | Description
