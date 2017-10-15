@@ -4,7 +4,7 @@ Permission | Default | Description
 --- | --- | ---
 `shopkeeper.*` | op | Includes all other permissions.
 `shopkeeper.debug` | op | Access to the debug command.
-`shopkeeper.bypass` | op | Allows bypassing certain restrictions. Modify and transfer player's shops you do not own.
+`shopkeeper.bypass` | op | Allows bypassing certain restrictions. Modify and transfer player shops of others.
 `shopkeeper.reload` | op | Access to the reload command.
 `shopkeeper.list.own` | everyone | List the own player shops via command.
 `shopkeeper.list.others` | op | List the shops of other players via command.
