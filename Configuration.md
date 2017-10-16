@@ -49,11 +49,12 @@ Option | Default | Description
 `require-chest-recently-placed` | `true` | Whether the selected chest must be recently placed by the player attempting to create the shopkeeper.
 `simulate-right-click-on-command` | `true` | This enables compatibility with other plugins that might restrict chest access.
 
-### Shop Types
+### Shop (Object) Types
 
 Option | Default | Description
 --- | --- | ---
-`enabled-living-shops` | (see [the default config](https://github.com/blablubbabc/Shopkeepers/blob/master/src/main/resources/config.yml)) | A list of mob types which can be used for shopkeepers. Adding new mob types to the defaults here is unsupported, as some mob types might not properly work and can cause all kinds of issues.	 
+`enabled-living-shops` | (see [the default config](https://github.com/blablubbabc/Shopkeepers/blob/master/src/main/resources/config.yml)) | A list of mob types which can be used for shopkeepers. Adding new mob types to the defaults here is unsupported, as some mob types might not properly work and can cause all kinds of issues.
+`enable-citizen-shops` | `false` | Whether to allow citizen (npc) shops. Requires the plugin [Citizens](https://www.spigotmc.org/resources/citizens.13811/).
 `enable-sign-shops` | `true` | Whether to allow sign shops.
 `sign-shop-first-line` | `[SHOP]` | The first line of a sign shop.
 `show-nameplates` | `true` | Whether to show nameplates of entity shops.
