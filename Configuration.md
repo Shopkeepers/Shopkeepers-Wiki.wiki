@@ -1,3 +1,5 @@
+Usually the default config should already come with sane default values to let Shopkeepers work right out the box after installation. If you want to make adjustments, this page should contain all the information you need for that. If you run into issues with your customized configuration, try if the issue persists when using the default configuration.
+
 An always up-to-date version of the default configuration file can also be found [[here | https://github.com/blablubbabc/Shopkeepers/blob/master/src/main/resources/config.yml]].
 
 ### General
