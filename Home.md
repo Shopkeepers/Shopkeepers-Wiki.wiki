@@ -21,3 +21,17 @@ Maven repository for dev builds (snapshots): http://nexus3.cube-nation.de/reposi
 The sidebar of this wiki should guide you pretty well through the various topics.  
 You can start by checking out the [[installation|Installation and Updating]] and [[configuration|Configuration]] instructions. Once Shopkeepers is running, you can start [[creating shops|Creating Shops]]!  
 If you are having issues or further questions, checkout the [[FAQ|Frequently-Asked-Questions]].
+
+### Donations
+
+If you like this plugin, consider supporting its developers by making a donation:
+* To [blablubbabc](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=73PE9W48NC982&return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&cancel_return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (current maintainer)
+* To [nisovin](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=E5CTCAS2ZV966&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (former author)
+
+Thanks in advance!
+
+### Want to help? Looking for a documenter!
+
+Hey! I am looking for someone who would be willing to actively get involved in the project.  
+Currently that would mostly mean helping me with keeping the documentation (this wiki) up-to-date / improving it, but if you have ideas on how you can contribute to the project beyond that, let me know!  
+If you are interested, feel free to contact me via PM on [dev.bukkit.org](https://dev.bukkit.org/members/blablubbabc), the [spigot forums](https://www.spigotmc.org/members/blablubbabc.1442/), or via [E-Mail](mailto:dev@blablubbabc.de).
