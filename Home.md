@@ -15,3 +15,9 @@ Shopkeepers is a Bukkit plugin which allows you to set up custom villager shopke
 
 Maven repository for releases: http://nexus3.cube-nation.de/repository/releases/  
 Maven repository for dev builds (snapshots): http://nexus3.cube-nation.de/repository/snapshots/  
+
+### Getting started
+
+The sidebar of this wiki should guide you pretty well through the various topics.  
+You can start by checking out the [[installation|Installation and Updating]] and [[configuration|Configuration]] instructions. Once Shopkeepers is running, you can start [[creating shops|Creating Shops]]!  
+If you are having issues or further questions, checkout the [[FAQ|Frequently-Asked-Questions]].
