@@ -1,6 +1,6 @@
 #### [[Home]]
 
-#### [[Installation & Updating]]
+#### [[Installation & Updating|Installation and Updating]]
 
 #### [[Configuration]]
 
