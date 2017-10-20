@@ -1,6 +1,6 @@
 There is **experimental support** for shopkeepers using Citizens NPCs as object type (disabled by default, see the [[Configuration]]). This feature requires the plugin [Citizens](https://www.spigotmc.org/resources/citizens.13811/).
 
-This allows creating shops which the Shopkeepers plugin doesn't support by itself, because doing so would drastically increase the work for maintaining the plugin. Examples are player NPCs and various mob types. Also Citizens NPCs come with additional features like custom behavior (talking, walking, etc.).
+This allows using shop entities which the Shopkeepers plugin doesn't support by itself, because doing so would drastically increase the work for maintaining the plugin. Examples are player NPCs and various mob types. Also Citizens NPCs come with additional features like custom behavior (talking, walking, etc.).
 
 The permission needed to create citizens shops is `shopkeeper.citizen`.
 
