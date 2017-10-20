@@ -19,10 +19,10 @@ Additionally, each object type can be globally disabled in the config. See the [
 
 ### Available mob types
 
-You can theoretically try to use any mob type as shopkeeper entity. However, not all mob types will actually properly work: While some might only show some weird but harmless behavior, others might cause more serious issues to your server or save-data.
+You can theoretically try to use any mob type as shopkeeper entity. **However**, not all mob types will actually properly work: While some might only show some weird but harmless behavior, others might cause more serious issues to your server or save-data.
 
 Therefore, only a small tested subset of the available mob types are currently enabled by default.  
-If you want to try out (on your own risk) if another mob type works as shopkeeper entity, you will have to manually enable it in the [[config|Configuration]]. You can find a list of all available entity type names in [Spigot's documentation](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (Note: This list contains the names of all entity types the server knows about, not only living entities / mobs).
+If you want to try out (**on your own risk**) if another mob type works as shopkeeper entity, you will have to manually enable it in the [[config|Configuration]]. You can find a list of all available entity type names in [Spigot's documentation](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (Note: This list contains the names of all entity types the server knows about, not only living entities / mobs).
 
 Also each of those enabled mob types can only be used if the player has the needed permission node: `shopkeeper.entity.<mobtype>` (or `shopkeeper.entity.*` for access to all enabled mob types). Example: `shopkeeper.entity.villager`  
 By default players are only able to create villager, witch or creeper shops (if those are not disabled).
