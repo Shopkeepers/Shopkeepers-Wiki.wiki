@@ -28,7 +28,7 @@ If you like this plugin, consider supporting its developers by making a donation
 * To [blablubbabc](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=73PE9W48NC982&return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&cancel_return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (current maintainer)
 * To [nisovin](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=E5CTCAS2ZV966&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (former author)
 
-Thanks in advance!
+Thanks!
 
 ### Want to help? Looking for a documenter!
 
