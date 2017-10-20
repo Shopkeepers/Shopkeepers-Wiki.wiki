@@ -49,7 +49,7 @@ I've actually put a bit of thought into this. You can [[read my opinions here|Cr
 
 #### I am a plugin developer: How can I check if a given entity is a shopkeeper?
 
-Every shopkeeper entity should be tagged with the `shopkeeper` metadata, so you can check for that.
+Every shopkeeper entity should be tagged with the `'shopkeeper'` metadata, so you can check for that.
 
 #### Can I see the source code?
 
