@@ -39,7 +39,7 @@ Admin shops have infinite supplies and can trade any items you want them to trad
 
 To create an admin shop, just use the command **/shopkeeper [object type]** while looking at a (non-chest) block. A shopkeeper will be spawned at the block you are looking at.
 
-For editing the shop and setting up trades see [[Setup: Admin Shops]].
+For editing the shop and setting up trades see [[Admin Shop Setup]].
 
 ## Player shops
 
@@ -52,4 +52,29 @@ Then, right click on a chest to select it, and then right click on another block
 You can also create player shops by using the **/shopkeeper [shop type] [object type]** command while looking at a chest, but this will make the shopkeeper stand on top of the chest.  
 [shop type] and [object type] are optional. If not specified, then either your current selection (the one you made via right clicking with the shop-creation item in hand), or the default will be used.
 
-For editing the shop and setting up trades see [[Setup: Player Shops]].
+For editing the shop and setting up trades see [[Player Shop Setup]].
+
+## Shop setup
+
+Once you have created your shop (admin or player), you can specify the trades and customize it further. This section describes the available setup options common to most shop types.
+
+### Opening the "Editor Window"
+
+By right-clicking on the shopkeeper while sneaking, you can open the shop's "Editor Window". This will look like a regular chest inventory, but it has a couple of special icons. Those represent buttons you can click to perform certain actions on the shopkeeper.
+
+Example of the (empty) admin shop editor window:  
+[[images/setup/admin-shop-editor-empty.png]]
+
+### Renaming the shop
+
+To set the shop's name, click the name tag and then type the new name into the chat.
+
+The new name gets verified using a regular expression specified in the [[config|Configuration]]. This regular expression specifies the allowed characters, as well as the allowed minimum and maximum length of the name.  
+
+### Changing the object variant
+
+Some shop object types provide multiple variants you can select from inside the editor window. For example, for a villager shopkeeper you can cycle through the villager professions by clicking on the wool block.
+
+### Deleting the shop
+
+If you want to delete the shopkeeper, you can click on the bone in the bottom-right corner. Be careful, there is no undo!
