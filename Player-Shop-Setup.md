@@ -1,10 +1,8 @@
-### Opening the "Editor Window"
+This page describes setup and editing procedures specific to the different types of player shops. For information about editing shops in general, see [[Editing Shops]].
 
-By right-clicking on the shopkeeper while sneaking, you can open the shop's "Editor Window". This will look like a regular chest inventory, but it has a couple of special icons. Those represent buttons you can click to perform certain actions on the shopkeeper.
+## Setting up trades
 
-### Setting up trades
-
-This will setup a player shop **selling** items:
+To start, we will setup a player shop **selling** items:
 
 First, the player will need to place items they wish to sell in the chest. In order to sell written books you must use the special book shopkeeper (in this case, you must put the written books you want to sell in the chest, then stock it with book & quill items).
 
@@ -23,15 +21,3 @@ For the special **buying** shopkeepers, you must place at least one of each type
 You can specify the **currency items** used for the selling and buying player shops in the [[configuration|Configuration]].
 
 **Trading** shopkeepers can trade basically any items you want. However, their setup is slightly more difficulty. Mouro001 created a small tutorial about it here: [[https://imgur.com/82NnbPU]]
-
-### Renaming the shop
-
-To set the shop's name, click the name tag and then type the new name into the chat.
-
-### Changing the object variant
-
-Some shop object types provide multiple variants you can select from inside the editor window. For example, for a villager shopkeeper you can cycle through the villager professions by clicking on the wool block.
-
-### Deleting the shop
-
-If you want to delete the shopkeeper, you can click on the bone in the bottom-right corner. Be careful, there is no undo!
