@@ -33,7 +33,9 @@ Every shopkeeper entity's AI will be overwritten so it doesn't wander away and i
 
 If you want to use other entity types you might want to try out Shopkeeper's integration with the Citizens plugin! You can find more information about that [[here|Citizen Shopkeepers]].
 
-## Admin shops
+## Shop creation
+
+### Admin shops
 
 Admin shops have infinite supplies and can trade any items you want them to trade.
 
@@ -41,7 +43,7 @@ To create an admin shop, just use the command **/shopkeeper [object type]** whil
 
 For editing the shop and setting up trades see below.
 
-## Player shops
+### Player shops
 
 Player shops pull their supply from a chest.
 
@@ -81,4 +83,4 @@ If you want to delete the shopkeeper, you can click on the bone in the bottom-ri
 
 ### Setting up the trades
 
-The setup of trades differ between the different shop types. See [[Admin Shop Setup]] and [[Player Shop Setup]].
+The setup of trades is different for each shop type. See [[Admin Shop Setup]] and [[Player Shop Setup]].
