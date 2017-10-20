@@ -10,8 +10,8 @@
 
 #### [[Creating Shops]]
 
-* [[Trades Setup: Admin Shops|Setting-up-Trades-(Admin-Shops)]]
-* [[Trades Setup: Player Shops|Setting-up-Trades-(Player-Shops)]]
+* [[Setup: Admin Shops]]
+* [[Setup: Player Shops]]
 * [[Citizen Shopkeepers]]
 
 #### [[Frequently Asked Questions]]
