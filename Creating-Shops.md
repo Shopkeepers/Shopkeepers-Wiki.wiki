@@ -39,7 +39,7 @@ Admin shops have infinite supplies and can trade any items you want them to trad
 
 To create an admin shop, just use the command **/shopkeeper [object type]** while looking at a (non-chest) block. A shopkeeper will be spawned at the block you are looking at.
 
-For editing the shop and setting up trades see [[Admin Shop Setup]].
+For editing the shop and setting up trades see below.
 
 ## Player shops
 
@@ -52,7 +52,7 @@ Then, right click on a chest to select it, and then right click on another block
 You can also create player shops by using the **/shopkeeper [shop type] [object type]** command while looking at a chest, but this will make the shopkeeper stand on top of the chest.  
 [shop type] and [object type] are optional. If not specified, then either your current selection (the one you made via right clicking with the shop-creation item in hand), or the default will be used.
 
-For editing the shop and setting up trades see [[Player Shop Setup]].
+For editing the shop and setting up trades see below.
 
 ## Shop setup
 
@@ -78,3 +78,7 @@ Some shop object types provide multiple variants you can select from inside the 
 ### Deleting the shop
 
 If you want to delete the shopkeeper, you can click on the bone in the bottom-right corner. Be careful, there is no undo!
+
+### Setting up the trades
+
+The setup of trades differ between the different shop types. See [[Admin Shop Setup]] and [[Player Shop Setup]].
