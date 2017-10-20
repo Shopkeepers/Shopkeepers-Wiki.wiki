@@ -2,11 +2,8 @@
 
 #### [[Installation & Updating|Installation and Updating]]
 
-#### [[Configuration]]
-
-#### [[Commands]]
-
-#### [[Permissions]]
+* [[Configuration]]
+* [[Permissions]]
 
 #### [[Creating Shops]]
 
@@ -14,6 +11,8 @@
 * [[Admin Shop Setup]]
 * [[Player Shop Setup]]
 * [[Citizen Shopkeepers]]
+
+#### [[Commands]]
 
 #### [[Frequently Asked Questions]]
 
