@@ -1,1 +1,34 @@
-todo
+Usually commands are not needed to create or setup shops. Most of the listed commands are therefore only useful for admins.
+
+### Help
+
+Using the **/shopkeepers help** command will display the available commands. Commands for which a player doesn't have the needed permission get filtered out.
+
+### Reload
+
+You can use the **/shopkeepers reload** command to reload the plugin. This will save any changes and reload the config file.
+
+### Debug
+
+Use **/shopkeepers debug** to toggle debug mode. This allows you to see sometimes useful information in the console.
+Also there is a **/shopkeepers checkitem** command, which prints debug information about the item in hand, and the item in the next slot.
+
+### List
+
+Use **/shopkeeper list [player|admin] [page]** to list the players own shops (if no player / 'admin' is specified), the shops of a specified player or all admin shops. The shops are divided into pages.
+
+### Remove
+
+Use **/shopkeeper remove [player|all|admin]** to remove the players own shops (if no player/'admin' is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **/shopkeeper confirm**.
+
+### Transfer
+
+Use **/shopkeepers transfer** playername to transfer ownership of a shopkeeper to another player. You must use this command while looking at a chest owned by a shopkeeper.
+
+### Trading permission
+
+Use **/shopkeepers setTradePerm <shop-id> <tradePerm|-|?>** to set, remove (-) or display (?) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required when a player tries to trade with the affected shopkeeper, additionally to the general trade permission.
+
+### Hire
+
+Use **/shopkeepers setforhire** to set a player shopkeeper for hire. Hold the hire cost in your hand, and look at a chest owned by a shopkeeper when you use this command. This will allow another player to pay the hire cost and gain ownership of that shopkeeper.
