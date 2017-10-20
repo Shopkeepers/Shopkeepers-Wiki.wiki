@@ -19,6 +19,7 @@ Additionally, each object type can be globally disabled in the config. See the [
 
 Every shopkeeper entity's AI will be overwritten so it doesn't wander away and is invulnerable to damage. It will also teleport back to its spawn location after a few seconds if it gets bumped out of place.
 
+You can find more specific information about the Citizens shopkeepers [[here|Citizen Shopkeepers]].
 
 ## Admin shops
 
