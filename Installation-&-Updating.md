@@ -11,7 +11,11 @@ Other **CraftBukkit or Spigot derivatives/forks** _might_ work, but are not offi
 
 4. Check your server log for issues, and verify that everything works.
 
-5. Shopkeepers will create a config.yml file inside the Shopkeepers folder. There are several configuration options you can customize. See the [[Configuration Page|Configuration]] for more information.
+After successful installation you might have to perform some additional setup:
+* Shopkeepers will create a `config.yml` file inside the Shopkeepers folder. There are several configuration options you can customize. See the [[Configuration Page|Configuration]] for more information.
+* If you are using a permissions plugin, you might want to assign your players and admins the permission nodes they need. See the [[Permissions Page|Permissions]] for more information.
+* Once everything is setup you can start [[creating shops|Creating Shops]]!
+* In case you run into issues (or have further questions), check out the [[FAQ|Frequently Asked Questions]].
 
 ## Directory structure
 
