@@ -29,7 +29,8 @@ No, sorry. The trade interface is really designed for item trades only. For exam
 
 #### How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?
 
-You could first try if it works when you enable the setting `bypass-spawn-blocking` in the shopkeeper config. If that doesn't work you will have to search for a setting in the other plugin which allows disabling this spawn blocking. WorldGuard for example has a [configuration option](http://wiki.sk89q.com/wiki/WorldGuard/Configuration/Bukkit) to specify which mob types it blocks from spawning. The option is under mobs, called `block-creature-spawn`. If it is empty, you will need to add in all of the creature types you wish to block, making sure you leave out Villager. Another option is to set WorldGuard's `block-plugin-spawning` option (also under mobs) to `false`, but this may have other side effects.
+You could first try if it works when you enable the setting `bypass-spawn-blocking` in the shopkeeper config. If that doesn't work you will have to search for a setting in the other plugin which allows disabling this spawn blocking.  
+WorldGuard for example has a [configuration option](http://wiki.sk89q.com/wiki/WorldGuard/Configuration/Bukkit) to specify which mob types it blocks from spawning. The option is under mobs, called `block-creature-spawn`. If it is empty, you will need to add in all of the creature types you wish to block, making sure you leave out Villager. Another option is to set WorldGuard's `block-plugin-spawning` option (also under mobs) to `false`, but this may have other side effects.
 
 #### Can I have more than eight trades on a shopkeeper?
 
