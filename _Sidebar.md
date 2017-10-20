@@ -1,6 +1,6 @@
 #### [[Home]]
 
-#### [[Installation & Updating|Installation and Updating]]
+#### [[Installation & Updating]]
 
 #### [[Configuration]]
 
@@ -12,3 +12,8 @@
 
 * [[Trades Setup: Admin Shops|Setting-up-Trades-(Admin-Shops)]]
 * [[Trades Setup: Player Shops|Setting-up-Trades-(Player-Shops)]]
+* [[Citizen Shopkeepers]]
+
+#### [[Frequently Asked Questions]]
+
+#### [[Creating an Economy]]
