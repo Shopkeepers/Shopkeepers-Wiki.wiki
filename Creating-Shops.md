@@ -5,7 +5,7 @@ And Shopkeepers supports a wide range of object types, which represent the shop 
 
 The default available **admin shop types** are: only **admin** currently.  
 The default available **player shop types** are: **normal** (alias **sell**), **buy**, **trade**, **book**.  
-Each shop type comes with slightly different setup for specifying their trades.
+Each shop type comes with slightly different setup for specifying the trades.
 
 For each shop type there is a permission node a player needs to have in order to create shops of that type. See the [[Permissions Page|Permissions]].
 
@@ -17,15 +17,29 @@ The default available object types are: **sign**, **citizen** (alias **npc**), o
 For each object type there is a permission node a player needs to have in order to create shops with that object type. See the [[Permissions Page|Permissions]].  
 Additionally, each object type can be globally disabled in the config. See the [[Configuration Page|Configuration]]. Some object types might be disabled by default.
 
+### Available mob types
+
+You can theoretically try to use any mob type as shopkeeper entity. However, not all mob types will actually properly work: While some might only show some weird but harmless behavior, others might cause more serious issues to your server or save-data.
+
+Therefore, only a small tested subset of the available mob types are currently enabled by default.  
+If you want to try out (on your own risk) if another mob type works as shopkeeper entity, you will have to manually enable it in the [[config|Configuration]]. You can find a list of all available entity type names in [Spigot's documentation](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (Note: This list contains the names of all entity types the server knows about, not only living entities / mobs).
+
+Also each of those enabled mob types can only be used if the player has the needed permission node: `shopkeeper.entity.<mobtype>` (or `shopkeeper.entity.*` for access to all enabled mob types). Example: `shopkeeper.entity.villager`  
+By default players are only able to create villager, witch or creeper shops (if those are not disabled).
+
+For compatibility with older versions of Shopkeepers there exist alternative permission nodes for some mob types: `shopkeeper.villager`, `shopkeeper.witch` and `shopkeeper.creeper`. Try to avoid these though, in case they are going to be removed in the future.
+
 Every shopkeeper entity's AI will be overwritten so it doesn't wander away and is invulnerable to damage. It will also teleport back to its spawn location after a few seconds if it gets bumped out of place.
 
-You can find more specific information about the Citizens shopkeepers [[here|Citizen Shopkeepers]].
+If you want to use other entity types you might want to try out Shopkeeper's integration with the Citizens plugin! You can find more information about that [[here|Citizen Shopkeepers]].
 
 ## Admin shops
 
 Admin shops have infinite supplies and can trade any items you want them to trade.
 
 To create an admin shop, just use the command **/shopkeeper [object type]** while looking at a (non-chest) block. A shopkeeper will be spawned at the block you are looking at.
+
+For editing the shop and setting up trades see [[Setup: Admin Shops]].
 
 ## Player shops
 
@@ -38,7 +52,4 @@ Then, right click on a chest to select it, and then right click on another block
 You can also create player shops by using the **/shopkeeper [shop type] [object type]** command while looking at a chest, but this will make the shopkeeper stand on top of the chest.  
 [shop type] and [object type] are optional. If not specified, then either your current selection (the one you made via right clicking with the shop-creation item in hand), or the default will be used.
 
-
-
-
-
+For editing the shop and setting up trades see [[Setup: Player Shops]].
