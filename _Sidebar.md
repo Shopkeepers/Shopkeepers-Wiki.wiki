@@ -10,5 +10,5 @@
 
 #### [[Creating Shops]]
 
-* [[Setting-up-Trades-(Admin-Shops)]]
-* [[Setting-up-Trades-(Player-Shops)]]
+* [[Trades Setup: Admin Shops|Setting-up-Trades-(Admin-Shops)]]
+* [[Trades Setup: Player Shops|Setting-up-Trades-(Player-Shops)]]
