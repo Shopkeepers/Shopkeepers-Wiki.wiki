@@ -1,4 +1,4 @@
-An always up-to-date list of all **static** permission nodes, their defaults and their child-permissions can also be found in the [[plugin.yml|https://github.com/blablubbabc/Shopkeepers/blob/master/src/main/resources/plugin.yml]] of the plugin.
+An always up-to-date list of all **static** permission nodes, their defaults and their child-permissions can also be found in the [[plugin.yml|https://github.com/Shopkeepers/Shopkeepers/blob/master/src/main/resources/plugin.yml]] of the plugin.
 
 Permission | Default | Description
 --- | --- | ---
