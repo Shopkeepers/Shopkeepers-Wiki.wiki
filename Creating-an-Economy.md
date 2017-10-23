@@ -27,3 +27,7 @@ You probably don't want to sell basic materials, as that would discourage player
 There are also items in Minecraft that are impossible to get normally. You could choose to sell weapons with high-level enchantments, like Smite VII and Knockback IV. If you have the End disabled, you could sell endstone and dragon eggs. You could sell monster spawn eggs or mob spawner blocks. You can also create scarcity by controlling crafting. For example, you could disable the ability to craft ender chests and then sell them instead. There are many possibilities.
 
 You can also sell protected regions. Everyone wants their stuff protected, and that's something that players can't do themselves. A great way to do this is to create an admin shop that sells a special book, with a title of perhaps "Land Purchase" and signed by an admin. A player could buy one of these books and take them to a staff member, who could then redeem it by setting up the protected region.
+
+### Want to discuss and share your own opinions on minecraft server economies?
+
+Check out the comment section here: https://dev.bukkit.org/projects/shopkeepers/pages/creating-an-economy
