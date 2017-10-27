@@ -34,4 +34,4 @@ Thanks!
 
 I am looking for someone who would be willing to actively get involved in the project.  
 Currently that would mostly mean helping me with keeping the documentation (this wiki) up-to-date / improving it. But if you are a programmer experienced with bukkit plugins, or have ideas on how you can contribute to the project beyond that, let me know!  
-If you are interested, feel free to contact me via PM on [dev.bukkit.org](https://dev.bukkit.org/members/blablubbabc), the [spigot forums](https://www.spigotmc.org/members/blablubbabc.1442/), or via [E-Mail](mailto:dev@blablubbabc.de).
+If you are interested, feel free to contact me via PM on [dev.bukkit.org](https://dev.bukkit.org/members/blablubbabc), or the [spigot forums](https://www.spigotmc.org/conversations/add?to=blablubbabc).
