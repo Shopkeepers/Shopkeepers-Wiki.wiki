@@ -15,11 +15,11 @@ Also there is a **/shopkeepers checkitem** command, which prints debug informati
 
 ### List
 
-Use **/shopkeeper list [player|admin] [page]** to list the players own shops (if no player / 'admin' is specified), the shops of a specified player or all admin shops. The shops are divided into pages.
+Use **/shopkeeper list [player|'admin'] [page]** to list the players own shops (if no player / 'admin' is specified), the shops of a specified player or all admin shops. The shops are divided into pages.
 
 ### Remove
 
-Use **/shopkeeper remove [player|all|admin]** to remove the players own shops (if no player/'admin' is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **/shopkeeper confirm**.
+Use **/shopkeeper remove [player|'all'|'admin']** to remove the players own shops (if no player/'admin' is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **/shopkeeper confirm**.
 
 ### Transfer
 
