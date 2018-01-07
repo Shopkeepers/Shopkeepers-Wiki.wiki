@@ -6,8 +6,6 @@ Or alternatively, an always up-to-date version of the default configuration file
 
 If you run into issues with your customized configuration, try if the issue persists when using the default configuration.
 
-https://github.com/Shopkeepers/Shopkeepers/blob/master/src/main/resources/config.yml#L1-L10000
-
 ```YAML
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Shopkeepers Config - General Settings
