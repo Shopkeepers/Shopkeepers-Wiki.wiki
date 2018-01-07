@@ -10,7 +10,7 @@ Option | Default | Description
 `debug` | `false` | The initial debugging state of the plugin.
 `disable-other-villagers` | `false` | Whether to prevent trading with other villagers that are not shopkeepers.
 `hire-other-villagers` | `false` | Whether other villagers that are not shopkeepers can be hired.
-`block-villager-spawn` | `false` | Whether to block all regular villagers from spawning.
+`block-villager-spawns` | `false` | Whether to block all regular villagers from spawning.
 `enable-spawn-verifier` | `false` | If this is `true`, the plugin will periodically verify that all shopkeepers that should be spawned are present. This should only be enabled if you have problems with shopkeepers disappearing.
 `enable-purchase-logging` | `false` | If this is `true`, all shopkeeper purchases will be logged to csv files in the Shopkeepers plugin folder.
 `save-instantly` | `true` | If this is `true`, the save file will be written every time a change is made. If this is `false`, saving will occur at 5 minute intervals. If you have a large server with many players and/or many shopkeepers, it might be a good idea to set this to `false`.
