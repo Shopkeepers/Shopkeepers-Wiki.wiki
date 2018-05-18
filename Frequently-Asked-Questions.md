@@ -10,8 +10,8 @@ You cannot buy items from your own player shop. This restriction is in place to 
 
 #### A shop isn't working! I can't take the item out of the trade result slot!
 
-The items offered for the trade probably don't match the required items. Minecraft requires the items to perfectly match, including their internal data (not visible to the player). Those types of issues are often caused by either a bug with the server version you are using, or another plugin is interfering (ex. by creating items with slightly different internal data).  
-If you turn debug mode on you might get detailed additional information in the console log when a certain trade failes.
+The items offered for the trade probably don't match the required items. Minecraft requires that the offered items contain the same internal data as the required items. Not all of this internal data might be visible to the player. Those types of issues are often caused by either a bug with the server version you are using, or another plugin is interfering (ex. by creating items with slightly different internal data).  
+If you turn debug mode on you might get detailed additional information in the console log when a certain trade fails.
 
 Try if you can reproduce your issue when using the latest version of Spigot, Shopkeepers and no other plugins. This can already help narrowing the issue down.
 
