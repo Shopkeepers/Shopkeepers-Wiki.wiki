@@ -43,8 +43,8 @@ See [The trade's result item doesn't show up!](Frequently-Asked-Questions#the-tr
 
 If the result item of the trade shows up, but you cannot pick it up, that could be caused by:
 * Shopkeeper might not be supporting all kinds of inventory clicks. Try to pick up the item with an ordinary left mouse click.
-* There is a discrepancy between what the server and the client 'see': Make sure your client's minecraft version matches the server's version and that you are not using any mods.  
-Otherwise: Some plugins might be modifying outgoing/ingoing communication between the client and the server (ex. protocol-compatibility plugins, or plugins that try to hide some otherwise visible item data from the players, ..). Try if you can reproduce this issue without other plugins on the server, and then figure out which other plugin is causing this issue.
+* There might be a discrepancy between what the server and the client 'see': Make sure that your client's minecraft version matches the server's version and that you are not using any mods.  
+Otherwise: Some plugins might be modifying outgoing/incoming communication between the client and the server (ex. protocol-compatibility plugins, or plugins that try to hide some otherwise visible item data from the players, ..). Try if you can reproduce this issue without other plugins on the server, and then figure out which other plugin is causing this issue.
 
 Turning debug mode on might provide additional information in the console log when the trade fails.
 
