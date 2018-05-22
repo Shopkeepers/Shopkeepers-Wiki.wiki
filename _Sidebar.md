@@ -15,6 +15,8 @@
 
 #### [[Commands]]
 
+#### [[Known Issues]]
+
 #### [[Frequently Asked Questions]]
 
 #### [[Creating an Economy]]
