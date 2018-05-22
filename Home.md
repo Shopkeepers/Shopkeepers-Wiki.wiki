@@ -22,6 +22,12 @@ The sidebar of this wiki should guide you pretty well through the various topics
 You can start by checking out the [[installation|Installation and Updating]] and [[configuration|Configuration]] instructions. Once Shopkeepers is running, you can start [[creating shops|Creating Shops]]!  
 If you are having issues or further questions, checkout the [[FAQ|Frequently-Asked-Questions]].
 
+### Thanks to
+
+* [All contributors!](https://github.com/Shopkeepers/Shopkeepers/graphs/contributors)
+* MasterMithrandir for creating the current logo!
+* cube-nation.de for hosting the maven repository and development builds
+
 ### Donations
 
 If you like this plugin, consider supporting its developers by making a donation:
