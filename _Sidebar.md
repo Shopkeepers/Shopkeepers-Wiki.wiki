@@ -4,6 +4,7 @@
 
 * [[Configuration]]
 * [[Permissions]]
+* [[Plugin Statistics]]
 
 #### [[Creating Shops]]
 
