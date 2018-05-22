@@ -25,10 +25,14 @@ If you are having issues or further questions, checkout the [[FAQ|Frequently-Ask
 ### Donations
 
 If you like this plugin, consider supporting its developers by making a donation:
-* To [blablubbabc](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=73PE9W48NC982&return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&cancel_return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (current maintainer)
-* To [nisovin](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=E5CTCAS2ZV966&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (former author)
+* To [blablubbabc](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=73PE9W48NC982&return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&cancel_return=https%3A%2F%2Fgithub.com%2FShopkeepers%2FShopkeepers-Wiki%2Fwiki%2F&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (current maintainer: Dec 2013 - today)
+* To [nisovin](https://www.paypal.com/cgi-bin/webscr?hosted_button_id=E5CTCAS2ZV966&item_name=Shopkeepers+%28from+Bukkit.org%29&cmd=_s-xclick) (former author: Aug 2012 - Dec 2013)
 
-Thanks!
+**A big "thank you" to everybody who is keeping the motivation up through donations!**
+
+|  |  |  |
+| :---: | :---: | :---: |
+| Minecraft-Servers-Listing.com | TRS Game Servers | terminalserver.us |
 
 ### Want to help? Looking for a documenter!
 
