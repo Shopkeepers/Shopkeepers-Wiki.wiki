@@ -94,7 +94,7 @@ Certainly, [here it is](https://github.com/Shopkeepers/Shopkeepers).
 [Submitting a ticket](https://github.com/Shopkeepers/Shopkeepers/issues) is the best way to get help or report a problem with the plugin.
 
 ### Before submitting a ticket:
-* Check if your question is already answered in the [documentation](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki) or the [FAQ](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Frequently-Asked-Questions).
+* Check if your question is already answered in the [documentation](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki), the [FAQ](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Frequently-Asked-Questions) or the [[Known Issues]].
 * Check if there is already [another ticket](https://github.com/Shopkeepers/Shopkeepers/issues) for your issue.
 
 ### Before reporting an issue:
