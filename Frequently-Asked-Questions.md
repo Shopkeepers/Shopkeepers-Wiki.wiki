@@ -3,17 +3,16 @@
 * [The trade's result item doesn't show up!](Frequently-Asked-Questions#the-trades-result-item-doesnt-show-up)
 * [The shop doesn't accept my head items!](Frequently-Asked-Questions#the-shop-doesnt-accept-my-head-items)
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
-* [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#why-dont-colors-seem-to-be-working-in-the-config-they-seem-to-turn-into-weird-characters)
+* [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
 * [Will you add support for currency plugins (integrate with Vault)?](Frequently-Asked-Questions#will-you-add-support-for-currency-plugins-integrate-with-vault)
 * [How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?](Frequently-Asked-Questions#how-can-i-get-shopkeepers-to-spawn-when-some-other-plugin-like-worldguard-blocks-them)
 * [Can I have more than eight trades on a shopkeeper?](Frequently-Asked-Questions#can-i-have-more-than-eight-trades-on-a-shopkeeper)
 * [Can you instead just rebalance, or let admins configure the trade options of regular villagers?](Frequently-Asked-Questions#can-you-instead-just-rebalance-or-let-admins-configure-the-trade-options-of-regular-villagers)
-* [Oh wise Nisovin, how can I create a successful economy?](Frequently-Asked-Questions#oh-wise-nisovin-how-can-I-create-a-successful-economy)
-* [Oh wise Nisovin, how can I create a successful economy?](Frequently-Asked-Questions#oh-wise-nisovin-how-can-I-create-a-successful-economy)
+* [Oh wise Nisovin, how can I create a successful economy?](Frequently-Asked-Questions#oh-wise-nisovin-how-can-i-create-a-successful-economy)
 * [I am a plugin developer: How can I check if a given entity is a shopkeeper?](Frequently-Asked-Questions#i-am-a-plugin-developer-how-can-i-check-if-a-given-entity-is-a-shopkeeper)
 * [Can I see the source code?](Frequently-Asked-Questions#can-i-see-the-source-code)
-* [You have a different question or issue?](Frequently-Asked-Questions#you-have-a-different-question-or-issue)
+* [I have a different question or issue!](Frequently-Asked-Questions#i-have-a-different-question-or-issue)
 
 
 ### Why can't I buy stuff from my shop?
@@ -90,7 +89,7 @@ Every shopkeeper entity should be tagged with the `'shopkeeper'` metadata, so yo
 
 Certainly, [here it is](https://github.com/Shopkeepers/Shopkeepers).
 
-## You have a different question or issue?
+## I have a different question or issue!
 
 [Submitting a ticket](https://github.com/Shopkeepers/Shopkeepers/issues) is the best way to get help or report a problem with the plugin.
 
