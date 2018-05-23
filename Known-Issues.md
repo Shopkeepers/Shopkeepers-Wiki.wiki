@@ -1,3 +1,6 @@
+This list documents differences between Minecraft/Spigot versions, and existing Minecraft/Spigot issues related to Shopkeepers.  
+If you run into an issue, check if this list already contains and maybe offers information on how to handle it.
+
 ## Potential issues you might want to be aware of:
 
 * If the trade for a written book fails, players can sometimes still open and read the book if they close the shop and click the temporary fake book in their inventory fast enough. There is not much I can do about this.
