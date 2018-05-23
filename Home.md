@@ -42,6 +42,7 @@ If you like this plugin, consider supporting its developers by making a donation
 
 ### Want to help? Looking for a documenter!
 
-I am looking for someone who would be willing to actively get involved in the project.  
-Currently that would mostly mean helping me with keeping the documentation (this wiki) up-to-date / improving it. But if you are a programmer experienced with bukkit plugins, or have ideas on how you can contribute to the project beyond that, let me know!  
+The less I have to do myself, the more time I have to write plugins. Therefore I am looking for someone who would be willing to get involved in the project. That could for example mean: Keeping the documentation (the wiki) up-to-date with plugin updates, improving the existing documentation, or help managing issues and answering to questions of users.
+
+If you are a programmer with experience in writing bukkit plugins, or have ideas on how you can contribute to the project beyond that, let me know as well!  
 If you are interested, feel free to contact me via PM on [dev.bukkit.org](https://dev.bukkit.org/members/blablubbabc), or the [spigot forums](https://www.spigotmc.org/conversations/add?to=blablubbabc).
