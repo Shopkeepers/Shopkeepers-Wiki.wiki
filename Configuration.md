@@ -164,6 +164,11 @@ enabled-living-shops:
 - ILLUSIONER
 - PARROT
 
+# With the old behavior the mobs can be pushed around and their AI and gravity
+# is handled by minecraft itself. With the new behavior all their vanilla AI is
+# disabled and their gravity and behavior is handled by the plugin instead.
+use-legacy-mob-behavior: false
+
 # Whether mob shopkeepers make sounds.
 silence-living-shop-entities: true
 
