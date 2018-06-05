@@ -9,6 +9,7 @@
 * [How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?](Frequently-Asked-Questions#how-can-i-get-shopkeepers-to-spawn-when-some-other-plugin-like-worldguard-blocks-them)
 * [Can I have more than eight trades on a shopkeeper?](Frequently-Asked-Questions#can-i-have-more-than-eight-trades-on-a-shopkeeper)
 * [Can you instead just rebalance, or let admins configure the trade options of regular villagers?](Frequently-Asked-Questions#can-you-instead-just-rebalance-or-let-admins-configure-the-trade-options-of-regular-villagers)
+* [My server's timings report shows that Shopkeepers is using lots of my server's processing time!](Frequently-Asked-Questions#my-servers-timings-report-shows-that-shopkeepers-is-using-lots-of-my-servers-processing-time)
 * [Oh wise Nisovin, how can I create a successful economy?](Frequently-Asked-Questions#oh-wise-nisovin-how-can-i-create-a-successful-economy)
 * [I am a plugin developer: How can I check if a given entity is a shopkeeper?](Frequently-Asked-Questions#i-am-a-plugin-developer-how-can-i-check-if-a-given-entity-is-a-shopkeeper)
 * [Can I see the source code?](Frequently-Asked-Questions#can-i-see-the-source-code)
@@ -76,6 +77,30 @@ For admin shopkeepers, the only way is to modify the save.yml file and add the o
 ### Can you instead just rebalance, or let admins configure the trade options of regular villagers?
 
 There is another plugin that offers villager trade rebalancing as well as custom trade options, you can find it here: http://dev.bukkit.org/server-mods/rebalance-villagers/
+
+### My server's timings report shows that Shopkeepers is using lots of my server's processing time!
+
+Before giving you performance tips, there are a few aspects you might want to be aware of when interpreting the Shopkeeper timings:  
+* Take a look at how often a slow task is actually getting run (PerTick and Count). If the task gets run very infrequently, its performance impact should not worry you too much. For example: Some tasks might only get run at the very beginning of the plugin starting (or when you reload the plugin). Other heavy tasks might get run every time the server saves your world data (which on its own is usually pretty slow already).
+* If the task in question is indeed getting run frequently, then it is problably one of the following things:
+  * 'LivingEntityAI' responsible for handling entity gravity and the look-at-nearby-players behavior.  
+     Shopkeeper entities have their minecraft AI disabled by default, so this is responsible for keeping an absolute minimum amount of behavior for the shopkeeper entities. On previous versions the plugin was disabling most of the entity AI and then let minecraft handle the remaining things. However, even then minecraft would still perform some AI tasks in the background that are not required for shopkeeper entities (villagers would for example periodically search for nearby villages, and even cause additional chunk loading by that).  
+    You can switch to the old AI handling with the setting 'use-legacy-mob-behavior' and then compare the overall performance of your server before and after this change. In either case the performance impact of the shopkeeper entities should be lower than those of naturally spawned minecraft entities. But with the Shopkeepers plugin handling some of the behavior of the shopkeeper entities, you should be able to observe a benefit to your server's overall performance (due to the decreased time minecraft spends with entity ticking and other background tasks).
+  * 'WorldListener' reacting to chunk loads and spawning the corresponding shopkeepers.  
+    If you have chunks with many shopkeepers, those will naturally require more work to load. If this really impacts your server somehow, then you probably have excessive amounts of shopkeepers in a very small area. Try if you can reduce the number of shopkeepers in the affected area.  
+    Maybe instead of having one dense market area for all your players' shops, consider having several across the world and limit the amount of shops that players can create there, or let your players create shops more freely across the world. However, keep in mind that spreading your players also means increasing the amount of loaded chunks. So this involves balancing your server's overall average performance with potential peak performance issues you have with certain dense areas.  
+    You can also limit the amount of shops players can create in total via a config setting and permission nodes. So players are forced to removed unneeded shops again. And there is also a setting to automatically remove shops of players that haven't visited the server in a long time (though this comes with the drawback of an increased startup time).
+  * Sign shops reacting to block physic updates.  
+    Block physic updates happen quite frequently in minecraft. The Shopkeepers plugin has to react to them in order to prevent sign shops from getting destroyed. If this is an issue on your server, consider reducing the number of block physic updates (for example detect and prevent rapidly and constantly running redstone clocks), or disable sign shops altogether in the config.
+  * Saving of shopkeeper data.  
+    By default the plugin saves the shopkeepers data every time a player edits a shopkeeper. If you have many players constantly interacting with shopkeepers, it might beneficial to save the shopkeeper data periodically in batches instead. There is a config setting to disable the instantly saving.
+
+General performance hints: Reducing numbers. Here is a link to a [great blog article](https://www.sk89q.com/2013/03/improving-your-minecraft-servers-performance/) on that.
+* Try to reduce the number of loaded chunks and the chunk load frequency.  
+  If you have lots of players constantly passing with high speeds through your world and you use a large view distance, you naturally get lots of chunk loading and unloading that needs to be processed. Always keep an eye on minecraft features or plugins which might be causing additional chunk loads in areas with no players, or might prevent chunks from getting unloaded again. The more chunks there are currently loaded, the heavier is the impact of the periodic world saves as well.  
+  Maybe consider moving your server's market area far enough away from your server's spawn, so that shopkeepers don't get unnecessarily loaded every time players join your server.
+* Try to reduce the number of entities.  
+  Every loaded entity in minecraft comes with a certain overhead. Even though Shopkeeper entities have most of their AI disabled, they have a certain overhead as well.
 
 ### Oh wise Nisovin, how can I create a successful economy?
 
