@@ -4,6 +4,10 @@ Usually commands are not needed to create or setup shops. Most of the listed com
 
 Using the **/shopkeepers help** command will display the available commands. Commands for which a player doesn't have the needed permission get filtered out.
 
+### Create shopkeeper via command
+
+Admin shopkeepers can be created by looking at a block and using the command **/shopkeepers [shop type] [object type]**. Player shopkeepers can be via this same command if the player targets a chest, and creating player shops via command is enabled in the config.
+
 ### Reload
 
 You can use the **/shopkeepers reload** command to reload the plugin. This will save any changes and reload the config file.
@@ -20,6 +24,10 @@ Use **/shopkeeper list [player|'admin'] [page]** to list the players own shops (
 ### Remove
 
 Use **/shopkeeper remove [player|'all'|'admin']** to remove the players own shops (if no player/'admin' is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **/shopkeeper confirm**.
+
+### Remote
+
+**/shopkeepers remote <shopName>** allows opening of **admin** shopkeepers remotely by referencing them by their name, id or unique id.
 
 ### Transfer
 
