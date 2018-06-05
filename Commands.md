@@ -15,7 +15,8 @@ You can use the **/shopkeepers reload** command to reload the plugin. This will 
 ### Debug
 
 Use **/shopkeepers debug** to toggle debug mode. This allows you to see sometimes useful information in the console.
-Also there is a **/shopkeepers checkitem** command, which prints debug information about the item in hand, and the item in the next slot.
+Also there is a **/shopkeepers checkitem** command, which prints debug information about the item in hand, and the item in the next slot.  
+And there is a **/shopkeepers check** command that prints useful statistics about the amount of loaded chunks, loaded shopkeepers and time spent for AI and gravity processing.
 
 ### List
 
@@ -27,15 +28,15 @@ Use **/shopkeeper remove [player|'all'|'admin']** to remove the players own shop
 
 ### Remote
 
-**/shopkeepers remote <shopName>** allows opening of **admin** shopkeepers remotely by referencing them by their name, id or unique id.
+**/shopkeepers remote \<shopName>** allows opening of **admin** shopkeepers remotely by referencing them by their name, id or unique id.
 
 ### Transfer
 
-Use **/shopkeepers transfer** playername to transfer ownership of a shopkeeper to another player. You must use this command while looking at a chest owned by a shopkeeper.
+Use **/shopkeepers transfer \<newOwner>** to transfer ownership of a shopkeeper to another player. You must use this command while looking at a chest owned by a shopkeeper.
 
 ### Trading permission
 
-Use **/shopkeepers setTradePerm <shop-id> <tradePerm|-|?>** to set, remove (-) or display (?) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required when a player tries to trade with the affected shopkeeper, additionally to the general trade permission.
+Use **/shopkeepers setTradePerm \<shop-id> \<tradePerm|-|?>** to set, remove (-) or display (?) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required when a player tries to trade with the affected shopkeeper, additionally to the general trade permission.
 
 ### Hire
 
