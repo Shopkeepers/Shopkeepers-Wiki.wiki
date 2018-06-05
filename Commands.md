@@ -6,7 +6,7 @@ Using the **/shopkeepers help** command will display the available commands. Com
 
 ### Create shopkeeper via command
 
-Admin shopkeepers can be created by looking at a block and using the command **/shopkeepers [shop type] [object type]**. Player shopkeepers can be via this same command if the player targets a chest, and creating player shops via command is enabled in the config.
+Admin shopkeepers can be created by looking at a block and using the command **/shopkeepers [shop type] [object type]**. Player shopkeepers can be created via this same command if the player targets a chest, and creating player shops via command is enabled in the config.
 
 ### Reload
 
