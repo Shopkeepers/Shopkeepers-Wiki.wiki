@@ -141,6 +141,8 @@ enabled-living-shops:
 - SNOWMAN
 - IRON_GOLEM
 - POLAR_BEAR
+- BLAZE
+- SILVERFISH
 - SKELETON
 - STRAY
 - WITHER_SKELETON
@@ -168,6 +170,16 @@ enabled-living-shops:
 # is handled by minecraft itself. With the new behavior all their vanilla AI is
 # disabled and their gravity and behavior is handled by the plugin instead.
 use-legacy-mob-behavior: false
+# Whether shopkeeper mobs shall not be affected by gravity.
+disable-gravity: false
+# The range in chunks around players in which shopkeeper mobs will be affected
+# by gravity. Setting this too high may have a negative impact on performance.
+# And setting it below the server's entity tracking range will result in
+# players being able to see mobs floating in mid air until they get close
+# enough. A value of 0 will limit the gravity to mobs within chunks that
+# contain a player. This has no effect if gravity is disabled, or when using
+# the legacy mob behavior.
+gravity-chunk-range: 4
 
 # Whether mob shopkeepers make sounds.
 silence-living-shop-entities: true
@@ -398,6 +410,7 @@ msg-too-many-shops: "&aYou have too many shops."
 msg-shop-create-fail: "&aYou cannot create a shopkeeper there."
 msg-type-new-name: "&aPlease type the shop's name into the chat.\n  &aType a dash (-) to remove the name."
 msg-name-set: "&aThe shop's name has been set!"
+msg-name-has-not-changed: "&aThe shop's name has not changed."
 msg-name-invalid: "&aThat name is not valid!"
 msg-unknown-shopkeeper: "&7No shopkeeper found with that name or id."
 msg-unknown-player: "&7No player found with that name."
@@ -464,7 +477,7 @@ msg-nothing-to-confirm: "&cThere is nothing to confirm currently."
 
 msg-no-permission: "&cYou don't have the permission to do that."
 
-msg-help-header: "&9***** &8[&6Shopkeepers Help&8] &9*****"
+msg-help-header: "&9***** &8[&6Shopkeepers v{version}&8] &9*****"
 msg-command-help: "&a/shopkeepers help &8- &7Shows this help page."
 msg-command-reload: "&a/shopkeepers reload &8- &7Reloads this plugin."
 msg-command-debug: "&a/shopkeepers debug &8- &7Toggles debug mode on and off."
