@@ -80,7 +80,7 @@ There is another plugin that offers villager trade rebalancing as well as custom
 
 ### My server's timings report shows that Shopkeepers is using lots of my server's processing time!
 
-Before giving you performance tips, there are a few aspects you might want to be aware of when interpreting the Shopkeeper timings:  
+Before giving you performance tips, there are a few aspects you might want to be aware of when interpreting the Shopkeepers timings:  
 * Take a look at how often a slow task is actually getting run (PerTick and Count). If the task gets run very infrequently, its performance impact should not worry you too much. For example: Some tasks might only get run at the very beginning of the plugin starting (or when you reload the plugin). Other heavy tasks might get run every time the server saves your world data (which on its own is usually pretty slow already).
 * If the task in question is indeed getting run frequently, then it is problably one of the following things:
   * 'LivingEntityAI' responsible for handling entity gravity and the look-at-nearby-players behavior.  
