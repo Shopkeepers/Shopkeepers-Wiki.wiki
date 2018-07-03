@@ -393,10 +393,10 @@ msg-button-hire-lore:
 msg-trading-title-prefix: "&2"
 msg-trading-title-default: "Shopkeeper"
 
-msg-selected-normal-shop: "&aNormal shopkeeper selected (sells items to players)."
-msg-selected-book-shop: "&aBook shopkeeper selected (sell books)."
+msg-selected-sell-shop: "&aSelling shopkeeper selected (sells items to players)."
 msg-selected-buy-shop: "&aBuying shopkeeper selected (buys items from players)."
 msg-selected-trade-shop: "&aTrading shopkeeper selected (trades items with players)."
+msg-selected-book-shop: "&aBook shopkeeper selected (sells books)."
 
 msg-selected-living-shop: "&aYou selected: &f{type}"
 msg-selected-sign-shop: "&aYou selected: &fsign shop"
@@ -408,15 +408,13 @@ msg-chest-too-far: "&aThe shopkeeper's chest is too far away!"
 msg-chest-not-placed: "&aYou must select a chest you have recently placed."
 msg-too-many-shops: "&aYou have too many shops."
 msg-shop-create-fail: "&aYou cannot create a shopkeeper there."
+
 msg-type-new-name: "&aPlease type the shop's name into the chat.\n  &aType a dash (-) to remove the name."
 msg-name-set: "&aThe shop's name has been set!"
 msg-name-has-not-changed: "&aThe shop's name has not changed."
 msg-name-invalid: "&aThat name is not valid!"
-msg-unknown-shopkeeper: "&7No shopkeeper found with that name or id."
-msg-unknown-player: "&7No player found with that name."
-msg-unknow-shop-type: "&7Unknown shop type '{type}'."
+
 msg-shop-type-disabled: "&7The shop type '{type}' is disabled."
-msg-unknow-shop-object-type: "&7Unknown shop object type '{type}'."
 msg-shop-object-type-disabled: "&7The shop object type '{type}' is disabled."
 msg-must-target-chest: "&7You have to target a chest."
 msg-unused-chest: "&7No shopkeeper is using this chest."
@@ -439,13 +437,9 @@ msg-missing-trade-perm: "&7You do not have the permission to trade with this sho
 msg-missing-custom-trade-perm: "&7You do not have the permission to trade with this shop."
 msg-cant-trade-while-owner-online: "&7You cannot trade while the owner of this shop ('{owner}') is online."
 
-msg-player-shop-created: |
+msg-sell-shop-created: |
     &aShopkeeper created!
     &aAdd items you want to sell to your chest, then
-    &aright-click the shop while sneaking to modify costs.
-msg-book-shop-created: |
-    &aShopkeeper created!
-    &aAdd written books and blank books to your chest, then
     &aright-click the shop while sneaking to modify costs.
 msg-buy-shop-created: |
     &aShopkeeper created!
@@ -455,37 +449,55 @@ msg-trade-shop-created: |
     &aShopkeeper created!
     &aAdd items you want to sell to your chest, then
     &aright-click the shop while sneaking to modify costs.
+msg-book-shop-created: |
+    &aShopkeeper created!
+    &aAdd written books and blank books to your chest, then
+    &aright-click the shop while sneaking to modify costs.
 msg-admin-shop-created: |
     &aShopkeeper created!
     &aRight-click the shop while sneaking to modify trades.
 
-msg-list-admin-shops-header: "&9There are &e{shopsCount} &9admin shops: &e(Page {page})"
-msg-list-player-shops-header: "&9Player '&e{player}&9' has &e{shopsCount} &9shops: &e(Page {page})"
+msg-list-admin-shops-header: "&9There are &e{shopsCount} &9admin shops: &e(Page {page} of {maxPage})"
+msg-list-player-shops-header: "&9Player '&e{player}&9' has &e{shopsCount} &9shops: &e(Page {page} of {maxPage})"
 msg-list-shops-entry: "  &e{shopSessionId}) &7{shopName}&r&8at &7({location})&8, type: &7{shopType}&8, object type: &7{objectType}"
 
 msg-removed-admin-shops: "&e{shopsCount} &aadmin shops were removed."
 msg-removed-player-shops: "&e{shopsCount} &ashops of player '&e{player}&a' were removed."
 msg-removed-all-player-shops: "&aAll &e{shopsCount} &aplayer shops were removed."
 
-msg-confirm-remove-admin-shops: "&cYou are about to irrevocable remove all admin shops!\n&7Please confirm this action by typing &6/shopkeepers confirm"
-msg-confirm-remove-own-shops: "&cYou are about to irrevocable remove all your shops!\n&7Please confirm this action by typing &6/shopkeepers confirm"
-msg-confirm-remove-player-shops: "&cYou are about to irrevocable remove all shops of player &6{player}&c!\n&7Please confirm this action by typing &6/shopkeepers confirm"
-msg-confirm-remove-all-player-shops: "&cYou are about to irrevocable remove all player shops of all players!\n&7Please confirm this action by typing &6/shopkeepers confirm"
+msg-confirm-remove-admin-shops: "&cYou are about to irrevocable remove all admin shops!"
+msg-confirm-remove-own-shops: "&cYou are about to irrevocable remove all your shops!"
+msg-confirm-remove-player-shops: "&cYou are about to irrevocable remove all shops of player &6{player}&c!"
+msg-confirm-remove-all-player-shops: "&cYou are about to irrevocable remove all player shops of all players!"
 
+msg-confirmation-required: "&7Please confirm this action by typing &6/shopkeepers confirm"
 msg-confirmation-expired: "&cConfirmation expired."
 msg-nothing-to-confirm: "&cThere is nothing to confirm currently."
 
 msg-no-permission: "&cYou don't have the permission to do that."
 
-msg-help-header: "&9***** &8[&6Shopkeepers v{version}&8] &9*****"
-msg-command-help: "&a/shopkeepers help &8- &7Shows this help page."
-msg-command-reload: "&a/shopkeepers reload &8- &7Reloads this plugin."
-msg-command-debug: "&a/shopkeepers debug &8- &7Toggles debug mode on and off."
-msg-command-list: "&a/shopkeepers list [player|admin] [page] &8- &7Lists all shops for the specified player, or all admin shops."
-msg-command-remove: "&a/shopkeepers remove [player|all|admin] &8- &7Removes all shops for the specified player, all players, or all admin shops."
-msg-command-remote: "&a/shopkeepers remote <shopName> &8- &7Remotely opens a shop."
-msg-command-transfer: "&a/shopkeepers transfer <newOwner> &8- &7Transfers the ownership of a shop."
-msg-command-settradeperm: "&a/shopkeepers setTradePerm <shopId> <tradePerm|-|?> &8- &7Sets, removes (-) or displays (?) the trading permission."
-msg-command-setforhire: "&a/shopkeepers setForHire &8- &7Sets one of your shops for sale."
-msg-command-shopkeeper: "&a/shopkeepers [shop type] [object type] &8- &7Creates a shop."
+msg-command-unknown: "&cUnknown command '&e{command}&c'!"
+msg-command-argument-unexpected: "&cUnexpected argument '&e{argument}&c'."
+msg-command-argument-missing: "&cMissing argument '&e{argumentFormat}&c'."
+msg-command-argument-invalid: "&cInvalid argument '&e{argument}&c'."
+msg-command-player-argument-missing: "&cNo player specified for '&e{argumentFormat}&c'."
+msg-command-player-argument-invalid: "&cNo player found for '&e{argument}&c'."
+msg-command-shop-type-argument-invalid: "&cUnknown shop type '&e{argument}&c'."
+msg-command-shop-object-type-argument-invalid: "&cUnknown shop object type '&e{argument}&c'."
+msg-command-shopkeeper-argument-invalid: "&cNo shopkeeper found for '&e{argument}&c'."
+
+msg-command-help-title: "&9***** &8[&6Shopkeepers v{version}&8] &9*****"
+msg-command-help-usage-format: "&e{usage}"
+msg-command-help-description-format: "&8 - &3{description}"
+
+msg-command-description-shopkeeper: "Creates a shopkeeper."
+msg-command-description-help: "Shows this help page."
+msg-command-description-reload: "Reloads this plugin."
+msg-command-description-debug: "Toggles debug mode on and off."
+msg-command-description-list: "Lists all shops for the specified player, or all admin shops."
+msg-command-description-remove: "Removes all shops for the specified player, all players, or all admin shops."
+msg-command-description-remote: "Remotely opens a shop."
+msg-command-description-transfer: "Transfers the ownership of a shop."
+msg-command-description-settradeperm: "Sets, removes (-) or displays (?) the trading permission."
+msg-command-description-setforhire: "Sets one of your shops for sale."
 ```
