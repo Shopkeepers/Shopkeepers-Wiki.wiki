@@ -1,37 +1,165 @@
+Usually the default permissions setup should let Shopkeepers work right out the box after installation: Players with OP rights have access to everything, and regular players have access to trading, basic commands, and creating basic player shops.
+
+If you want to make adjustments, you may have to use a 'permissions plugin' and configure it to add or remove specific permissions from specific players or groups of players.
+
+This page contains a short description for every existing permission. A `default: true` indicates that every player has this permission by default.
+
 An always up-to-date list of all **static** permission nodes, their defaults and their child-permissions can also be found in the [[plugin.yml|https://github.com/Shopkeepers/Shopkeepers/blob/master/src/main/resources/plugin.yml]] of the plugin.
 
-Permission | Default | Description
---- | --- | ---
-`shopkeeper.*` | op | Includes all other permissions.
-`shopkeeper.debug` | op | Access to the debug command.
-`shopkeeper.bypass` | op | Allows bypassing certain restrictions. Modify and transfer player shops of others.
-`shopkeeper.reload` | op | Access to the reload command.
-`shopkeeper.list.own` | everyone | List the own player shops via command.
-`shopkeeper.list.others` | op | List the shops of other players via command.
-`shopkeeper.list.admin` | op | List all admin shops via command.
-`shopkeeper.remove.own` | op | Remove the own player shops via command.
-`shopkeeper.remove.others` | op | Remove the shops of other players via command.
-`shopkeeper.remove.all` | op | Remove all players shops of all players at once via command.
-`shopkeeper.remove.admin` | op | Remove all admin shops via command.
-`shopkeeper.remote` | op | Remotely open admin shops via command.
-`shopkeeper.transfer` | op | Transfer player shops to another player.
-`shopkeeper.settradeperm` | op | Set the trade permissions for admin shopkeepers.
-`shopkeeper.setforhire` | op | Set a shopkeeper to be up for hire.
-`shopkeeper.hire` | everyone | Allows hiring of shopkeepers.
-`shopkeeper.help` | everyone | Access to the help command.
-`shopkeeper.trade` | everyone | Allows trading with shopkeepers.
-`shopkeeper.admin` | op | Create and modify admin shops.
-`shopkeeper.player` | none | Create any type of player shop.
-`shopkeeper.player.normal` | everyone | Create normal player shops.
-`shopkeeper.player.book` | everyone | Create book-selling player shops.
-`shopkeeper.player.buy` | everyone | Create buying player shops.
-`shopkeeper.player.trade` | everyone | Create item trading player shops.
-`shopkeeper.entity.<mob-type>` | none | Create shopkeepers of the specified mob type.
-`shopkeeper.entity.*` | op | Create shopkeepers of all mob types.
-`shopkeeper.entity.villager` | everyone | Create villager shopkeepers.
-`shopkeeper.entity.witch` | everyone | Create witch shopkeepers.
-`shopkeeper.entity.creeper` | everyone | Create creeper shopkeepers.
-`shopkeeper.sign` | everyone | Create sign shopkeepers.
-`shopkeeper.citizen` | op | Create citizen (npc) shopkeepers.
-`shopkeeper.maxshops.<count>` | none | Specifies the maximum number of player shops a player can have. Only values configured in the config can be used.
+```YAML
+permissions:
+    # Command permissions:
+    shopkeeper.help:
+        description: Display command help
+        default: true
+    shopkeeper.reload:
+        description: Reload the plugin
+        default: op
+    shopkeeper.debug:
+        description: Toggle debug mode and access debugging commands
+        default: op
+    shopkeeper.list.own:
+        description: List your own player shops
+        default: true
+    shopkeeper.list.others:
+        description: List the player shops of other players
+        default: op
+    shopkeeper.list.admin:
+        description: List the admin shops
+        default: op
+    shopkeeper.remove.own:
+        description: Remove all your own player shops via command
+        default: op
+    shopkeeper.remove.others:
+        description: Remove all the player shops of other players via command
+        default: op
+    shopkeeper.remove.all:
+        description: Remove all player shops of all players at once via command
+        default: op
+    shopkeeper.remove.admin:
+        description: Remove all admin shops via command
+        default: op
+    shopkeeper.remote:
+        description: Remotely open admin shops via command
+        default: op
+    shopkeeper.transfer:
+        description: Transfer ownership of player shops
+        default: op
+    shopkeeper.settradeperm:
+        description: Set the trade permissions for admin shops
+        default: op
+    shopkeeper.setforhire:
+        description: Set a shopkeeper to be for hire
+        default: op
+    shopkeeper.setforhire:
+        description: Set a shopkeeper to be for hire
+        default: op
 
+    # General permissions
+    shopkeeper.trade:
+        description: Allows trading with shopkeepers
+        default: true
+    shopkeeper.hire:
+        description: Allows hiring of shopkeepers
+        default: true
+    shopkeeper.bypass:
+        description: Bypass player shop restrictions (access player shops of others)
+        default: op
+    # Dynamic max shops permissions: The default max shops limit is configured in the config.
+    # shopkeeper.maxshops.<count>
+    #   description: The maximum number of shops a player can have, only values setup in the config can be used
+    #   default: false
+
+    # Shop types:
+    shopkeeper.admin:
+        description: Create and modify admin shopkeepers
+        default: op
+    shopkeeper.player.sell:
+        description: Create selling player shopkeepers
+        default: false
+    shopkeeper.player.buy:
+        description: Create buying player shopkeepers
+        default: false
+    shopkeeper.player.trade:
+        description: Create trading player shopkeepers
+        default: false
+    shopkeeper.player.book:
+        description: Create books selling player shopkeepers
+        default: false
+    shopkeeper.player:
+        description: Create any type of player shopkeeper
+        default: true
+        children:
+            shopkeeper.player.sell: true
+            shopkeeper.player.buy: true
+            shopkeeper.player.trade: true
+            shopkeeper.player.book: true
+
+    # Shop objects:
+    shopkeeper.sign:
+        description: Create sign shopkeepers
+        default: true
+    shopkeeper.citizen:
+        description: Create citizens (npc) shopkeepers
+        default: op
+    shopkeeper.entity.*:
+        description: Create shopkeepers of any entity types
+        default: op
+    # Dynamic mob type permissions:
+    # You can find all entity type names here:
+    # https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html
+    # The permissions use the lower case entity type name.
+    # shopkeeper.entity.<mob-type>:
+    #   description: Create shopkeepers of the specified mob type
+    #   default: false
+
+    # Legacy permissions:
+    shopkeeper.player.normal:
+        description: Create and modify selling player shopkeepers
+        default: true
+        children:
+            shopkeeper.player.sell: true
+    shopkeeper.villager:
+        description: Create villager shopkeepers
+        default: true
+        children:
+            shopkeeper.entity.villager: true
+    shopkeeper.witch:
+        description: Create witch shopkeepers
+        default: true
+        children:
+            shopkeeper.entity.witch: true
+    shopkeeper.creeper:
+        description: Create creeper shopkeepers
+        default: true
+        children:
+            shopkeeper.entity.creeper: true
+
+    # Star notation: Includes all other permissions
+    shopkeeper.*:
+        description: Access to everything
+        default: op
+        children:
+            shopkeeper.help: true
+            shopkeeper.reload: true
+            shopkeeper.debug: true
+            shopkeeper.list.own: true
+            shopkeeper.list.others: true
+            shopkeeper.list.admin: true
+            shopkeeper.remove.own: true
+            shopkeeper.remove.others: true
+            shopkeeper.remove.all: true
+            shopkeeper.remove.admin: true
+            shopkeeper.remote: true
+            shopkeeper.transfer: true
+            shopkeeper.settradeperm: true
+            shopkeeper.setforhire: true
+            shopkeeper.hire: true
+            shopkeeper.trade: true
+            shopkeeper.bypass: true
+            shopkeeper.admin: true
+            shopkeeper.player: true
+            shopkeeper.sign: true
+            shopkeeper.citizen: true
+            shopkeeper.entity.*: true
+```
