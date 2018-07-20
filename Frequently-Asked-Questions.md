@@ -76,7 +76,7 @@ For admin shopkeepers, the only way is to modify the save.yml file and add the o
 
 ### Can you instead just rebalance, or let admins configure the trade options of regular villagers?
 
-There is another plugin that offers villager trade rebalancing as well as custom trade options, you can find it here: http://dev.bukkit.org/server-mods/rebalance-villagers/
+There is another plugin that offers villager trade rebalancing as well as custom trade options, you can find it here: https://dev.bukkit.org/projects/rebalance-villagers
 
 ### My server's timings report shows that Shopkeepers is using lots of my server's processing time!
 
