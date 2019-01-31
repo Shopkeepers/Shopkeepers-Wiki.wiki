@@ -51,7 +51,7 @@ To create a player shop, you will need a **villager spawn egg** (or whatever ite
 First, you can right-click in air (not on a block) to cycle through the different **shop types** (normal, book, buying, and trading). You can also hold sneak while right-clicking to cycle through the **shopkeeper object types** (villager, sign, witch, ..).  
 Then, right click on a chest to select it, and then right click on another block to place the shopkeeper at that location.
 
-If enbled in the config (setting 'create-player-shop-with-command'), then you can also create player shops by using the **/shopkeeper [shop type] [object type]** command while looking at a chest. This will make the shopkeeper spawn at the targetted side of the chest.
+If enbled in the [config](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Configuration) (setting `create-player-shop-with-command`), then you can also create player shops by using the **/shopkeeper [shop type] [object type]** command while looking at a chest. This will make the shopkeeper spawn at the targetted side of the chest.
 [shop type] and [object type] are optional. If not specified, then either your current selection (the one you made via right clicking with the shop-creation item in hand), or the default will be used.
 
 For editing the shop and setting up trades see [[Editing Shops]] and [[Player Shop Setup]].
