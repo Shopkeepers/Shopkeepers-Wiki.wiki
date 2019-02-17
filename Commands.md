@@ -30,9 +30,13 @@ Use **/shopkeeper remove [player|'all'|'admin']** to remove the players own shop
 
 **/shopkeepers remote \<shopName>** allows opening of **admin** shopkeepers remotely by referencing them by their name, id or unique id.
 
+### Edit
+
+**/shopkeepers edit \[shopName]** allows editing shopkeepers remotely by targeting them, or by referencing them by their name, id or unique id.
+
 ### Transfer
 
-Use **/shopkeepers transfer \<newOwner>** to transfer ownership of a shopkeeper to another player. You must use this command while looking at a chest owned by a shopkeeper.
+Use **/shopkeepers transfer \<newOwner>** to transfer ownership of a shopkeeper to another player. You must use this command while looking at a shopkeeper or the chest owned by a shopkeeper.
 
 ### Trading permission
 
@@ -40,4 +44,4 @@ Use **/shopkeepers setTradePerm \<shop-id> \<tradePerm|-|?>** to set, remove (-)
 
 ### Hire
 
-Use **/shopkeepers setforhire** to set a player shopkeeper for hire. Hold the hire cost in your hand, and look at a chest owned by a shopkeeper when you use this command. This will allow another player to pay the hire cost and gain ownership of that shopkeeper.
+Use **/shopkeepers setforhire** to set a player shopkeeper for hire. Hold the hire cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hire cost and gain ownership of that shopkeeper.
