@@ -77,8 +77,8 @@ shop-creation-item-lore: []
 # Whether to prevent normal usage of the shop-creation item. Players with the
 # bypass permission (usually admins) can bypass this.
 prevent-shop-creation-item-regular-usage: false
-# Whether clicking the delete button of a player shop gives the player the
-# shop-creation item back.
+# Whether deleting (or destroying) a player shopkeeper returns (drops) the
+# shop-creation item.
 deleting-player-shop-returns-creation-item: false
 
 # Whether to allow creating player shops with the /shopkeeper command.
@@ -90,12 +90,6 @@ require-chest-recently-placed: true
 # The maximum distance a player shopkeeper can be placed from its backing
 # chest. This cannot be set to a value greater than 50.
 max-chest-distance: 15
-# Whether to protect player shop chests from being broken. Usually it is
-# recommended to keep this enabled.
-protect-chests: true
-# Whether to delete player shopkeepers when their backing chest is broken.
-delete-shopkeeper-on-break-chest: false
-
 # The default maximum number of shops a player can have. Set to 0 to allow any
 # number of shops.
 max-shops-per-player: 0
@@ -103,6 +97,16 @@ max-shops-per-player: 0
 # number of shops a specific player or group of players can have. Use the
 # shopkeeper.maxshops.<count> permission node pattern to use this feature.
 max-shops-perm-options: 5,15,25
+
+# Whether to protect player shop chests from being accessed or broken. Usually
+# it is recommended to keep this enabled.
+protect-chests: true
+# Whether to prevent item movement from and to protected shop chests (via
+# hoppers, droppers, etc.). Item movement will always be allowed if the chest
+# protection is disabled.
+prevent-item-movement: true
+# Whether to delete player shopkeepers when their backing chest is broken.
+delete-shopkeeper-on-break-chest: false
 
 # If enabled (set to a value greater than 0), Shopkeepers will check for and
 # remove the shops of inactive players once every plugin start. This setting
@@ -404,7 +408,11 @@ msg-name-invalid: "&aThat name is not valid!"
 
 msg-shop-type-disabled: "&7The shop type '{type}' is disabled."
 msg-shop-object-type-disabled: "&7The shop object type '{type}' is disabled."
-msg-must-target-chest: "&7You have to target a chest."
+
+msg-must-target-shop: "&7You have to target a shopkeeper."
+msg-must-target-player-shop: "&7You have to target a player shopkeeper."
+msg-target-entity-is-no-shop: "&7The targeted entity is no shopkeeper."
+msg-target-shop-is-no-player-shop: "&7The targeted shopkeeper is no player shopkeeper."
 msg-unused-chest: "&7No shopkeeper is using this chest."
 msg-not-owner: "&7You are not the owner of this shopkeeper."
 msg-owner-set: "&aNew owner was set to &e{owner}"
@@ -485,6 +493,7 @@ msg-command-description-debug: "Toggles debug mode on and off."
 msg-command-description-list: "Lists all shops for the specified player, or all admin shops."
 msg-command-description-remove: "Removes all shops for the specified player, all players, or all admin shops."
 msg-command-description-remote: "Remotely opens a shop."
+msg-command-description-remote-edit: "Remotely edits a shop."
 msg-command-description-transfer: "Transfers the ownership of a shop."
 msg-command-description-settradeperm: "Sets, removes (-) or displays (?) the trading permission."
 msg-command-description-setforhire: "Sets one of your shops for sale."
