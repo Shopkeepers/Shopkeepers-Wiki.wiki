@@ -39,6 +39,9 @@ permissions:
     shopkeeper.remove.admin:
         description: Remove all admin shops via command
         default: op
+    shopkeeper.give:
+        description: Give shop creation items per command
+        default: op
     shopkeeper.remote:
         description: Remotely open admin shops via command
         default: op
@@ -50,9 +53,6 @@ permissions:
         default: op
     shopkeeper.settradeperm:
         description: Set the trade permissions for admin shops
-        default: op
-    shopkeeper.setforhire:
-        description: Set a shopkeeper to be for hire
         default: op
     shopkeeper.setforhire:
         description: Set a shopkeeper to be for hire
@@ -153,7 +153,9 @@ permissions:
             shopkeeper.remove.others: true
             shopkeeper.remove.all: true
             shopkeeper.remove.admin: true
+            shopkeeper.give: true
             shopkeeper.remote: true
+            shopkeeper.remoteedit: true
             shopkeeper.transfer: true
             shopkeeper.settradeperm: true
             shopkeeper.setforhire: true
