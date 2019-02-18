@@ -26,6 +26,10 @@ Use **/shopkeeper list [player|'admin'] [page]** to list the players own shops (
 
 Use **/shopkeeper remove [player|'all'|'admin']** to remove the players own shops (if no player/'admin' is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **/shopkeeper confirm**.
 
+### Give
+
+**/shopkeepers give \[player] \[amount]** gives the specified player shop creation items.
+
 ### Remote
 
 **/shopkeepers remote \<shopName>** allows opening of **admin** shopkeepers remotely by referencing them by their name, id or unique id.
