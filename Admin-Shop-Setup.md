@@ -1,4 +1,4 @@
-This page describes setup and editing procedures specific to admin shops. For information about editing shops in general, see [[Editing Shops]].
+This page describes setup and editing procedures specific to admin shops. For information about editing shops in general see [[Editing Shops]].
 
 ## Setting up trades
 
