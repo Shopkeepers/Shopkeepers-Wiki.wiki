@@ -4,7 +4,7 @@ And Shopkeepers supports a wide range of object types, which represent the shop 
 ## Shop Types
 
 The default available **admin shop types** are: only **admin** currently.  
-The default available **player shop types** are: **normal** (alias **sell**), **buy**, **trade**, **book**.  
+The default available **player shop types** are: **selling**, **buying**, **trading**, **book**.  
 Each shop type comes with slightly different setup for specifying the trades.
 
 For each shop type there is a permission node a player needs to have in order to create shops of that type. See the [[Permissions Page|Permissions]].
