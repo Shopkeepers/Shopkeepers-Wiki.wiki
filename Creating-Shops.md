@@ -12,7 +12,7 @@ For each shop type there is a permission node a player needs to have in order to
 ## Object Types
 
 Object types are the things which represent the shop in the world, ex. the villager entity by default.  
-The default available object types are: **sign**, **citizen** (alias **npc**), or the **mob name** for all currently supported mob types.
+The default available object types are: **sign**, **npc** (alias **citizen**), or the **mob name** for all currently supported mob types.
 
 For each object type there is a permission node a player needs to have in order to create shops with that object type. See the [[Permissions Page|Permissions]].  
 Additionally, each object type can be globally disabled in the config. See the [[Configuration Page|Configuration]]. Some object types might be disabled by default.
