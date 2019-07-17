@@ -20,7 +20,7 @@ Maven repository for dev builds (snapshots): https://nexus.lichtspiele.org/repos
 
 Some community members have translated the wiki into different languages, which are linked below. They are maintained independently and might therefore not always be up-to-date.
 
-* [https://github.com/Polar-Pumpkin/Shopkeepers-Chinese-Wiki/wiki](Chinese Wiki)
+* [Chinese Wiki](https://github.com/Polar-Pumpkin/Shopkeepers-Chinese-Wiki/wiki)
 
 ### Getting started
 
