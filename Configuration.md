@@ -16,6 +16,8 @@ If you run into issues with your customized configuration, try if the issue pers
 config-version: 1
 # The initial debugging state of the plugin.
 debug: false
+# Additional debugging options.
+debug-options: []
 # Whether to report anonymous usage statistics to https://bStats.org
 # All reported information can be found here:
 # https://bstats.org/plugin/bukkit/Shopkeepers
@@ -46,9 +48,9 @@ enable-spawn-verifier: false
 # If enabled, Shopkeepers tries to bypass other plugins which deny mob spawning
 # (ex. land protection plugins).
 bypass-spawn-blocking: true
-# If enabled, Shopkeepers tries to bypass other plugins which deny interaction
-# with the shopkeepers.
-bypass-shop-interaction-blocking: false
+# If enabled, Shopkeepers takes into account whether other plugins deny
+# interaction with the shopkeepers.
+check-shop-interaction-result: false
 
 # If enabled, players will only be able to place shopkeepers where they have
 # permission from WorldGuard to build or where the 'allow-shop' flag is set.
@@ -153,6 +155,11 @@ enabled-living-shops:
 - SLIME
 - MAGMA_CUBE
 - SQUID
+- HORSE
+- MULE
+- DONKEY
+- SKELETON_HORSE
+- ZOMBIE_HORSE
 - EVOKER
 - VEX
 - VINDICATOR
@@ -166,6 +173,14 @@ enabled-living-shops:
 - TROPICAL_FISH
 - DROWNED
 - DOLPHIN
+- CAT
+- PANDA
+- PILLAGER
+- RAVAGER
+- LLAMA
+- TRADER_LLAMA
+- WANDERING_TRADER
+- FOX
 
 # With the old behavior the mobs can be pushed around and their AI and gravity
 # is handled by minecraft itself. With the new behavior all their vanilla AI is
@@ -245,7 +260,7 @@ name-item-lore: []
 
 # Whether the editor menu of player shops contains an options to open the
 # shop's chest.
-enable-chest-option-on-player-shop: false
+enable-chest-option-on-player-shop: true
 # The item type of the open-chest button.
 chest-item: CHEST
 
@@ -258,10 +273,23 @@ delete-item: BONE
 
 # Whether to prevent trading with non-shopkeeper villagers.
 disable-other-villagers: false
-# Whether to block all regular non-shopkeeper villagers from spawning.
+# Whether to block regular non-shopkeeper villagers from spawning. Villagers
+# spawned by plugins, spawn eggs, mob spawners or by curing zombie villagers
+# are however not affected by this.
 block-villager-spawns: false
+# Whether to prevent curing of zombie villagers.
+disable-zombie-villager-curing: false
 # Whether non-shopkeeper villagers can be hired.
 hire-other-villagers: false
+
+# Whether to prevent trading with non-shopkeeper wandering traders.
+disable-wandering-traders: false
+# Whether to block non-shopkeeper wandering traders and trader llamas from
+# spawning. Wandering traders and trader llamas spawned by plugins, spawn eggs
+# or mob spawners are however not affected by this.
+block-wandering-trader-spawns: false
+# Whether non-shopkeeper wandering traders can be hired.
+hire-wandering-traders: false
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Hiring
@@ -390,18 +418,14 @@ msg-button-next-page-lore: []
 msg-button-current-page: "&6Page {page} of {max_page}"
 msg-button-current-page-lore: []
 
-msg-button-name: "&aSet Shop Name"
+msg-button-name: "&aSet shop name"
 msg-button-name-lore:
 - Lets you rename
 - your shopkeeper
-msg-button-chest: "&aView Chest Inventory"
+msg-button-chest: "&aView chest inventory"
 msg-button-chest-lore:
 - Lets you view the inventory
 - your shopkeeper is using
-msg-button-type: "&aChoose Appearance"
-msg-button-type-lore:
-- Changes the look
-- of your shopkeeper
 msg-button-delete: "&4Delete"
 msg-button-delete-lore:
 - Closes and removes
@@ -409,6 +433,105 @@ msg-button-delete-lore:
 msg-button-hire: "&aHire"
 msg-button-hire-lore:
 - Buy this shopkeeper
+
+msg-button-sign-variant: "&aChoose sign variant"
+msg-button-sign-variant-lore:
+- "Changes the sign's"
+- "wood type"
+msg-button-baby: "&aToggle baby variant"
+msg-button-baby-lore:
+- "Toggles between the mob's"
+- "baby and adult variant"
+msg-button-sitting: "&aToggle sitting pose"
+msg-button-sitting-lore:
+- "Toggles the mob's"
+- "sitting pose"
+msg-button-cat-variant: "&aChoose cat variant"
+msg-button-cat-variant-lore:
+- "Changes the cat's look"
+msg-button-collar-color: "&aChoose collar color"
+msg-button-collar-color-lore:
+- "Changes the mob's"
+- "collar color"
+msg-button-wolf-angry: "&aToggle angry wolf"
+msg-button-wolf-angry-lore:
+- "Toggles the wolf's"
+- "angry state"
+msg-button-carrying-chest: "&aToggle carrying chest"
+msg-button-carrying-chest-lore:
+- "Toggles whether the mob"
+- "is carrying a chest"
+msg-button-horse-color: "&aChoose horse color"
+msg-button-horse-color-lore:
+- "Changes the color"
+- "of the horse"
+msg-button-horse-style: "&aChoose horse style"
+msg-button-horse-style-lore:
+- "Changes the coat pattern"
+- "of the horse"
+msg-button-horse-armor: "&aChoose horse armor"
+msg-button-horse-armor-lore:
+- "Changes the armor"
+- "of the horse"
+msg-button-llama-variant: "&aChoose llama variant"
+msg-button-llama-variant-lore:
+- "Changes the llama's look"
+msg-button-llama-carpet-color: "&aLlama carpet color"
+msg-button-llama-carpet-color-lore:
+- "Changes the llama's"
+- "carpet color"
+msg-button-creeper-charged: "&aToggle charged creeper"
+msg-button-creeper-charged-lore:
+- "Toggles the creeper's"
+- "charged state"
+msg-button-fox-variant: "&aChoose fox variant"
+msg-button-fox-variant-lore:
+- "Changes the fox's look"
+msg-button-fox-crouching: "&aToggle crouching pose"
+msg-button-fox-crouching-lore:
+- "Toggles the fox's"
+- "crouching pose"
+msg-button-fox-sleeping: "&aToggle sleeping pose"
+msg-button-fox-sleeping-lore:
+- "Toggles the fox's"
+- "sleeping pose"
+msg-button-mooshroom-variant: "&aChoose mooshroom variant"
+msg-button-mooshroom-variant-lore:
+- "Changes the look"
+- "of the mooshroom"
+msg-button-panda-variant: "&aChoose panda variant"
+msg-button-panda-variant-lore:
+- "Changes the panda's look"
+msg-button-parrot-variant: "&aChoose parrot variant"
+msg-button-parrot-variant-lore:
+- "Changes the parrot's look"
+msg-button-pig-saddle: "&aToggle pig saddle"
+msg-button-pig-saddle-lore:
+- "Toggles the pig's saddle"
+msg-button-sheep-color: "&aChoose sheep color"
+msg-button-sheep-color-lore:
+- "Changes the sheep's"
+- "wool color"
+msg-button-sheep-sheared: "&aToggle sheared sheep"
+msg-button-sheep-sheared-lore:
+- "Toggles the sheep's"
+- "sheared state"
+msg-button-villager-profession: "&aChoose villager profession"
+msg-button-villager-profession-lore:
+- "Changes the profession"
+- "of the villager"
+msg-button-villager-variant: "&aChoose villager variant"
+msg-button-villager-variant-lore:
+- "Changes the look"
+- "of the villager"
+msg-button-villager-level: "&aChoose villager level"
+msg-button-villager-level-lore:
+- "Changes the level"
+- "of the villager"
+msg-button-zombie-villager-profession: "&aChoose villager profession"
+msg-button-zombie-villager-profession-lore:
+- "Changes the profession"
+- "of the zombie villager"
 
 msg-trading-title-prefix: "&2"
 msg-trading-title-default: "Shopkeeper"
@@ -449,6 +572,7 @@ msg-trade-perm-set: "&aThe shop's trading permission has been set to '&e{perm}&a
 msg-trade-perm-removed: "&aThe shop's trading permission '&e{perm}&a' has been removed!"
 msg-trade-perm-view: "&aThe shop's current trading permission is '&e{perm}&a'."
 
+msg-zombie-villager-curing-disabled: "&7Curing of zombie villagers is disabled."
 msg-must-hold-hire-item: "&7You have to hold the required hire item in your hand."
 msg-set-for-hire: "&aThe Shopkeeper was set for hire."
 msg-hired: "&aYou have hired this shopkeeper!"
