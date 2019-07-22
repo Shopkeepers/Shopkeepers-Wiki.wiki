@@ -7,7 +7,6 @@
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
 * [Will you add support for currency plugins (integrate with Vault)?](Frequently-Asked-Questions#will-you-add-support-for-currency-plugins-integrate-with-vault)
 * [How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?](Frequently-Asked-Questions#how-can-i-get-shopkeepers-to-spawn-when-some-other-plugin-like-worldguard-blocks-them)
-* [Can I have more than eight trades on a shopkeeper?](Frequently-Asked-Questions#can-i-have-more-than-eight-trades-on-a-shopkeeper)
 * [Can you instead just rebalance, or let admins configure the trade options of regular villagers?](Frequently-Asked-Questions#can-you-instead-just-rebalance-or-let-admins-configure-the-trade-options-of-regular-villagers)
 * [My server's timings report shows that Shopkeepers is using lots of my server's processing time!](Frequently-Asked-Questions#my-servers-timings-report-shows-that-shopkeepers-is-using-lots-of-my-servers-processing-time)
 * [Oh wise Nisovin, how can I create a successful economy?](Frequently-Asked-Questions#oh-wise-nisovin-how-can-i-create-a-successful-economy)
@@ -68,7 +67,9 @@ WorldGuard for example has a [configuration option](http://wiki.sk89q.com/wiki/W
 
 ### Can you instead just rebalance, or let admins configure the trade options of regular villagers?
 
-There is another plugin that offers villager trade rebalancing as well as custom trade options, you can find it here: https://dev.bukkit.org/projects/rebalance-villagers
+The goal of this plugin is to provide custom item-based shops that are easy to setup. Modifying the trading options  and the progression of vanilla villagers is a different goal and therefore out of scope for this plugin.
+
+In the past there have been other plugins that offer villager trade rebalancing as well as custom trade options (such as https://dev.bukkit.org/projects/rebalance-villagers and https://www.spigotmc.org/resources/custom-village-trades.25792/). However, as of right now these plugins seem to be outdated.
 
 ### My server's timings report shows that Shopkeepers is using lots of my server's processing time!
 
