@@ -46,7 +46,7 @@ If you like this plugin, consider supporting its developers by making a donation
 | :---: | :---: | :---: |
 | Minecraft-Servers-Listing.com | TRS Game Servers | terminalserver.us |
 | Minewind | mercurialmusic | timitimitimi |
-|   |   |   |
+| FatherWh0 (merchantvillages.com) |   |   |
 
 ### Want to help? Looking for a documenter!
 
