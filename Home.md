@@ -12,6 +12,7 @@ Shopkeepers is a Bukkit plugin which allows you to set up custom villager shopke
 **Wiki**: https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki  
 **Issue Tracker**: https://github.com/Shopkeepers/Shopkeepers/issues  
 **Source code**: https://github.com/Shopkeepers/Shopkeepers/  
+**Discord Server**: https://discord.gg/d9NKd5z  
 
 Maven repository for releases: https://nexus.lichtspiele.org/repository/releases/  
 Maven repository for dev builds (snapshots): https://nexus.lichtspiele.org/repository/snapshots/  
