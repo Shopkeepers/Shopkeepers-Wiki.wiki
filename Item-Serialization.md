@@ -3,8 +3,9 @@ Shopkeepers for example uses this for storing items inside its data.yml file. An
 
 This page requires updating whenever new meta data is added to items, or when Bukkit/Spigot changes something on their item serialization. The current version is based on: **1.14.4-R0.1-SNAPSHOT** (from 14.08.2019)
 
-Depending on the item's type, it can contain different data. First, the data that is **common to all items** is described:
+Depending on the item's type, it can contain different data.
 
+## Data common to all items:
 ```
 path-to-item:
   ==: org.bukkit.inventory.ItemStack
