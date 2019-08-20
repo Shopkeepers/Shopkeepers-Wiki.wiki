@@ -1,66 +1,66 @@
 Usually commands are not needed to create or setup shops. Most of the listed commands are therefore only useful for admins. Information about the required permission node for each command can be found at the [[Permissions]] page.
 
-### `/shopkeepers help`
+#### `/shopkeepers help`
 
 Displays the available commands. Commands for which the player doesn't have the needed permission will be hidden.
 
-### `/shopkeepers [shop type] [object type]`
+#### `/shopkeepers [shop type] [object type]`
 
 Creates an admin shopkeeper at the targeted block.  
 If creating player shops via command is enabled in the config and the executing player targets a chest block, this will create a player shopkeeper.
 
-### `/shopkeepers reload`
+#### `/shopkeepers reload`
 
 Reloads the plugin. This will save any unsaved changes and then reload the config file.
 
-### `/shopkeeper list [player|'admin'] [page]`
+#### `/shopkeeper list [player|'admin'] [page]`
 
 Lists the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, or all admin shops. The listing is divided into pages.
 
-### `/shopkeeper remove [player|'all'|'admin']`
+#### `/shopkeeper remove [player|'all'|'admin']`
 
 Removes the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **`/shopkeeper confirm`**.
 
-### `/shopkeepers give [player] [amount]`
+#### `/shopkeepers give [player] [amount]`
 
 Gives the specified player the specified amount of shop creation items.
 
-### `/shopkeepers remote <shopName>`
+#### `/shopkeepers remote <shopName>`
 
 Allows opening of **admin** shopkeepers remotely by referencing them by their name, id or unique id.
 
-### `/shopkeepers edit [shopName]`
+#### `/shopkeepers edit [shopName]`
 
 Allows editing shopkeepers remotely by targeting them, or by referencing them by their name, id or unique id.
 
-### `/shopkeepers transfer <newOwner>`
+#### `/shopkeepers transfer <newOwner>`
 
 Transfers ownership of the targeted shopkeeper to another player.
 
-### `/shopkeepers setTradePerm <shop-id> <tradePerm|-|?>`
+#### `/shopkeepers setTradePerm <shop-id> <tradePerm|-|?>`
 
 Set, removes (-) or displays (?) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required, additionally to the general trading permission, when a player tries to trade with the affected shopkeeper.
 
-### `/shopkeepers setforhire`
+#### `/shopkeepers setforhire`
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
 
 ## Debugging and auxiliary commands
 
-### `/shopkeepers debug`
+#### `/shopkeepers debug`
 
 Toggles the debug mode on and off. The debug mode can also be set inside the config.
 
 With debug mode enabled, the plugin logs additional information to the server console in various situations, which might help with troubleshooting issues.
 
-### `/shopkeepers check`
+#### `/shopkeepers check`
 
 Prints statistics about the amount of loaded chunks, entities, loaded shopkeepers and the time spent for AI and gravity processing.
 
-### `/shopkeepers checkitem`
+#### `/shopkeepers checkitem`
 
 Prints debug information about the held items and compares the items in main and off hand.
 
-### `/shopkeepers yaml`
+#### `/shopkeepers yaml`
 
 Prints Bukkit's yaml serialization of the item held in hand and the formatted item data that can be used in the config.
