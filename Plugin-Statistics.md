@@ -1,3 +1,5 @@
+![Plugin usage statistics](https://bstats.org/signatures/bukkit/Shopkeepers.svg)
+
 This plugin uses [bStats](https://bstats.org/plugin/bukkit/Shopkeepers/) to collect **anonymous** statistics, which helps determining how many servers are using the plugin, which minecraft versions it is used with the most, and to which degree the different features are used.
 
 Here is a list of all currently tracked information:
