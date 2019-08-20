@@ -29,6 +29,8 @@ The sidebar of this wiki should guide you pretty well through the various topics
 You can start by checking out the [[installation|Installation and Updating]] and [[configuration|Configuration]] instructions. Once Shopkeepers is running, you can start [[creating shops|Creating Shops]]!  
 If you are having issues or further questions, checkout the [[FAQ|Frequently-Asked-Questions]].
 
+If you encounter any issues or mistakes while reading the wiki, consider letting us know by creating an issue ticket!
+
 ### Thanks to
 
 * [All contributors!](https://github.com/Shopkeepers/Shopkeepers/graphs/contributors)
