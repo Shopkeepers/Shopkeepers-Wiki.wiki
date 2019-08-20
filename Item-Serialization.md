@@ -20,7 +20,7 @@ path-to-item:
     - <lore line>
     - < .. more lore lines .. >
     custom-model-data: <custom model data integer value>
-    BlockStateTag: <serialized block state data> # concretize/example? same format as PublicBukkitValues
+    BlockStateTag: <serialized block state data> # TODO concretize/example?
     enchants:
       <enchantment name>: <enchantment level>
       < .. more enchantment entries .. >
