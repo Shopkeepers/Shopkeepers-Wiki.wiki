@@ -31,7 +31,7 @@ For compatibility with older versions of Shopkeepers there exist alternative per
 
 Every shopkeeper entity's AI will be overwritten so it doesn't wander away and is invulnerable to damage. It will also teleport back to its spawn location after a few seconds if it gets bumped out of place.
 
-If you want to use other entity types you might want to try out Shopkeeper's integration with the Citizens plugin! You can find more information about that [[here|Citizen Shopkeepers]].
+If you want to use other entity types you might want to try out Shopkeeper's integration with the Citizens plugin! You can find more information about that [[here|Citizens Shopkeepers]].
 
 ## Shop creation
 
