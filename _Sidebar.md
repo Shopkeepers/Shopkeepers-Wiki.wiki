@@ -11,7 +11,7 @@
 * [[Editing Shops]]
 * [[Admin Shop Setup]]
 * [[Player Shop Setup]]
-* [[Citizen Shopkeepers]]
+* [[Citizens Shopkeepers]]
 
 #### [[Commands]]
 
