@@ -1,4 +1,4 @@
-Usually commands are not needed to create or setup shops. Most of the listed commands are therefore only useful for admins. Information about the required permission node for each command can be found at the [[Permissions]] page.
+Usually commands are not needed to create or setup shops. Most of the listed commands are therefore only useful for admins. Information about the required permission nodes for each command can be found at the [[Permissions]] page.
 
 #### `/shopkeepers help`
 
