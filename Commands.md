@@ -39,7 +39,7 @@ Transfers ownership of the targeted shopkeeper to another player.
 
 #### `/shopkeepers setTradePerm <shop-id> <tradePerm|-|?>`
 
-Set, removes (-) or displays (?) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required, additionally to the general trading permission, when a player tries to trade with the affected shopkeeper.
+Sets, removes (-) or displays (?) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required, additionally to the general trading permission, when a player tries to trade with the affected shopkeeper.
 
 #### `/shopkeepers setforhire`
 
