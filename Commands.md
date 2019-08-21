@@ -63,4 +63,4 @@ Prints debug information about the held items and compares the items in main and
 
 #### `/shopkeepers yaml`
 
-Prints Bukkit's yaml serialization of the item held in hand and the formatted item data that can be used in the config.
+Prints Bukkit's yaml serialization of the item held in hand and the formatted item data that can be used in the config. The output gets also logged to the console for easier copying and because it is often too large for the in-game chat.
