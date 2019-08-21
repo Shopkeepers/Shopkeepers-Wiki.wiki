@@ -57,6 +57,10 @@ With debug mode enabled, the plugin logs additional information to the server co
 
 Prints statistics about the amount of loaded chunks, entities, loaded shopkeepers and the time spent for AI and gravity processing.
 
+#### `/shopkeepers debugCreateShops [shopCount]`
+
+Creates the specified amount of admin shopkeepers. This might be useful for performance testing. Starting at the player's location, the shopkeepers are spawned next to each other in the x direction with a spacing of 1 block between them.
+
 #### `/shopkeepers checkitem`
 
 Prints debug information about the held items and compares the items in main and off hand.
