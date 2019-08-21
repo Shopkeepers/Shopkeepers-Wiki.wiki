@@ -53,6 +53,10 @@ currency-item:
   - HIDE_ENCHANTS
 ```
 
+### Command `/shopkeepers yaml`
+
+The `/shopkeepers yaml` [[command|Commands]] can be used to print Bukkit's yaml serialization of the item held in hand, as well as the formatted item data for use inside the config. The output gets also logged to the console for easier copying (and because it is often too large for the in-game chat).
+
 ### Item matching
 
 When checking if some in-game item matches the item data specified in the config, we only check if it contains the specified data. So this does **not** check for item data equality, but instead the checked item is **able to contain additional data** but still get matched. For example, when specifying
