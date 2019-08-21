@@ -1,10 +1,85 @@
 Usually the default config should already come with sane default values to let Shopkeepers work right out the box after installation. And if you want to make adjustments, it should contain comments with all the information you need for that.
 
-However, when the plugin adds missing settings to the config (usually as result of plugin updates) those comments get removed currently. You can then always find the default configuration here, formatted and with all the comments.
-
-Or alternatively, an always up-to-date version of the default configuration file can also be found [[here | https://github.com/Shopkeepers/Shopkeepers/blob/master/src/main/resources/config.yml]].
+However, when the plugin adds missing settings to the config (usually as result of plugin updates) those comments get removed currently. You can then always find the **default configuration** here (at the bottom of this page), formatted and with all the comments. Or alternatively, an always up-to-date version of the default configuration file can also be found [[here | https://github.com/Shopkeepers/Shopkeepers/blob/master/src/main/resources/config.yml]].
 
 If you run into issues with your customized configuration, try if the issue persists when using the default configuration.
+
+## Item data
+
+This section describes how items are specified inside the config.
+
+The used format is derived from [[Bukkit's item serialization|Item-Serialization]] (the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from YAML files, such as it is the case for Shopkeepers' `data.yml` file).
+
+To make the format slightly easier to use by hand inside the config, a few adaptations have been made:
+* The meta data of the item (anything that is located inside the `meta` section of Bukkit's item serialization) is placed at the same level / the same section as the item's type. For example:
+  * Display name, lore, enchantments, etc.
+* Any (common) data that is not required for our purpose or can easily be restored by the plugin is omitted. For example:
+  * The item's `amount`
+  * The item's version `v`
+  * The data type ids `==: org.bukkit.inventory.ItemStack` and `==: ItemMeta`.  
+Note that for all other, lower-level item data with these data type ids, they are still required (eg. `==: org.bukkit.attribute.AttributeModifier` for attribute modifiers, or `==: Pattern` for banner patterns, etc.).
+  * The item's `meta-type` id
+* The display name and lore support color/formatting codes starting with `&` (instead of using minecraft's `§`), eg. `&a` for green. See https://minecraft.gamepedia.com/Formatting_codes for a list of all existing formatting codes in minecraft.
+* For specifying an item without any special data, a more compact representation is used. For example: 
+  ```YAML
+  shop-creation-item: VILLAGER_SPAWN_EGG
+  ```
+  instead of
+  ```YAML
+  shop-creation-item:
+    type: VILLAGER_SPAWN_EGG
+  ```
+
+Note that the YAML format is **indention sensitive**. If you run into issues with your config not getting loaded correctly, make sure that you are using **spaces instead of tabs** and check your config with some YAML syntax checker available online, such as for example https://yamlvalidator.com/ or https://yamlchecker.com/.  
+Also make sure that you haven't misspelled any of the item's attributes.
+
+#### Common mistakes:
+* `enchantments` instead of `enchants`
+* `display name` instead of `display-name`
+* `damage` instead of `Damage`
+
+### Example:
+
+```YAML
+currency-item:
+  type: EMERALD
+  display-name: '&aA fancy looking crystal'
+  lore:
+  - 'It looks precious.'
+  - 'I might be able to sell it.'
+  enchants:
+    DURABILITY: 1
+  ItemFlags:
+  - HIDE_ENCHANTS
+```
+
+### Item matching
+
+When checking if some in-game item matches the item data specified in the config, we only check if it contains the specified data. So this does **not** check for item data equality, but instead the checked item is **able to contain additional data** but still get matched. For example, when specifying
+```YAML
+shop-creation-item:
+  type: VILLAGER_SPAWN_EGG
+  display-name: '&aShopkeeper egg'
+```
+inside the config, any villager spawn egg item with display name `&aShopkeeper egg` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
+
+Also note that specified list data (such as item lore) has to perfectly match (it's not pssible for the checked item to contain additional lore lines), while for data such as enchantments it is possible for a matching item to contain enchantments additional to the ones specified in the config.
+
+Another limitation (due to the simple nature of the implementation) is that it is currently not possible to specify that a matching item is supposed to **not contain** certain data. For example, it is not possible to specify that an item is supposed to not have a special display name, or not contain any lore or enchantments. Both
+```YAML
+shop-creation-item:
+  type: VILLAGER_SPAWN_EGG
+```
+and
+```YAML
+shop-creation-item:
+  type: VILLAGER_SPAWN_EGG
+  display-name: ''
+```
+will allow players to use any villager spawn egg item to create shopkeepers, regardless of whether the used item has a custom display name or not.
+
+
+## Default configuration
 
 ```YAML
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
