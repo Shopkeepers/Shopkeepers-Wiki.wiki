@@ -68,3 +68,5 @@ Prints debug information about the held items and compares the items in main and
 #### `/shopkeepers yaml`
 
 Prints Bukkit's yaml serialization of the item held in hand, as well as its formatted item data for use inside the config. The output gets also logged to the console for easier copying (and because it is often too large for the in-game chat).
+
+Note: The item's raw Minecraft NBT data can for example be inspected by storing the item inside a chest and then using Minecraft's own [`/data get block <pos>` command](https://minecraft.gamepedia.com/Commands/data) on that chest block.
