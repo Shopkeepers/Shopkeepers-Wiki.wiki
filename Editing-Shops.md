@@ -15,7 +15,7 @@ The new name gets verified using a regular expression specified in the [[config|
 
 ### Changing the object variant
 
-Some shop object types provide multiple variants you can select from inside the editor window. For example, for a villager shopkeeper you can cycle through the villager professions by clicking on the wool block.
+Some shop object types provide multiple variants you can select from inside the editor window. For example, for a villager shopkeeper you can cycle through the various villager professions and biome types by clicking the corresponding items.
 
 ### Deleting the shop
 
