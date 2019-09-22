@@ -4,6 +4,10 @@ However, when the plugin adds missing settings to the config (usually as result 
 
 If you run into issues with your customized configuration, try if the issue persists when using the default configuration.
 
+## Translations
+
+See [[Translations]] for changing the language that is used for the plugin's messages.
+
 ## Item data
 
 This section describes how items are specified inside the config.
