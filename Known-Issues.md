@@ -16,7 +16,7 @@ On later versions of ClearLagg, it should be possible to configure it to ignore 
 ## Previous minecraft versions:
 
 * On early versions of Shopkeepers, server crashes and improper shutdowns might cause living non-citizens shopkeeper entities to duplicate sometimes.
-* The `always-show-nameplates` setting is no longer working on MC 1.8.
+* The `always-show-nameplates` setting is not working on MC 1.8. On later versions it works again.
 * In the latest MC 1.8.x versions minecraft's trading logic has slightly changed (and by that the one of Shopkeepers as well): If a trade requires an item with special data (like a custom name, lore, enchantments, etc.), minecraft is now only allowing this trade if the offered item contains all of this data as well. The offered item may however contain additional data.
 * On MC 1.9 and MC 1.10 any spawn egg type is accepted as shop creation item. If you are updating, you may have to change the data value to '0' in the config for spawn eggs to work at all. For 1.11 and later there is a new config setting to specifiy the spawn egg mob type (see changelog of v1.83).
 * Shopkeepers using skeleton or zombie variants after updating to MC 1.11 or above can not be loaded again (will be lost) when switching back to a previous minecraft version.
