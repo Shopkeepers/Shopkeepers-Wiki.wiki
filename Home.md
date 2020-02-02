@@ -51,7 +51,7 @@ If you like this plugin, consider supporting its developers by making a donation
 | Minecraft-Servers-Listing.com | TRS Game Servers | terminalserver.us |
 | Minewind | mercurialmusic | timitimitimi |
 | FatherWh0 (merchantvillages.com) | lukeeexd (tws-mc.com) | PapaJuan |
-| EmeraldHaze (Ninjalette) |   |   |
+| EmeraldHaze (Ninjalette) | Espen |   |
 
 ### Want to help? Looking for a documenter!
 
