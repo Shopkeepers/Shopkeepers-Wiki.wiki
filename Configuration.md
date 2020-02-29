@@ -71,7 +71,7 @@ shop-creation-item:
 ```
 inside the config, any villager spawn egg item with display name `&aShopkeeper egg` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
 
-Also note that specified list data (such as item lore) has to perfectly match (it's not pssible for the checked item to contain additional lore lines), while for data such as enchantments it is possible for a matching item to contain enchantments additional to the ones specified in the config.
+Also note that specified list data (such as item lore) has to perfectly match (it's not possible for the checked item to contain additional lore lines), while for data such as enchantments it is possible for a matching item to contain enchantments additional to the ones specified in the config.
 
 Another limitation (due to the simple nature of the implementation) is that it is currently not possible to specify that a matching item is supposed to **not contain** certain data. For example, it is not possible to specify that an item is supposed to not have a special display name, or not contain any lore or enchantments. Both
 ```YAML
