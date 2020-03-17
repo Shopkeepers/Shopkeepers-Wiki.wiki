@@ -15,6 +15,7 @@ On later versions of ClearLagg, it should be possible to configure it to ignore 
 * **Ultimate_Economy**: This plugin seems to incorrectly treat Shopkeepers' editor inventory views as its own custom inventory views (due to having 'editor' in the view title), making it impossible to click anything inside the shopkeeper editor view and thereby impossibly to setup trades. For reference: https://www.spigotmc.org/threads/ultimate_economy.331584/page-10#post-3540110
 * **MythicMobsExtension** (not yet tested by myself): According to a user report this plugin somehow causes the shopkeeper trading and editor views to instantly close again.
 * Minecraft may log 'Unable to resolve BlockEntity for ItemStack ...' messages during ItemStack migrations. You can safely ignore these debug messages.
+* **[Moneynote](https://www.spigotmc.org/resources/moneynote-convert-digital-money-into-paper.59554/)**: In order to get Moneynote items to work inside Shopkeeper trades you will need to disable their `glow` effect, disable `reject-villager-trading`, and remove the `%signer%` line from the item's lore. If you are on MC 1.8.x you need to use Shopkeepers v2.2.3 (available on the Discord server, pinned in channel `announcements`).
 
 ## Previous minecraft versions:
 
