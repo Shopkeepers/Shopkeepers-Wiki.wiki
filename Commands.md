@@ -25,9 +25,9 @@ Removes the player's own shops (if no player nor `'admin'` is specified), the sh
 
 Gives the specified player the specified amount of shop creation items.
 
-#### `/shopkeepers remote <shopName>`
+#### `/shopkeepers remote <shopName> [player]`
 
-Allows opening of **admin** shopkeepers remotely by referencing them by their name, id or unique id.
+Remotely opens the specified shop. The shop can be identified by name, id, unique id, or by looking at it. Optionally, and if the command executor has the `shopkeeper.remote.otherplayers` permission, the shop can also be opened for another player.
 
 #### `/shopkeepers edit [shopName]`
 
