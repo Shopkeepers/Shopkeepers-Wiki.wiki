@@ -25,11 +25,13 @@ There is a configuration option for this though: ```prevent-trading-with-own-sho
 
 The items offered for the trade probably don't match the required items. Minecraft requires that the offered items contain the same internal data as the required items.
 
-Not all of this internal item data might be visible to the player: You might have to use tools to compare the internal data of the items involved (ex. the plugin [PowerNBT](https://www.spigotmc.org/resources/powernbt.9098/)).
+Not all of this internal item data might be visible to the player: You might have to use tools to compare the internal data of the items involved (ex. the plugin [PowerNBT](https://www.spigotmc.org/resources/powernbt.9098/), or move the involved items into a chest and then use Minecraft's `/data get block <coords>` command).
+
+If you enable the debug mode you might get detailed additional information in the console log when a certain trade fails.
 
 Often those types of issues are caused when slightly differing variants of the same item are somehow being created on your server. Some plugins might for example add internal data to the items they create, in order to track the source, owner, or other information together with the item.
 
-If you enable the debug mode you might get detailed additional information in the console log when a certain trade fails.
+Some plugins add a dummy enchantment to items to produce a glowing effect. Depending on the loading order of plugins (which is mostly random, so you cannot rely on it to always be the same) this dummy enchantment cannot be loaded for the item stored inside the shopkeeper when the server restarts. This causes the item to lose this enchantment and it then no longer matches the passed items which still have this enchantment. To resolve this issue you will (unfortunately) need to avoid using this glowing effect.
 
 ### The shop doesn't accept my head items!
 
@@ -45,6 +47,7 @@ If the result item of the trade shows up, but you cannot pick it up, that could 
 * Shopkeeper might not be supporting all kinds of inventory clicks. Try to pick up the item with an ordinary left mouse click.
 * There might be a discrepancy between what the server and the client 'see': Make sure that your client's minecraft version matches the server's version and that you are not using any mods.  
 Otherwise: Some plugins might be modifying outgoing/incoming communication between the client and the server (ex. protocol-compatibility plugins, or plugins that try to hide some otherwise visible item data from the players, ..). Try if you can reproduce this issue without other plugins on the server, and then figure out which other plugin is causing this issue.
+* If you have the setting `use-strict-item-comparison` enabled, the trade might get prevented because the required and the offered items are not perfectly matching. Minecraft is more lenient: It will allow the trade even if the offered item has additional data which the required items is missing. Unfortunately I cannot prevent the trade's result item to show up in this case, because the Minecraft client will always show the item when it believes that the trade should work (even though we prevent it due to this setting).
 
 Turning debug mode on might provide additional information in the console log when the trade fails.
 
