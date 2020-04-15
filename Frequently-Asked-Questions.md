@@ -47,7 +47,7 @@ If the result item of the trade shows up, but you cannot pick it up, that could 
 * Shopkeeper might not be supporting all kinds of inventory clicks. Try to pick up the item with an ordinary left mouse click.
 * There might be a discrepancy between what the server and the client 'see': Make sure that your client's minecraft version matches the server's version and that you are not using any mods.  
 Otherwise: Some plugins might be modifying outgoing/incoming communication between the client and the server (ex. protocol-compatibility plugins, or plugins that try to hide some otherwise visible item data from the players, ..). Try if you can reproduce this issue without other plugins on the server, and then figure out which other plugin is causing this issue.
-* If you have the setting `use-strict-item-comparison` enabled, the trade might get prevented because the required and the offered items are not perfectly matching. Minecraft is more lenient: It will allow the trade even if the offered item has additional data which the required items is missing. Unfortunately I cannot prevent the trade's result item to show up in this case, because the Minecraft client will always show the item when it believes that the trade should work (even though we prevent it due to this setting).
+* If you have the setting `use-strict-item-comparison` enabled, the trade might get prevented because the required and the offered items are not perfectly matching. Minecraft is more lenient: It will allow the trade even if the offered item has additional data which the required item is missing. Unfortunately I cannot prevent the trade's result item to show up in this case, because the Minecraft client will always show the item when it believes that the trade should work (even though we prevent it due to this setting).
 
 Turning debug mode on might provide additional information in the console log when the trade fails.
 
@@ -57,7 +57,7 @@ Try setting the file-encoding option in the config file to "UTF-8". And make sur
 
 ### I can't use color codes for shopkeeper names!
 
-Every time a shopkeeper is renamed the new name gets validated first. The plugin uses a regular expression for this validation which you can find and edit in the config file. This regular expression specifies which characters can be used for the name and how long the name has to be at least and at maximum. By default this regular expression might not contain the color code character `&`. So in order to allow colors for shopkeeper names you have to add that character to the regular expression in the config.
+Every time a shopkeeper is renamed the new name gets validated first. The plugin uses a regular expression for this validation, which you can find and edit in the config file. This regular expression specifies which characters can be used for the name and how long the name has to be at least and at maximum. By default this regular expression might not contain the color code characters `&` and `§`. In order to allow colors for shopkeeper names you have to add these characters to the regular expression in the config. I.e. set `name-regex: [A-Za-z0-9&§ ]{3,25}`
 
 ### Will you add support for currency plugins (integrate with Vault)?
 
@@ -73,6 +73,12 @@ WorldGuard for example has a [configuration option](http://wiki.sk89q.com/wiki/W
 The goal of this plugin is to provide custom item-based shops that are easy to setup. Modifying the trading options  and the progression of vanilla villagers is a different goal and therefore out of scope for this plugin.
 
 In the past there have been other plugins that offer villager trade rebalancing as well as custom trade options (such as https://dev.bukkit.org/projects/rebalance-villagers and https://www.spigotmc.org/resources/custom-village-trades.25792/). However, as of right now these plugins seem to be outdated.
+
+### Can I sell more than a single stack of items?
+
+Nope. The Minecraft trading interface only supports a single result item stack. Changing editor and the trading interface to support multiple item stacks for the result is out of scope for this plugin.
+
+If you want to trade 1 item for multiple stacks of another item, consider using an intermediate currency item. For example, instead of trying to sell 8 stacks of dirt for 1 diamond, sell 1 stack of dirt for 1 emerald and allow players to exchange 8 emeralds for 1 diamond (eg. in a central admin shopkeeper near the spawn or market area).
 
 ### My server's timings report shows that Shopkeepers is using lots of my server's processing time!
 
@@ -98,7 +104,7 @@ General performance hints: Reducing numbers. Here is a link to a [great blog art
 * Try to reduce the number of entities.  
   Every loaded entity in minecraft comes with a certain overhead. Even though Shopkeeper entities have most of their AI disabled, they have a certain overhead as well.
 
-### Oh wise Nisovin, how can I create a successful economy?
+### How can I create a successful economy?
 
 Nisovin has actually put a bit of thought into this. You can [[read his opinions here|Creating an Economy]].
 
