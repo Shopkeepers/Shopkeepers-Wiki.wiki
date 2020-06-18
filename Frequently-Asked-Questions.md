@@ -5,6 +5,7 @@
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
+* [What are 'Villager levels'?](Frequently-Asked-Questions#what-are-villager-levels)
 * [Will you add support for currency plugins (integrate with Vault)?](Frequently-Asked-Questions#will-you-add-support-for-currency-plugins-integrate-with-vault)
 * [How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?](Frequently-Asked-Questions#how-can-i-get-shopkeepers-to-spawn-when-some-other-plugin-like-worldguard-blocks-them)
 * [Can you instead just rebalance, or let admins configure the trade options of regular villagers?](Frequently-Asked-Questions#can-you-instead-just-rebalance-or-let-admins-configure-the-trade-options-of-regular-villagers)
@@ -63,6 +64,10 @@ Every time a shopkeeper is renamed the new name gets validated first. The plugin
 ### Will you add support for currency plugins (integrate with Vault)?
 
 No, sorry. The trading interface is really designed for item trades only. For example, the purchase item doesn't even show up until you've put in the item cost required. As an alternative, you could use another plugin to create some sort of bank, where you would buy and sell emeralds for virtual currency. In this way players could deposit and withdraw emeralds for shopping. You may also be interested in the plugin [Gringotts](https://dev.bukkit.org/projects/gringotts) or [GoldIsMoney](https://dev.bukkit.org/projects/goldismoney).
+
+### What are 'Villager Levels'?
+
+Villager shopkeepers have an option to change their 'Villager Level' inside their shopkeeper editor. This 'Villager Level' is simply a cosmetic property of the villager and has no other purpose (is only changes the badge color of the villager entity). See this image from the Minecraft Wiki: [Villager Level Badges](https://minecraft.gamepedia.com/File:Minecraft_villager_level_badges.png)
 
 ### How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?
 
