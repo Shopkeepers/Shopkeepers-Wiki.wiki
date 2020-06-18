@@ -65,9 +65,9 @@ Every time a shopkeeper is renamed the new name gets validated first. The plugin
 
 No, sorry. The trading interface is really designed for item trades only. For example, the purchase item doesn't even show up until you've put in the item cost required. As an alternative, you could use another plugin to create some sort of bank, where you would buy and sell emeralds for virtual currency. In this way players could deposit and withdraw emeralds for shopping. You may also be interested in the plugin [Gringotts](https://dev.bukkit.org/projects/gringotts) or [GoldIsMoney](https://dev.bukkit.org/projects/goldismoney).
 
-### What are 'Villager Levels'?
+### What are 'Villager levels'?
 
-Villager shopkeepers have an option to change their 'Villager Level' inside their shopkeeper editor. This 'Villager Level' is simply a cosmetic property of the villager and has no other purpose (is only changes the badge color of the villager entity). See this image from the Minecraft Wiki: [Villager Level Badges](https://minecraft.gamepedia.com/File:Minecraft_villager_level_badges.png)
+Villager shopkeepers have an option to change their 'Villager level' inside their Shopkeeper editor. This 'Villager level' is a purely cosmetic property of the villager and has no other purpose (it only changes the badge color of the villager entity). See this image from the Minecraft Wiki: [Villager Level Badges](https://minecraft.gamepedia.com/File:Minecraft_villager_level_badges.png)
 
 ### How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?
 
