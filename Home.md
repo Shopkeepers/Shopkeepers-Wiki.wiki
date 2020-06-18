@@ -53,7 +53,7 @@ If you like this plugin, consider supporting its developers by making a donation
 | FatherWh0 (merchantvillages.com) | lukeeexd (tws-mc.com) | PapaJuan |
 | EmeraldHaze (Ninjalette) | Espen |   |
 
-### Want to help? Looking for a documenter!
+### Want to help?
 
 The less I have to do myself, the more time I have to write plugins. Therefore I am looking for someone who would be willing to get involved in the project. That could for example mean: Keeping the documentation (the wiki) up-to-date with plugin updates, improving the existing documentation, or help managing issues and answering to questions of users.
 
