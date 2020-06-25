@@ -6,7 +6,7 @@
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
 * [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops)
-* [How do disable the shop creation with villager eggs?](Frequently-Asked-Questions#how-do-i-disable-the-shop-creation-with-villager-eggs)
+* [How do I disable the shop creation with villager eggs?](Frequently-Asked-Questions#how-do-i-disable-the-shop-creation-with-villager-eggs)
 * [How do I allow players to use villager eggs like normal?](Frequently-Asked-Questions#how-do-i-allow-players-to-use-villager-eggs-like-normal)
 * [What are 'Villager levels'?](Frequently-Asked-Questions#what-are-villager-levels)
 * [Will you add support for currency plugins (integrate with Vault)?](Frequently-Asked-Questions#will-you-add-support-for-currency-plugins-integrate-with-vault)
@@ -77,7 +77,7 @@ One option to prevent players from creating shops is to disable the `create-play
 Your other option is to use a permissions plugin (eg. PermissionsEx, LuckPerms, etc.) or [Bukkit's permissions.yml file](https://bukkit.gamepedia.com/Permissions.yml) and negate the permissions required to create player shops for your players. Since there are various types of player shops with individual permission nodes, you will have to negate all of them. See the wiki page on the [available permission nodes](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Permissions) regarding that.  
 However, the setup and configuration of permissions plugins varies, so I won't be able to help you with that. If you have issues setting up the permissions, your best bet is to ask for help inside the Spigot forums, the Discord server, or the authors of your chosen permissions plugin. Permissions plugins usually also provide a command to check for specific permissions and thereby let you verify whether your permissions configuration works as intended. Additionally, if the debug mode is enabled, the Shopkeepers plugin will log every failed permission check to the console log (successful permission checks won't be logged though).
 
-### How do disable the shop creation with villager eggs?
+### How do I disable the shop creation with villager eggs?
 
 There is no setting to disable the creation of player shops via the `shop-creation-item` (regular villager eggs by default). Instead you can either prevent players from creating player shops altogether, or change the `shop-creation-item` to something unobtainable by your players. See [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops) for more info.
 
