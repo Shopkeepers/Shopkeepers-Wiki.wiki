@@ -67,7 +67,7 @@ No, sorry. The trading interface is really designed for item trades only. For ex
 
 ### What are 'Villager levels'?
 
-Villager shopkeepers have an option to change their 'Villager level' inside their Shopkeeper editor. This 'Villager level' is a purely cosmetic property of the villager and has no other purpose (it only changes the badge color of the villager entity). See this image from the Minecraft Wiki: [Villager Level Badges](https://minecraft.gamepedia.com/File:Minecraft_villager_level_badges.png)
+Villager shopkeepers have an option to change their 'Villager level' (now called 'badge color' to cause less confusion) inside their Shopkeeper editor. This 'Villager level' is a purely cosmetic property of the villager and has no other purpose (it only changes the badge color of the villager entity). See this image from the Minecraft Wiki: [Villager Level Badges](https://minecraft.gamepedia.com/File:Minecraft_villager_level_badges.png)
 
 ### How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?
 
