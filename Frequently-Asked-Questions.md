@@ -5,6 +5,9 @@
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
+* [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops)
+* [How do disable the shop creation with villager eggs?](Frequently-Asked-Questions#how-do-i-disable-the-shop-creation-with-villager-eggs)
+* [How do I allow players to use villager eggs like normal?](Frequently-Asked-Questions#how-do-i-allow-players-to-use-villager-eggs-like-normal)
 * [What are 'Villager levels'?](Frequently-Asked-Questions#what-are-villager-levels)
 * [Will you add support for currency plugins (integrate with Vault)?](Frequently-Asked-Questions#will-you-add-support-for-currency-plugins-integrate-with-vault)
 * [How can I get shopkeepers to spawn when some other plugin like WorldGuard blocks them?](Frequently-Asked-Questions#how-can-i-get-shopkeepers-to-spawn-when-some-other-plugin-like-worldguard-blocks-them)
@@ -64,6 +67,29 @@ Every time a shopkeeper is renamed the new name gets validated first. The plugin
 ### Will you add support for currency plugins (integrate with Vault)?
 
 No, sorry. The trading interface is really designed for item trades only. For example, the purchase item doesn't even show up until you've put in the item cost required. As an alternative, you could use another plugin to create some sort of bank, where you would buy and sell emeralds for virtual currency. In this way players could deposit and withdraw emeralds for shopping. You may also be interested in the plugin [Gringotts](https://dev.bukkit.org/projects/gringotts) or [GoldIsMoney](https://dev.bukkit.org/projects/goldismoney).
+
+### How do I disable player shops?
+
+There is no global config setting to disable the creation of player shops (yet). Depending on your configuration, players can create player shops either via command (if `create-player-shop-with-command` is enabled) or by using the configured `shop-creation-item` (a regular villager egg by default).
+
+One option to prevent players from creating shops is to disable the `create-player-shop-with-command` setting and change the `shop-creation-item` to something unobtainable by your players. You could for example set the `shop-creation-item` to a villager egg with a specific name and lore. See the [[Configuration]] page regarding how to specify custom item data inside the config. As long as your players are not able to obtain the item and set the lore to the one specified inside the config (they are not able to do that in vanilla Minecraft), they should not be able to create shops. Note that you cannot change the `shop-creation-item` to 'nothing'. If you remove the setting, keep it empty, or set it to something invalid such as  `AIR`, it will revert to its default villager egg type.
+
+Your other option is to use a permissions plugin (eg. PermissionsEx, LuckPerms, etc.) or [Bukkit's permissions.yml file](https://bukkit.gamepedia.com/Permissions.yml) and negate the permissions required to create player shops for your players. Since there are various types of player shops with individual permission nodes, you will have to negate all of them. See the wiki page on the [available permission nodes](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Permissions) regarding that.  
+However, the setup and configuration of permissions plugins varies, so I won't be able to help you with that. If you have issues setting up the permissions, your best bet is to ask for help inside the Spigot forums, the Discord server, or the authors of your chosen permissions plugin. Permissions plugins usually also provide a command to check for specific permissions and thereby let you verify whether your permissions configuration works as intended. Additionally, if the debug mode is enabled, the Shopkeepers plugin will log every failed permission check to the console log (successful permission checks won't be logged though).
+
+### How do disable the shop creation with villager eggs?
+
+There is no setting to disable the creation of player shops via the `shop-creation-item` (regular villager eggs by default). Instead you can either prevent players from creating player shops altogether, or change the `shop-creation-item` to something unobtainable by your players. See [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops) for more info.
+
+### How do I allow players to use villager eggs like normal?
+
+By default the Shopkeepers plugin uses regular villager eggs as its `shop-creation-item`. This item can be used by players to create their own shops. At the same time we disable most of the default behavior for these items, such as being able to spawn regular villagers with them.
+
+There are some exceptions to this restriction though:
+* Players in creative mode are completely unaffected. They can't even use the item to create player shops with it.
+* If you disable the `prevent-shop-creation-item-regular-usage` setting inside the config, or if a player has the `shopkeeper.bypass` permission, they are able to use the item like normal when held within their off-hand slot.
+
+So if you want to allow your players to use villager eggs to spawn regular villagers, you can either disable the `prevent-shop-creation-item-regular-usage` setting and let your players know that they can use the item from their off-hand, or you can change the `shop-creation-item` to something else inside the config. You could for example set the `shop-creation-item` to a villager egg with a specific name and lore. See the [[Configuration]] page regarding how to specify custom item data inside the config. Any regular villager eggs without this specific name and lore will then behave like normal villager eggs.
 
 ### What are 'Villager levels'?
 
