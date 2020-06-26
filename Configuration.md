@@ -94,6 +94,7 @@ will allow players to use any villager spawn egg item to create shopkeepers, reg
 # Shopkeepers Config
 # Wiki: https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Configuration
 # The wiki also explains how item data gets specified inside the config.
+# Community translations: https://github.com/Shopkeepers/Translations
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
@@ -101,6 +102,7 @@ config-version: 2
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
+# - 'capabilities': Logs details of the server version dependent capabilities.
 # - 'log-all-events': Logs all events.
 # - 'print-listeners': Prints the registered listeners for the first call of
 #    each event.
@@ -245,7 +247,6 @@ enabled-living-shops:
 - ENDERMAN
 - ZOMBIE
 - ZOMBIE_VILLAGER
-- PIG_ZOMBIE
 - HUSK
 - GIANT
 - GHAST
@@ -279,6 +280,11 @@ enabled-living-shops:
 - WANDERING_TRADER
 - FOX
 - BEE
+- ZOMBIFIED_PIGLIN
+- PIGLIN
+- HOGLIN
+- ZOGLIN
+- STRIDER
 
 # With the old behavior the mobs can be pushed around and their AI and gravity
 # is handled by minecraft itself. With the new behavior all their vanilla AI is
@@ -529,6 +535,9 @@ msg-button-sitting-lore:
 msg-button-cat-variant: "&aChoose cat variant"
 msg-button-cat-variant-lore:
 - "Changes the cat's look"
+msg-button-rabbit-variant: "&aChoose rabbit variant"
+msg-button-rabbit-variant-lore:
+- "Changes the rabbit's look"
 msg-button-collar-color: "&aChoose collar color"
 msg-button-collar-color-lore:
 - "Changes the mob's"
@@ -604,9 +613,9 @@ msg-button-villager-variant: "&aChoose villager variant"
 msg-button-villager-variant-lore:
 - "Changes the look"
 - "of the villager"
-msg-button-villager-level: "&aChoose villager level"
+msg-button-villager-level: "&aChoose villager badge color"
 msg-button-villager-level-lore:
-- "Changes the level"
+- "Changes the badge color"
 - "of the villager"
 msg-button-zombie-villager-profession: "&aChoose villager profession"
 msg-button-zombie-villager-profession-lore:
@@ -663,7 +672,9 @@ msg-villager-for-hire: "&aThe villager offered his services as a shopkeeper in e
 
 msg-missing-trade-perm: "&7You do not have the permission to trade with this shop."
 msg-missing-custom-trade-perm: "&7You do not have the permission to trade with this shop."
+msg-cant-trade-with-own-shop: "&7You cannot trade with your own shop."
 msg-cant-trade-while-owner-online: "&7You cannot trade while the owner of this shop ('&e{owner}&7') is online."
+msg-cant-trade-with-shop-missing-chest: "&7You cannot trade with this shop, because its chest is missing."
 
 msg-shopkeeper-created: "&aShopkeeper created: &6{type} &7({description})\n{setupDesc}"
 
@@ -686,7 +697,6 @@ msg-trade-setup-desc-header: '&6{shopType}'
 msg-trade-setup-desc-admin-regular:
 - Has unlimited stock.
 - Insert items from your inventory.
-- Left/Right click to adjust amounts.
 - 'Top row: Result items'
 - 'Bottom rows: Cost items'
 msg-trade-setup-desc-selling:
@@ -723,12 +733,12 @@ msg-list-player-shops-header: "&9Player '&e{player}&9' has &e{shopsCount} &9shop
 msg-list-shops-entry: "  &e{shopId}) &7{shopName}&r&8at &7({location})&8, type: &7{shopType}&8, object: &7{objectType}"
 
 msg-removed-admin-shops: "&e{shopsCount} &aadmin shops were removed."
-msg-removed-player-shops: "&e{shopsCount} &ashops of player '&e{player}&a' were removed."
-msg-removed-all-player-shops: "&aAll &e{shopsCount} &aplayer shops were removed."
+msg-removed-shops-of-player: "&e{shopsCount} &ashops of player '&e{player}&a' were removed."
+msg-removed-player-shops: "&e{shopsCount} &aplayer shops were removed."
 
-msg-confirm-remove-admin-shops: "&cYou are about to irrevocable remove all admin shops (&6{shopsCount}&c)!"
-msg-confirm-remove-own-shops: "&cYou are about to irrevocable remove all your shops (&6{shopsCount}&c)!"
-msg-confirm-remove-player-shops: "&cYou are about to irrevocable remove all shops of player &6{player}&c (&6{shopsCount}&c)!"
+msg-confirm-remove-all-admin-shops: "&cYou are about to irrevocable remove all admin shops (&6{shopsCount}&c)!"
+msg-confirm-remove-all-own-shops: "&cYou are about to irrevocable remove all your shops (&6{shopsCount}&c)!"
+msg-confirm-remove-all-shops-of-player: "&cYou are about to irrevocable remove all shops of player &6{player}&c (&6{shopsCount}&c)!"
 msg-confirm-remove-all-player-shops: "&cYou are about to irrevocable remove all player shops of all players (&6{shopsCount}&c)!"
 
 msg-confirmation-required: "&7Please confirm this action by typing &6/shopkeepers confirm"
