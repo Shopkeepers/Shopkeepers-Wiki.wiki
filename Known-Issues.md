@@ -1,6 +1,6 @@
 This list documents differences between different Minecraft/Spigot versions, as well as known issues and incompatibilities with other plugins or server software.  
 
-### Current minecraft version (1.15.x):
+### Current minecraft version (1.16.x):
 
 * **Previous Bukkit/Spigot versions**: Compatibility with older Bukkit/Spigot versions is untested. If you encounter any problems let me know and I will look into it. Migrating back to older versions is usually not supported though and will likely corrupt Shopkeepers' save data.
 * **Unsupported mob types**: A bunch of entity types are only meant for experimental usage. They might cause all kinds of issues if used. See the changelog of v1.50.
