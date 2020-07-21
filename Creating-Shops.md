@@ -24,7 +24,7 @@ You can theoretically try to use any mob type as shopkeeper entity. **However**,
 Therefore, only a small tested subset of the available mob types are currently enabled by default.  
 If you want to try out (**on your own risk**) if another mob type works as shopkeeper entity, you will have to manually enable it inside the [[config|Configuration]]. You can find a list of all available entity type names in [Spigot's documentation](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (Note: This list contains the names of all entity types the server knows about, not only living entities / mobs).
 
-Also each of those enabled mob types can only be used if the player has the needed permission node: `shopkeeper.entity.<mobtype>` (or `shopkeeper.entity.*` for access to all enabled mob types). Example: `shopkeeper.entity.villager`  
+Also, each of these enabled mob types can only be used if the player has the required permission node: `shopkeeper.entity.<mobtype>` (or `shopkeeper.entity.*` for access to all enabled mob types). Example: `shopkeeper.entity.villager`  
 However, by default players are able to use all of the enabled mob types (permission `shopkeeper.entity.*`).
 
 Every shopkeeper entity's AI will be overwritten so it doesn't wander away and is invulnerable to damage. It will also teleport back to its spawn location after a few seconds if it gets bumped out of place.
