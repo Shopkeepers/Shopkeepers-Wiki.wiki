@@ -1,33 +1,31 @@
-Shopkeepers supports different types of admin and player shops, which differentiate in how their trades are setup, and where they get their supplies from.  
+Shopkeepers supports different types of admin and player shops, which differentiate in how their trades are setup and where they get their supplies from.  
 And Shopkeepers supports a wide range of object types, which represent the shop in the world.
 
 ## Shop Types
 
-The default available **admin shop types** are: only **admin** currently.  
+The default available **admin shop types** are: Only **admin** currently.  
 The default available **player shop types** are: **selling**, **buying**, **trading**, **book**.  
-Each shop type comes with slightly different setup for specifying the trades.
+The setup of the trades slightly differs for each shop type. See [[Admin Shop Setup]] and [[Player Shop Setup]].
 
-For each shop type there is a permission node a player needs to have in order to create shops of that type. See the [[Permissions Page|Permissions]].
+In order to create shops of a certain type, the player is required to have the permission node specific to that shop type. See the [[Permissions Page|Permissions]].
 
 ## Object Types
 
 Object types are the things which represent the shop in the world, ex. the villager entity by default.  
-The default available object types are: **sign**, **npc** (alias **citizen**), or the **mob name** for all currently supported mob types.
+The default available object types are: **sign**, **npc** (alias **citizen**), or the **mob name** for all currently supported and enabled mob types.
 
-For each object type there is a permission node a player needs to have in order to create shops with that object type. See the [[Permissions Page|Permissions]].  
-Additionally, each object type can be globally disabled in the config. See the [[Configuration Page|Configuration]]. Some object types might be disabled by default.
+For each object type there is a permission node a player needs to have in order to be able to create shops with that object type. See the [[Permissions Page|Permissions]].  
+Additionally, each object type can be globally disabled inside the config. See the [[Configuration Page|Configuration]]. Some object types might be disabled by default.
 
 ### Available mob types
 
-You can theoretically try to use any mob type as shopkeeper entity. **However**, not all mob types will actually properly work: While some might only show some weird but harmless behavior, others might cause more serious issues to your server or save-data.
+You can theoretically try to use any mob type as shopkeeper entity. **However**, not all mob types will actually properly work: While some might only show some weird but harmless behavior, others might cause more serious issues to your server or save data.
 
 Therefore, only a small tested subset of the available mob types are currently enabled by default.  
-If you want to try out (**on your own risk**) if another mob type works as shopkeeper entity, you will have to manually enable it in the [[config|Configuration]]. You can find a list of all available entity type names in [Spigot's documentation](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (Note: This list contains the names of all entity types the server knows about, not only living entities / mobs).
+If you want to try out (**on your own risk**) if another mob type works as shopkeeper entity, you will have to manually enable it inside the [[config|Configuration]]. You can find a list of all available entity type names in [Spigot's documentation](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html) (Note: This list contains the names of all entity types the server knows about, not only living entities / mobs).
 
 Also each of those enabled mob types can only be used if the player has the needed permission node: `shopkeeper.entity.<mobtype>` (or `shopkeeper.entity.*` for access to all enabled mob types). Example: `shopkeeper.entity.villager`  
-By default players are only able to create villager, witch or creeper shops (if those are not disabled).
-
-For compatibility with older versions of Shopkeepers there exist alternative permission nodes for some mob types: `shopkeeper.villager`, `shopkeeper.witch` and `shopkeeper.creeper`. Try to avoid these though, in case they are going to be removed in the future.
+However, by default players are able to use all of the enabled mob types (permission `shopkeeper.entity.*`).
 
 Every shopkeeper entity's AI will be overwritten so it doesn't wander away and is invulnerable to damage. It will also teleport back to its spawn location after a few seconds if it gets bumped out of place.
 
