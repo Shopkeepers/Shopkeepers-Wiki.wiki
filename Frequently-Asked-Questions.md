@@ -66,7 +66,14 @@ Every time a shopkeeper is renamed the new name gets validated first. The plugin
 
 ### Will you add support for currency plugins (integrate with Vault)?
 
-No, sorry. The trading interface is really designed for item trades only. For example, the purchase item doesn't even show up until you've put in the item cost required. As an alternative, you could use another plugin to create some sort of bank, where you would buy and sell emeralds for virtual currency. In this way players could deposit and withdraw emeralds for shopping. You may also be interested in the plugin [Gringotts](https://dev.bukkit.org/projects/gringotts) or [GoldIsMoney](https://dev.bukkit.org/projects/goldismoney).
+No, sorry. The trading interface is really designed for item trades only. For example, the purchase item doesn't even show up until you've put in the item cost required.
+
+As an alternative, you could use another plugin to create some sort of bank, where you would buy and sell emeralds for virtual currency. In this way players could deposit and withdraw emeralds for shopping.
+
+You may also be interested in the one of the following plugins which dynamically convert between your server's virtual currency and an corresponding item representation:
+* [Gringotts](https://dev.bukkit.org/projects/gringotts)
+* [Coins](https://www.spigotmc.org/resources/coins.33382/)
+* [GoldIsMoney](https://dev.bukkit.org/projects/goldismoney)
 
 ### How do I disable player shops?
 
