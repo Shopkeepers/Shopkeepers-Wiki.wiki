@@ -13,7 +13,7 @@ Edited villager and their trades may behave similar to [[admin shopkeepers|Admin
 
 The edited villager may also not support all vanilla villager and trading features. For example, various options available for vanilla trading recipes are not available when using this villager editor (see [[Editing Trades|Editor-for-regular-villagers#editing-trades]] below).
 
-Globally reconfiguring the trades of vanilla villagers or their behavior is out of scope for this plugin as well.
+Globally reconfiguring the trades of vanilla villagers, their trade progression, or their behavior is out of scope for this plugin as well.
 
 ## Opening the Villager Editor
 
