@@ -98,7 +98,7 @@ will allow players to use any villager spawn egg item to create shopkeepers, reg
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
-config-version: 2
+config-version: 3
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
@@ -113,6 +113,9 @@ debug: false
 #    names.
 # - 'item-migrations': Logs whenever a shopkeeper performs item migrations (eg.
 #    for trading offers).
+# - 'item-conversions': Logs whenever we explicitly convert items to Spigot's
+#    data format. Note that this does not log when items get implicitly
+#    converted, which may happen under various circumstances.
 debug-options: []
 # Whether to report anonymous usage statistics to https://bStats.org
 # All reported information can be found here:
@@ -132,6 +135,38 @@ file-encoding: "UTF-8"
 # If you have a large server with many players and/or many shopkeepers, it
 # might be a good idea to disable this for performance reasons.
 save-instantly: true
+
+# Enables the automatic conversion of items inside the inventories of players
+# and shop containers whenever a player opens a shopkeeper UI (eg. trading,
+# editor, hiring, etc.) The items are converted to conform to Spigot's internal
+# data format.
+# This setting helps with issues related to items which have been created on
+# previous Spigot versions or via some Minecraft mechanism (eg. give command,
+# loot tables, etc.) no longer getting accepted when trading with shopkeepers.
+# In order for the items to get reliably accepted during trades, their data has
+# to match the internal format which Spigot uses when a plugin would create the
+# same items via the Spigot API. Spigot occasionally makes changes to this
+# internal data format. Any previously created items, or newly created items
+# which don't conform to this new format, may cause trading and item stacking
+# issues then.
+# This setting is intended to help with the portion of the issue affecting
+# shopkeeper trades. This setting will not reliably help you prevent item
+# stacking related issues!
+# Enabling this setting comes with a performance impact! Try to avoid using
+# this option and search for alternative solutions instead (eg. stick to
+# Spigot's data format when creating items via Minecraft mechanisms). Try to
+# only keep this setting enabled for as long as required (eg. until you assume
+# that most of your players' legacy items got converted by now).
+convert-player-items: false
+# If 'convert-player-items' is enabled, this setting toggles whether the
+# 'convert-player-items-exceptions' setting acts as black- or whitelist.
+# If enabled, all items inside the checked inventories will be converted except
+# those that match the items specified by 'convert-player-items-exceptions'.
+# If disabled, only items that match the items specified by
+# 'convert-player-items-exceptions' get converted.
+convert-all-player-items: true
+# Black- or whitelist of items affected by the 'convert-player-items' setting.
+convert-player-items-exceptions: []
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Plugin Compatibility
@@ -154,9 +189,10 @@ enable-world-guard-restrictions: false
 # If enabled (additionally to the enable-world-guard-restrictions setting),
 # players will only be able to place shopkeepers in regions where the
 # 'allow-shop' flag is set, but nowhere else. However, players will still
-# require chest access for shop setup to work. And in case they can't place
-# chests in the affected region, shop chests need to be pre-setup by someone
-# else and the require-chest-recently-placed setting needs to be disabled.
+# require container access to setup shops. And in case they can't place
+# containers in the affected region, shop containers need to be pre-setup by
+# someone else and the require-container-recently-placed setting needs to be
+# disabled.
 require-world-guard-allow-shop-flag: false
 # Whether to register the allow-shop flag with WorldGuard (if no other plugin
 # has registered it yet). Usually there should be no need to disable this.
@@ -173,11 +209,14 @@ enable-towny-restrictions: false
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # The item used to create player shops.
-shop-creation-item: VILLAGER_SPAWN_EGG
+# Use the '/shopkeeper give' command to give yourself this item in-game.
+shop-creation-item:
+  type: VILLAGER_SPAWN_EGG
+  display-name: "&aShopkeeper"
 
 # Whether to prevent normal usage of the shop-creation item. Players with the
 # bypass permission (usually admins) can bypass this.
-prevent-shop-creation-item-regular-usage: false
+prevent-shop-creation-item-regular-usage: true
 # Whether deleting (or destroying) a player shopkeeper returns (drops) the
 # shop-creation item.
 deleting-player-shop-returns-creation-item: false
@@ -185,12 +224,12 @@ deleting-player-shop-returns-creation-item: false
 # Whether to allow creating player shops with the /shopkeeper command.
 create-player-shop-with-command: false
 
-# Whether the selected chest must have been recently placed by the player
-# attempting to create the shopkeeper.
-require-chest-recently-placed: true
+# Whether the selected container must have been recently placed by the player
+# who is attempting to create the shopkeeper.
+require-container-recently-placed: true
 # The maximum distance a player shopkeeper can be placed from its backing
-# chest. This cannot be set to a value greater than 50.
-max-chest-distance: 15
+# container. This cannot be set to a value greater than 50.
+max-container-distance: 15
 # The default maximum number of shops a player can have. Set to 0 to allow any
 # number of shops.
 max-shops-per-player: 0
@@ -199,15 +238,15 @@ max-shops-per-player: 0
 # shopkeeper.maxshops.<count> permission node pattern to use this feature.
 max-shops-perm-options: 5,15,25
 
-# Whether to protect player shop chests from being accessed or broken. Usually
-# it is recommended to keep this enabled.
-protect-chests: true
-# Whether to prevent item movement from and to protected shop chests (via
-# hoppers, droppers, etc.). Item movement will always be allowed if the chest
-# protection is disabled.
+# Whether to protect player shop containers from being accessed or broken. It
+# is usually recommended to keep this enabled.
+protect-containers: true
+# Whether to prevent item movements from and to protected shop containers (via
+# hoppers, droppers, etc.). Item movement will always be allowed if the
+# container protection is disabled.
 prevent-item-movement: true
-# Whether to delete player shopkeepers when their backing chest is broken.
-delete-shopkeeper-on-break-chest: false
+# Whether to delete player shopkeepers when their container is broken.
+delete-shopkeeper-on-break-container: false
 
 # If enabled (set to a value greater than 0), Shopkeepers will check for and
 # remove the shops of inactive players once every plugin start. This setting
@@ -286,10 +325,6 @@ enabled-living-shops:
 - ZOGLIN
 - STRIDER
 
-# With the old behavior the mobs can be pushed around and their AI and gravity
-# is handled by minecraft itself. With the new behavior all their vanilla AI is
-# disabled and their gravity and behavior is handled by the plugin instead.
-use-legacy-mob-behavior: false
 # Whether shopkeeper mobs shall not be affected by gravity.
 disable-gravity: false
 # The range in chunks around players in which shopkeeper mobs will be affected
@@ -297,8 +332,7 @@ disable-gravity: false
 # And setting it below the server's entity tracking range will result in
 # players being able to see mobs floating in mid air until they get close
 # enough. A value of 0 will limit the gravity to mobs within chunks that
-# contain a player. This has no effect if gravity is disabled, or when using
-# the legacy mob behavior.
+# contain a player. This has no effect if gravity is disabled.
 gravity-chunk-range: 4
 
 # Whether mob shopkeepers make sounds.
@@ -313,7 +347,7 @@ always-show-nameplates: false
 nameplate-prefix: "&a"
 
 # Whether to allow citizen (npc) shops. Requires the plugin Citizens.
-enable-citizen-shops: false
+enable-citizen-shops: true
 
 # Whether to allow sign shops.
 enable-sign-shops: true
@@ -350,6 +384,9 @@ allow-renaming-of-player-npc-shops: false
 # The window title of the shopkeeper editor menu.
 editor-title: "Shopkeeper Editor"
 
+# The number of pages that can be filled with trades. Max 10.
+max-trades-pages: 5
+
 # The items used for the buttons and icons in the trades page row.
 # The display name and lore of these items get set via the corresponding
 # messages and can therefore not be defined here.
@@ -361,11 +398,11 @@ trade-setup-item: PAPER
 # The item used for the set-name button, and the naming item (if enabled).
 name-item: NAME_TAG
 
-# Whether the editor menu of player shops contains an options to open the
-# shop's chest.
-enable-chest-option-on-player-shop: true
-# The item used for the open-chest button.
-chest-item: CHEST
+# Whether the editor menu of player shops contains an option to open the shop's
+# container.
+enable-container-option-on-player-shop: true
+# The item used for the 'open container' editor button.
+container-item: CHEST
 
 # The item used for the delete button.
 delete-item: BONE
@@ -393,6 +430,12 @@ disable-wandering-traders: false
 block-wandering-trader-spawns: false
 # Whether non-shopkeeper wandering traders can be hired.
 hire-wandering-traders: false
+
+# Whether regular villagers can be edited by sneaking and right-clicking.
+edit-regular-villagers: true
+# Whether regular wandering traders can be edited by sneaking and
+# right-clicking.
+edit-regular-wandering-traders: true
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Hiring
@@ -494,7 +537,7 @@ msg-creation-item-selected: |-
   &aShop creation:
   &e  Left/Right-click to select the shop type.
   &e  Sneak + left/right-click to select the object type.
-  &e  Right-click a chest to select it.
+  &e  Right-click a container to select it.
   &e  Then right-click a block to place the shopkeeper.
 
 msg-button-previous-page: "&6<- Previous page ({prev_page} of {max_page})"
@@ -508,8 +551,8 @@ msg-button-name: "&aSet shop name"
 msg-button-name-lore:
 - Lets you rename
 - your shopkeeper
-msg-button-chest: "&aView chest inventory"
-msg-button-chest-lore:
+msg-button-container: "&aView shop inventory"
+msg-button-container-lore:
 - Lets you view the inventory
 - your shopkeeper is using
 msg-button-delete: "&4Delete"
@@ -621,17 +664,26 @@ msg-button-zombie-villager-profession: "&aChoose villager profession"
 msg-button-zombie-villager-profession-lore:
 - "Changes the profession"
 - "of the zombie villager"
+msg-button-slime-size: "&aChoose slime size"
+msg-button-slime-size-lore:
+- "Cycles the slime's size."
+- "Current size: &e{size}"
+msg-button-magma-cube-size: "&aChoose magma cube size"
+msg-button-magma-cube-size-lore:
+- "Cycles the magma cube's size."
+- "Current size: &e{size}"
 
 msg-trading-title-prefix: "&2"
 msg-trading-title-default: "Shopkeeper"
 
-msg-selected-chest: "&aChest selected! Right-click a block to place your shopkeeper."
-msg-must-select-chest: "&7You must right-click a chest before placing your shopkeeper."
-msg-no-chest-selected: "&7The selected block is not a chest!"
-msg-chest-too-far: "&7The shopkeeper's chest is too far away!"
-msg-chest-not-placed: "&7You must select a chest you have recently placed!"
-msg-chest-already-in-use: "&7Another shopkeeper is already using the selected chest!"
-msg-no-chest-access: "&7You cannot access the selected chest!"
+msg-container-selected: "&aContainer selected! Right-click a block to place your shopkeeper."
+msg-unsupported-container: "&7This type of container cannot be used for shops."
+msg-must-select-container: "&7You must right-click a container before placing your shopkeeper."
+msg-invalid-container: "&7The selected block is not a valid container!"
+msg-container-too-far-away: "&7The shopkeeper's container is too far away!"
+msg-container-not-placed: "&7You must select a container you have recently placed!"
+msg-container-already-in-use: "&7Another shopkeeper is already using the selected container!"
+msg-no-container-access: "&7You cannot access the selected container!"
 msg-too-many-shops: "&7You have too many shops!"
 msg-no-admin-shop-type-selected: "&7You have to select an admin shop type!"
 msg-no-player-shop-type-selected: "&7You have to select a player shop type!"
@@ -651,10 +703,17 @@ msg-must-target-player-shop: "&7You have to target a player shopkeeper."
 msg-target-entity-is-no-shop: "&7The targeted entity is no shopkeeper."
 msg-target-shop-is-no-admin-shop: "&7The targeted shopkeeper is no admin shopkeeper."
 msg-target-shop-is-no-player-shop: "&7The targeted shopkeeper is no player shopkeeper."
-msg-unused-chest: "&7No shopkeeper is using this chest."
+msg-unused-container: "&7No shopkeeper is using this container."
 msg-not-owner: "&7You are not the owner of this shopkeeper."
 msg-owner-set: "&aNew owner was set to &e{owner}"
 msg-shop-creation-items-given: "&aPlayer &e{player}&a has received &e{amount}&a shop creation item(s)!"
+msg-shop-creation-items-received: "&aYou have received &e{amount}&a shop creation item(s)!"
+msg-currency-items-given: "&aPlayer &e{player}&a has received &e{amount}&a currency item(s)!"
+msg-currency-items-received: "&aYou have received &e{amount}&a currency item(s)!"
+msg-high-currency-items-given: "&aPlayer &e{player}&a has received &e{amount}&a high currency item(s)!"
+msg-high-currency-items-received: "&aYou have received &e{amount}&a high currency item(s)!"
+msg-high-currency-disabled: "&cThe high currency is disabled!"
+msg-items-converted: "&aConverted &e{count}&a item stack(s)!"
 msg-unknown-book-author: "Unknown"
 
 msg-trade-perm-set: "&aThe shop's trading permission has been set to '&e{perm}&a'!"
@@ -674,21 +733,21 @@ msg-missing-trade-perm: "&7You do not have the permission to trade with this sho
 msg-missing-custom-trade-perm: "&7You do not have the permission to trade with this shop."
 msg-cant-trade-with-own-shop: "&7You cannot trade with your own shop."
 msg-cant-trade-while-owner-online: "&7You cannot trade while the owner of this shop ('&e{owner}&7') is online."
-msg-cant-trade-with-shop-missing-chest: "&7You cannot trade with this shop, because its chest is missing."
+msg-cant-trade-with-shop-missing-container: "&7You cannot trade with this shop, because its container is missing."
 
 msg-shopkeeper-created: "&aShopkeeper created: &6{type} &7({description})\n{setupDesc}"
 
 msg-shop-setup-desc-selling: |-
-  &e  Add items you want to sell to your chest, then
+  &e  Add items you want to sell to your container, then
   &e  right-click the shop while sneaking to modify costs.
 msg-shop-setup-desc-buying: |-
-  &e  Add one of each item you want to buy to your chest, then
-  &e  right-click the shop while sneaking to modify costs.
+  &e  Add one of each item you want to buy to your container,
+  &e  then right-click the shop while sneaking to modify costs.
 msg-shop-setup-desc-trading: |-
-  &e  Add items you want to sell to your chest, then
+  &e  Add items you want to sell to your container, then
   &e  right-click the shop while sneaking to modify costs.
 msg-shop-setup-desc-book: |-
-  &e  Add written books and blank books to your chest, then
+  &e  Add written and blank books to your container, then
   &e  right-click the shop while sneaking to modify costs.
 msg-shop-setup-desc-admin-regular: |-
   &e  Right-click the shop while sneaking to modify trades.
@@ -701,7 +760,7 @@ msg-trade-setup-desc-admin-regular:
 - 'Bottom rows: Cost items'
 msg-trade-setup-desc-selling:
 - Sells items to players.
-- Insert items to sell into the chest.
+- Insert items to sell into the container.
 - Left/Right click to adjust amounts.
 - 'Top row: Items being sold'
 - 'Bottom rows: Cost items'
@@ -709,7 +768,7 @@ msg-trade-setup-desc-buying:
 - Buys items from players.
 - Insert one of each item you want to
 - buy and plenty of currency items
-- into the chest.
+- into the container.
 - Left/Right click to adjust amounts.
 - 'Top row: Cost items'
 - 'Bottom row: Items being bought'
@@ -723,12 +782,43 @@ msg-trade-setup-desc-trading:
 msg-trade-setup-desc-book:
 - Sells book copies.
 - Insert written and blank books
-- into the chest.
+- into the container.
 - Left/Right click to adjust costs.
 - 'Top row: Books being sold'
 - 'Bottom rows: Cost items'
 
+msg-missing-edit-villagers-perm: "&7You do not have the permission to edit villagers."
+msg-missing-edit-wandering-traders-perm: "&7You do not have the permission to edit wandering traders."
+msg-must-target-entity: "&7You have to target an entity."
+msg-must-target-villager: "&7You have to target a villager."
+msg-target-entity-is-no-villager: "&7The targeted entity is no regular villager."
+
+msg-villager-editor-title: "&aVillager Editor: &e{villagerName}"
+msg-villager-editor-description-header: "&6Villager Editor"
+msg-villager-editor-description:
+- 'Top row: Result items'
+- 'Bottom rows: Cost items'
+- 'Edited trades have infinite'
+- 'uses and no XP rewards.'
+
+msg-button-delete-villager: "&4Delete"
+msg-button-delete-villager-lore:
+- Deletes the villager
+msg-button-villager-inventory: "&aView villager inventory"
+msg-button-villager-inventory-lore:
+- Lets you view a copy of
+- the villager's inventory
+msg-button-mob-ai: "&aToggle mob AI"
+msg-button-mob-ai-lore:
+- "Toggles the mob's AI"
+
+msg-villager-inventory-title: "Villager inventory (copy)"
+msg-set-villager-xp: "&aSet the villager's XP to &e{xp}"
+msg-no-villager-trades-changed: "&aNo trades have been changed."
+msg-villager-trades-changed: "&e{changedTrades}&a trades have been changed."
+
 msg-list-admin-shops-header: "&9There are &e{shopsCount} &9admin shops: &e(Page {page} of {maxPage})"
+msg-list-all-shops-header: "&9There are &e{shopsCount} &9shops in total: &e(Page {page} of {maxPage})"
 msg-list-player-shops-header: "&9Player '&e{player}&9' has &e{shopsCount} &9shops: &e(Page {page} of {maxPage})"
 msg-list-shops-entry: "  &e{shopId}) &7{shopName}&r&8at &7({location})&8, type: &7{shopType}&8, object: &7{objectType}"
 
@@ -775,9 +865,12 @@ msg-command-description-debug: "Toggles debug mode on and off."
 msg-command-description-list: "Lists all shops for the specified player, or all admin shops."
 msg-command-description-remove: "Removes all shops for the specified player, all players, or all admin shops."
 msg-command-description-give: "Gives shop creation item(s) to the specified player."
+msg-command-description-give-currency: "Gives currency item(s) to the specified player."
+msg-command-description-convert-items: "Converts the held (or all) items to conform to Spigot's data format."
 msg-command-description-remote: "Remotely opens a shop (Optionally: For another player)."
 msg-command-description-remote-edit: "Remotely edits a shop."
 msg-command-description-transfer: "Transfers the ownership of a shop."
 msg-command-description-settradeperm: "Sets, removes (-) or displays (?) the trading permission."
 msg-command-description-setforhire: "Sets one of your shops for sale."
+msg-command-description-edit-villager: "Opens the editor for the target villager."
 ```
