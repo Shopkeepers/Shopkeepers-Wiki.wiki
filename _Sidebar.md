@@ -16,6 +16,8 @@
 
 #### [[Commands]]
 
+#### [[Editor for regular villagers]]
+
 #### [[Item Serialization]]
 
 #### [[Known Issues]]
