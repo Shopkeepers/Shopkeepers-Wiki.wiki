@@ -25,6 +25,16 @@ Removes the player's own shops (if no player nor `'admin'` is specified), the sh
 
 Gives the specified player the specified amount of shop creation items.
 
+#### `/shopkeepers givecurrency [player] ['low'|'high'] [amount]`
+
+Gives the specified player the specified amount of currency items which have been defined inside the config.
+
+#### `/shopkeepers convertItems [player] ['all']`
+
+This command can be used to convert the held (or all) items to conform to Spigot's internal item data format. I.e. this runs the items through Spigot's item serialization and deserialization in the same way as it would happen when these items are used inside shopkeeper trades and the plugin gets reloaded.
+
+This can be used to manually fix individual items which cannot be traded due to not (or no longer) conforming to Spigot's internal item data format. See also the notes inside the config regarding the related `convert-player-items` setting.
+
 #### `/shopkeepers remote <shopName> [player]`
 
 Remotely opens the specified shop. The shop can be identified by name, id, unique id, or by looking at it. Optionally, and if the command executor has the `shopkeeper.remote.otherplayers` permission, the shop can also be opened for another player.
@@ -45,7 +55,15 @@ Sets, removes (-) or displays (?) the trading permission for an admin shopkeeper
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
 
+#### `/shopkeepers editVillager [villager]`
+
+Opens an editor to edit the specified villager or wandering trader. The villager / wandering trader can either be specified by uuid or by looking at it.
+
 ## Debugging and auxiliary commands
+
+#### `/shopkeepers confirm`
+
+Players are sometimes prompted to confirm a potentially dangerous action (such as when deleting all shops via command).
 
 #### `/shopkeepers debug`
 
