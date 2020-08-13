@@ -13,7 +13,7 @@ If creating player shops via command is enabled in the config and the executing 
 
 Reloads the plugin. This will save any unsaved changes and then reload the config file.
 
-#### `/shopkeeper list [player|'admin'] [page]`
+#### `/shopkeeper list [player|'admin'|'all'] [page]`
 
 Lists the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, or all admin shops. The listing is divided into pages.
 
