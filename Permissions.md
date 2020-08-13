@@ -10,7 +10,7 @@ An always up-to-date list of all **static** permission nodes, their defaults and
 permissions:
     # Command permissions:
     shopkeeper.help:
-        description: Display command help
+        description: Display the command help
         default: true
     shopkeeper.reload:
         description: Reload the plugin
@@ -45,6 +45,15 @@ permissions:
     shopkeeper.give:
         description: Give shop creation items per command
         default: op
+    shopkeeper.givecurrency:
+        description: Give currency items per command
+        default: op
+    shopkeeper.convertitems.own:
+        description: Convert your own items via command
+        default: op
+    shopkeeper.convertitems.others:
+        description: Convert items of other players via command
+        default: op
     shopkeeper.remote:
         description: Remotely open shops via command
         default: op
@@ -62,6 +71,12 @@ permissions:
         default: op
     shopkeeper.setforhire:
         description: Set a shopkeeper to be for hire
+        default: op
+    shopkeeper.edit-villagers:
+        description: Edit regular villagers
+        default: op
+    shopkeeper.edit-wandering-traders:
+        description: Edit regular wandering traders
         default: op
 
     # General permissions
@@ -112,37 +127,15 @@ permissions:
         description: Create citizens (npc) shopkeepers
         default: op
     shopkeeper.entity.*:
-        description: Create shopkeepers of any entity types
-        default: op
+        description: Create shopkeepers of any mob type
+        default: true
     # Dynamic mob type permissions:
     # You can find all entity type names here:
     # https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html
     # The permissions use the lower case entity type name.
     # shopkeeper.entity.<mob-type>:
-    #   description: Create shopkeepers of the specified mob type
+    #   description: Create shopkeepers of the specific mob type
     #   default: false
-
-    # Legacy permissions:
-    shopkeeper.player.normal:
-        description: Create and modify selling player shopkeepers
-        default: true
-        children:
-            shopkeeper.player.sell: true
-    shopkeeper.villager:
-        description: Create villager shopkeepers
-        default: true
-        children:
-            shopkeeper.entity.villager: true
-    shopkeeper.witch:
-        description: Create witch shopkeepers
-        default: true
-        children:
-            shopkeeper.entity.witch: true
-    shopkeeper.creeper:
-        description: Create creeper shopkeepers
-        default: true
-        children:
-            shopkeeper.entity.creeper: true
 
     # Star notation: Includes all other permissions
     shopkeeper.*:
@@ -160,13 +153,17 @@ permissions:
             shopkeeper.remove.all: true
             shopkeeper.remove.admin: true
             shopkeeper.give: true
+            shopkeeper.givecurrency: true
+            shopkeeper.convertitems.own: true
+            shopkeeper.convertitems.others: true
             shopkeeper.remote: true
+            shopkeeper.remote.otherplayers: true
             shopkeeper.remoteedit: true
             shopkeeper.transfer: true
             shopkeeper.settradeperm: true
             shopkeeper.setforhire: true
-            shopkeeper.hire: true
             shopkeeper.trade: true
+            shopkeeper.hire: true
             shopkeeper.bypass: true
             shopkeeper.admin: true
             shopkeeper.player: true
