@@ -33,6 +33,8 @@ To not accidentally edit all original trades whenever the editor is opened and c
 
 Since villagers may change their trades whenever they change or reset their profession, we set the villager's xp to at least 1 whenever the villager's trades or profession have been modified via the editor.
 
+If the villager is killed or gets unloaded while editing, any changes in the editor will have no effect. Changes to the villager while editing may not be reflected in the editor.
+
 ## Other Editor Options
 
 Other supported villager editor options are:
@@ -42,10 +44,6 @@ Other supported villager editor options are:
 * Changing the **villager type** (i.e. the biome specific outfit).
 * Changing the **villager level** (i.e. the badge color). This also affects which level is displayed and whether the villager's xp is shown within the villager's trading UI.
 * Toggling the **villager's AI** on and off. This is useful to make the villager stationary while editing it. Otherwise it may wander away.
-
-## Other Notes
-
-If the villager is killed or gets unloaded while editing, any changes in the editor will have no effect. Changes to the villager while editing may not be reflected in the editor.
 
 ## Why is this not a separate plugin?
 
