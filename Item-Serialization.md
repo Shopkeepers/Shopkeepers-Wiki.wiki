@@ -1,6 +1,6 @@
 This page describes the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from files. Shopkeepers for example uses this for storing items inside its `data.yml` file. And the format used for specifying [[items inside the config|Configuration]] is derived from this format as well.
 
-This page requires updating whenever new meta data is added to items, or when Bukkit/Spigot changes something on their item serialization. The current version is based on: **1.15.2-R0.1-SNAPSHOT** (from 22.01.2020)
+This page requires updating whenever new meta data is added to items, or when Bukkit/Spigot changes something on their item serialization. The current version is based on: **1.16.4-R0.1-SNAPSHOT** (from 25.11.2020)
 
 Depending on the item's type, it can contain different data.
 
@@ -55,8 +55,14 @@ Certain items can additionally contain more specific data inside the `meta` sect
 Every time some item contains any data which is not explicitly listed here, this data is getting stored inside the unhandled `internal` data mentioned above. There is no documentation for how this data looks like.
 
 ## Items not explicitly listed here:
-**Meta type id:** `UNSPECIFIC`  
+**Meta type id:** `UNSPECIFIC`
+
 These items only store the common data as it has been described above.
+
+## Armor stand:
+**Meta type id:** `ARMOR_STAND`  
+
+The item's entity tag is stored within the general `internal` data of the item.
 
 ## Banner:
 **Meta type id:** `BANNER`  
@@ -228,6 +234,8 @@ fish-variant: <variant integer>
 ```
 The variant determines the shape, pattern, pattern color, body color and name of the stored fish. See: https://minecraft.gamepedia.com/Tropical_Fish
 
+Fish buckets can also store an entity tag in their `internal` data.
+
 ## Crossbow:
 **Meta type id:** `CROSSBOW`
 ```YAML
@@ -236,3 +244,18 @@ charged-projectiles:
 - <serialized arrow item (uses the same format as described on this page)>
 - < .. more serialized arrow items .. >
 ```
+
+## Compass:
+**Meta type id:** `COMPASS`
+```YAML
+LodestonePosWorld: <lodestone world name>
+LodestonePosX: <lodestone x coordinate>
+LodestonePosY: <lodestone y coordinate>
+LodestonePosZ: <lodestone z coordinate>
+LodestoneTracked: <true|false>
+```
+
+## Other items with entity tag (item frame, cod/pufferfish/salmon fish buckets, painting):
+**Meta type id:** `ENTITY_TAG`
+
+The item's entity tag (eg. item frame's invisibility flag, etc.) is stored within the general `internal` data of the item.
