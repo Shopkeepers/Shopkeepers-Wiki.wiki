@@ -255,7 +255,7 @@ LodestonePosZ: <lodestone z coordinate>
 LodestoneTracked: <true|false>
 ```
 
-## Other items with entity tag (item frame, cod/pufferfish/salmon fish buckets, painting):
+## Other items with entity tag (item frame, cod/pufferfish/salmon buckets, painting):
 **Meta type id:** `ENTITY_TAG`
 
 The item's entity tag (eg. item frame's invisibility flag, etc.) is stored within the general `internal` data of the item.
