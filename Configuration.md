@@ -12,7 +12,7 @@ See [[Translations]] for changing the language that is used for the plugin's mes
 
 This section describes how items are specified inside the config.
 
-The used format is derived from [[Bukkit's item serialization|Item-Serialization]] (the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from YAML files, such as it is the case for Shopkeepers' `data.yml` file).
+The used format is derived from [[Bukkit's item serialization|Item-Serialization]] (the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from YAML files, such as it is the case for Shopkeepers' `save.yml` file).
 
 To make the format slightly easier to use by hand inside the config, a few adaptations have been made:
 * The meta data of the item (anything that is located inside the `meta` section of Bukkit's item serialization) is placed at the same level / the same section as the item's type. For example:
