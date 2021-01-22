@@ -38,6 +38,7 @@ Note: I was only able to reproduce this issue on Paper. On Spigot the items seem
 * **[NoMobLag](https://www.spigotmc.org/threads/%E2%9D%8C%E2%98%A2%EF%B8%8F-nomoblag-%E2%98%A2%EF%B8%8F%E2%9D%8C-entity-farm-limiter-spawner-nerf-mob-freezing-more.404659)**: This plugin's 'mob freezing' and NoAI features seem to conflict with other plugins that intentionally disable the AI of specific mobs with the NoAI flag (such as for example the Shopkeepers plugin, which spawns mobs with the NoAI flag in order to make them stationary). According to a user's report, this plugin seems to forcefully enable the AI again for these mobs, causing them to wander around even though they should remain in this NoAI state.  
 Disabling `mob-freezing.enable-freezing` and `mob-freezing.enable-ai-on-chunk-load` resolves this incompatibility, but disables this feature completely. And users need to be aware of this incompatibility and manually adjust their config, after first having to track down the cause of this incompatibility. So a by-default working solution is preferred.  
 I informed the plugin author about possible solutions (https://www.spigotmc.org/threads/%E2%9D%8C%E2%98%A2%EF%B8%8F-nomoblag-%E2%98%A2%EF%B8%8F%E2%9D%8C-entity-farm-limiter-spawner-nerf-mob-freezing-more.404659/page-2#post-4060641).
+* **[MC-164353](https://bugs.mojang.com/browse/MC-164353)**: This affects the villager editor for regular villagers. Due to a Minecraft bug, villagers without profession will instantly close their trading GUI currently (tested on MC 1.16.5).
 
 ## Previous minecraft versions:
 
