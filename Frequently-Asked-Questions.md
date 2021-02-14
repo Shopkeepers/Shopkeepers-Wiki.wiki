@@ -3,6 +3,7 @@
 * [The trade's result item doesn't show up!](Frequently-Asked-Questions#the-trades-result-item-doesnt-show-up)
 * [The shop doesn't accept my head items!](Frequently-Asked-Questions#the-shop-doesnt-accept-my-head-items)
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
+* [Can I setup trades that repair items (i.e. ignore the damage of items)?](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items)
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
 * [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops)
@@ -55,6 +56,16 @@ Otherwise: Some plugins might be modifying outgoing/incoming communication betwe
 * If you have the setting `use-strict-item-comparison` enabled, the trade might get prevented because the required and the offered items are not perfectly matching. Minecraft is more lenient: It will allow the trade even if the offered item has additional data which the required item is missing. Unfortunately I cannot prevent the trade's result item to show up in this case, because the Minecraft client will always show the item when it believes that the trade should work (even though we prevent it due to this setting).
 
 Turning debug mode on might provide additional information in the console log when the trade fails.
+
+### Can I setup trades that repair items (i.e. ignore the damage of items)?
+
+Nope, I don't think you can.
+
+The damage of a damageable item (tool or weapon) is stored in the item's data under the key `Damage: <value>`. In order to setup a trade that repairs items regardless of their current damage value, you would need to be able to specify that the trade shall ignore the damage value of the item.
+
+The shopkeepers plugin follows the trading logic of vanilla villagers: If the item required by the trade contains a piece of data, the item offered by the player has to contain this data as well. If the required item does not specify a certain type of data, the player is allowed to offer any item regardless of whether or not it contains this data (unless you enabled `use-strict-item-comparisons` inside the config, in which case the data of the required and the offered items has to always perfectly match in all aspects).
+
+So in order for the trade to ignore the damage value of the item (i.e. accept items with any damage value), you would have to setup the trade with an item that does not contain this `Damage: <value>` data. However, Minecraft seems to always add this damage data to damageable items, no matter its value. So even an undamaged item will always contain the data `Damage: 0`. I haven't found a way to remove this damage data from items. When attempting to remove it (for example via Minecraft's `/data ..` command), Minecraft always immediately re-adds it.
 
 ### Colors don't seem to be working in the config! They turn into weird characters!
 
