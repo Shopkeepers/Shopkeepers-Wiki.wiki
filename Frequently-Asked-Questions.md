@@ -3,7 +3,7 @@
 * [The trade's result item doesn't show up!](Frequently-Asked-Questions#the-trades-result-item-doesnt-show-up)
 * [The shop doesn't accept my head items!](Frequently-Asked-Questions#the-shop-doesnt-accept-my-head-items)
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
-* [Can I setup trades that repair items (i.e. ignore the damage of items)?](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items)
+* [Can I setup trades that repair items (i.e. ignore the damage of items)?](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items-ie-ignore-the-damage-of-items)
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
 * [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops)
