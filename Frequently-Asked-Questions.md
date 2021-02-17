@@ -120,9 +120,11 @@ WorldGuard for example has a [configuration option](http://wiki.sk89q.com/wiki/W
 
 ### Can you instead just rebalance, or let admins configure the trade options of regular villagers?
 
-The goal of this plugin is to provide custom item based shops that are easy to setup. Modifying the trading options and the progression of vanilla villagers is a different goal and therefore out of scope for this plugin.
+The goal of this plugin is to provide custom item based shops that use the villager trading interface and are easy to setup. Modifying the trading options and the progression of vanilla villagers is a different goal and therefore out of scope for this plugin.
 
-In the past there have been other plugins that offer villager trade rebalancing as well as custom trade options (such as https://www.spigotmc.org/resources/custom-villager-modifications.78329/, https://dev.bukkit.org/projects/rebalance-villagers, https://www.spigotmc.org/resources/custom-village-trades.25792/). However, some of these may be outdated by now.
+Nevertheless, there is an editor for regular villagers built-in (https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Editor-for-regular-villagers), with which you can modify the trades of specific regular villagers. But anything beyond the current capabilities (and limitations) of that editor is considered out of scope for this plugin.
+
+In the past there have been other plugins that offered the rebalancing of villager trade, as well as configurable trade options (see for example https://www.spigotmc.org/resources/custom-villager-modifications.78329/, https://dev.bukkit.org/projects/rebalance-villagers, https://www.spigotmc.org/resources/custom-village-trades.25792/). However, some of these may be outdated by now.
 
 ### Can I sell more than a single stack of items?
 
