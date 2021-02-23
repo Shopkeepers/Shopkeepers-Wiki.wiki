@@ -24,7 +24,12 @@ When a player purchases an item from a player shopkeeper, the item in the chest 
 
 This shopkeeper buys items for currency items.
 
-First you must place at least one of each type of item you want to buy into the chest, as well as plenty of currency items. Then when you open the editor window, it works the same as the selling shopkeeper, except the items you want to buy are at the bottom and the currency is at the top. The slot in the middle is not used. A buying shopkeeper can only buy basic items, not enchanted items, books, or maps.
+You can only buy items that you already own at least one of. First, you must place at least one of each type of item you want to buy into the chest, as well as plenty of currency items. Then, when you open the editor window, it works the same as the selling shopkeeper, except that the items you want to buy are at the bottom and the currency is at the top. The slot in the middle is not used.
+
+Note that the more specific the item is you are trying to buy, the less likely it is for other players to be able to sell you an item that matches your requested item. For example, if you try to buy another diamond sword, but the one you currently own has a specific enchantment, any diamond swords that other players try to sell to you will have to contain the exact same enchantment. And if your diamond sword has a specific damage value, any diamonds swords sold to you will also be required to have the exact same damage value.  
+Consequently, buying shops also don't work well for certain types of unique items, such as specific written books, or map items.
+
+And Minecraft's item matching logic that determines whether or not an item is accepted by a trade also applies in the opposite direction: If you try to buy a regular diamond sword, without any enchantments, players will be to sell you diamonds swords with enchantments. This may even include negative enchantments such as certain types of curses. Buying shops therefore work best for basic items, such as building materials.
 
 ## Trading Shop
 
