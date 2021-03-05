@@ -41,7 +41,7 @@ Other supported villager editor options are:
 * **Deleting** the villager entity.
 * Opening a copy of the **villager's inventory**. Note that any changes to the opened inventory are not reflected in the villager's inventory currently (i.e. you can view, but not modify the villager inventory with this).
 * Changing the villager **profession**. Changing the profession via the editor will keep the current trades. We set the villager's xp to 1 so that it no longer naturally changes or resets its profession.  
-However, if you remove the villager's profession again, the villager will look for a nearby work block again and pick a new profession with new trades if it finds one.
+However, if you reset the villager's profession again via the editor, the villager will look for a nearby work block again and pick a new profession with new trades if it finds one, regardless of its current xp.
 * Changing the **villager type** (i.e. the biome specific outfit).
 * Changing the **villager level** (i.e. the badge color). This also affects which level is displayed and whether the villager's xp is shown within the villager's trading UI.
 * Toggling the **villager's AI** on and off. This is useful to make the villager stationary while editing it. Otherwise it may wander away.
