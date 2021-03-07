@@ -7,7 +7,7 @@ The default available **admin shop types** are: Only **admin** currently.
 The default available **player shop types** are: **selling**, **buying**, **trading**, **book**.  
 The setup of the trades slightly differs for each shop type. See [[Admin Shop Setup]] and [[Player Shop Setup]].
 
-In order to create shops of a certain type, the player is required to have the permission node specific to that shop type. See the [[Permissions Page|Permissions]]. However, it is rarely required to actually configure the permissions: By default, non-OP players have access to all player shop types. But to actually create player shops, they additionally require access to the `shop-creation-item` (see [Player Shops](#player-shops)).
+In order to create shops of a certain type, the player is required to have the permission node specific to that shop type. See the [[Permissions Page|Permissions]]. However, it is rarely required to actually configure the permissions: By default, non-OP players have access to all player shop types. But to actually create player shops, they additionally require access to the `shop-creation-item` (see [Creating Player Shops](#creating-player-shops)).
 
 ## Object Types
 
