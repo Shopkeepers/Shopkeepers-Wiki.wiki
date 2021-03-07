@@ -46,16 +46,23 @@ For editing the shop and setting up trades see [[Editing Shops]] and [[Admin Sho
 
 Player shops pull their supply from a chest.
 
+#### Shop creation item
+
 In order to create a player shop, you will need to hold the **`shop-creation-item`** in your hand. By default, this is a **villager spawn egg with display name `&aShopkeeper`** (see the [[Configuration]]).
 
 As an admin, you can give yourself this item by using the command **`/shopkeeper give`**. If you want to allow other players on the server to create their own shops, you will have to setup a mechanism for them to get access to this item. An easy solution is to setup an admin shop (for example around your spawn area) that sells the shop creation item to your players.  
 
-Make sure that you are **not in creative mode** when you try to create the shop. When you hold the shop creation item in your hand, it will then print you the instructions on how to create a player shop in chat.
+#### Creating player shops via the shop creation item
 
-First, make sure that you are **not aiming at any block**. You can then **right-click** to cycle through the different **player shop types** (selling, buying, trading, book). You can also hold **sneak while right-clicking** to cycle through the **shopkeeper object types** (villager, sign, witch, ..).  
+Make sure that you are **not in creative mode** when you try to create the shop. When you hold the shop creation item in your hand, it will then also print you the instructions on how to create a player shop in chat.
+
+First, make sure that you are **not aiming at any block**. You can then **right-click** to cycle through the different **player shop types** (selling, buying, trading, book). You can also hold **sneak while right-clicking** to cycle through the **shopkeeper object types** (villager, sign, witch, ..).
+
 Then, **right click on a chest** (or other type of supported container) to **select** it, and then **right click on another block** to **place the shopkeeper** at that location.
+
+For editing and setting up the trades of the newly created shop, see [[Editing Shops]] and [[Player Shop Setup]].
+
+#### Creating player shops by command
 
 If enabled inside the [[config|Configuration]] (setting `create-player-shop-with-command`, disabled by default), you can also create player shops by using the **`/shopkeeper [shop type] [object type]`** command **while looking at a chest**. This will make the shopkeeper spawn at the targetted side of the chest. If you aim at a block that is not a chest (or other type of supported container) while executing this command, the plugin will assume that you try to create an admin shop.  
 `[shop type]` and `[object type]` are optional. If not specified, then either your current selection (the one you made by right clicking with the shop-creation item in your hand), or the default will be used.
-
-For editing the shop and setting up trades see [[Editing Shops]] and [[Player Shop Setup]].
