@@ -48,7 +48,8 @@ Player shops pull their supply from a chest.
 
 In order to create a player shop, you will need to hold the **`shop-creation-item`** in your hand. By default, this is a **villager spawn egg with display name `&aShopkeeper`** (see the [[Configuration]]).
 
-As an admin, you can give yourself this item by using the command **`/shopkeeper give`**. If you want to allow other players on the server to create their own shops, you will have to setup a mechanism for them to get access to this item. An easy solution is to setup an admin shop (for example around your spawn area) that sells the shop creation item to your players.  
+As an admin, you can give yourself this item by using the command **`/shopkeeper give`**. If you want to allow other players on the server to create their own shops, you will have to setup a mechanism for them to get access to this item. An easy solution is to setup an admin shop, for example around your spawn area, that sells the shop creation item to your players. Other possibilities could be to setup custom mob loot drops that drop the shop creation item, or to change the item inside the config to something that can be acquired in vanilla Minecraft.  
+Giving players access to the `/shopkeeper give` command directly is not recommended, because this command can also be abused, and is really only meant as an utility for admins (similar to Minecraft's own `give` command).
 
 ### Creating player shops via the shop creation item
 
