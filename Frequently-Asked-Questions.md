@@ -5,6 +5,7 @@
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
 * [Can I setup trades that repair items (i.e. ignore the damage of items)?](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items-ie-ignore-the-damage-of-items)
 * [I am having issues with trading repairable items](Frequently-Asked-Questions#i-am-having-issues-with-trading-repairable-items)
+* [I cannot trade via shift click due to the player shop chest being full, even though it should be possible to store the items](Frequently-Asked-Questions#i-cannot-trade-via-shift-click-due-to-the-player-shop-chest-being-full-even-though-it-should-be-possible-to-store-the-items)
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
 * [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops)
@@ -75,6 +76,15 @@ Trades won't work if the item required by the shopkeeper and the item provided b
 Another issue could be that the item required by the shopkeeper has previously been repaired in an anvil. In vanilla Minecraft, it becomes increasingly more expensive to repair items. Minecraft keeps track of this repair cost by adding or modifying the item's internal `RepairCost` data whenever the item is repaired. If the item required by the shopkeeper has this `RepairCost` data, then the repair cost of any items provided by players will have to be the same.
 
 If you want players to be able to trade with any item, regardless of their repair cost, then you have to setup the trade with an item that does not have this `RepairCost` data, i.e. with an item that has not yet been repaired before. If you don't have `use-strict-item-comparison` enabled inside the config (this is disabled by default), the shopkeeper will then ignore the repair cost of the items provided by players.
+
+### I cannot trade via shift click due to the player shop chest being full, even though it should be possible to store the items
+
+Consider a trade of one item for one other item. When you shift click inside the trading interface to trade, for example, 64 items for 64 other items, you are actually trading 64 times one item for one other item, instead of trading once 64 items for 64 other items. So even though it might be possible to remove 64 items from the chest, thereby free up a slot, and then insert the traded 64 items, this is not what actually happens. Instead, the trading may fail because when removing only one item from the chest at a time there may not be enough space afterwards to place the one traded item.
+
+Calculating up front how many items are going to be traded would actually be rather tricky. Also, trading one time 64 items for 64 items may not be equivalent to trading 64 times one item for item item, due to the following reasons:
+* The situation (trades, chest contents, etc.) may usually dynamically change in-between the individual trades.
+* Depending on other plugins or the shopkeeper itself, each trade may have other side effects (other than only exchanging the items). So it makes a difference whether or not these side effects take place 64 times or only once.
+* In vanilla Mineraft, if the initially used trading recipe becomes unavailable (for example due to its limit of trades being reached) but there are still other trading recipes for the same items, but possibly with different conditions / prices, these other trading recipes are used nevertheless. So some of these trades may actually take place with different prices.
 
 ### Colors don't seem to be working in the config! They turn into weird characters!
 
