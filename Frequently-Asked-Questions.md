@@ -84,7 +84,7 @@ Consider a trade of one item for one other item. When you shift click inside the
 Calculating up front how many items are going to be traded would actually be rather tricky. Also, trading one time 64 items for 64 items may not be equivalent to trading 64 times one item for one item, due to the following reasons:
 * The situation (trades, chest contents, etc.) may usually dynamically change in-between the individual trades.
 * Depending on other plugins or the shopkeeper itself, each trade may have other side effects (other than only exchanging the items). So it makes a difference whether or not these side effects take place 64 times or only once.
-* In vanilla Mineraft, if the initially used trading recipe becomes unavailable (for example due to its limit of trades being reached) but there are still other trading recipes for the same items, but possibly with different conditions / prices, these other trading recipes are used nevertheless. So some of these trades may actually take place with different prices.
+* In vanilla Mineraft, if the initially used trading recipe becomes unavailable (for example due to its limit of trades being reached) but there are still other trading recipes for the same items, but possibly with different conditions / prices, these other trading recipes are used nevertheless. So some of these trades may actually take place with different prices. In order to stay as closely as possible to the vanilla trading behavior, the Shopkeepers plugin replicates this logic.
 
 ### Colors don't seem to be working in the config! They turn into weird characters!
 
