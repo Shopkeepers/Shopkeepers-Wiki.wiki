@@ -4,6 +4,7 @@
 * [The shop doesn't accept my head items!](Frequently-Asked-Questions#the-shop-doesnt-accept-my-head-items)
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
 * [Can I setup trades that repair items (i.e. ignore the damage of items)?](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items-ie-ignore-the-damage-of-items)
+* [I am having issues with trading repairable items](Frequently-Asked-Questions#i-am-having-issues-with-trading-repairable-items)
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
 * [I can't use color codes for shopkeeper names!](Frequently-Asked-Questions#i-cant-use-color-codes-for-shopkeeper-names)
 * [How do I disable player shops?](Frequently-Asked-Questions#how-do-i-disable-player-shops)
@@ -66,6 +67,14 @@ The damage of a damageable item (tool or weapon) is stored in the item's data un
 The shopkeepers plugin follows the trading logic of vanilla villagers: If the item required by the trade contains a piece of data, the item offered by the player has to contain this data as well. If the required item does not specify a certain type of data, the player is allowed to offer any item regardless of whether or not it contains this data (unless you enabled `use-strict-item-comparisons` inside the config, in which case the data of the required and the offered items has to always perfectly match in all aspects).
 
 So in order for the trade to ignore the damage value of the item (i.e. accept items with any damage value), you would have to setup the trade with an item that does not contain this `Damage: <value>` data. However, Minecraft seems to always add this damage data to damageable items, no matter its value. So even an undamaged item will always contain the data `Damage: 0`. I haven't found a way to remove this damage data from items. When attempting to remove it (for example via Minecraft's `/data ..` command), Minecraft always immediately re-adds it.
+
+### I am having issues with trading repairable items
+
+Trades won't work if the item required by the shopkeeper and the item provided by the player have different damage values. It is not possible to setup trades that ignore the damage value. See also [Can I setup trades that repair items](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items-ie-ignore-the-damage-of-items).
+
+Another issue could be that the item required by the shopkeeper has previously been repaired in an anvil. In vanilla Minecraft, it becomes increasingly more expensive to repair items. Minecraft keeps track of this repair cost by adding or modifying the item's internal data `RepairCost` whenever the item is repaired. If the item required by the shopkeeper has this `RepairCost` data, then any items provided by players will have to also contain this data and the repair cost has to be the same.
+
+If you want players to be able to provide any item, regardless if its repair cost value, then you have to setup the trade with an item that does not have this `RepairCost` data, i.e. with an item that has not yet been repaired before.
 
 ### Colors don't seem to be working in the config! They turn into weird characters!
 
