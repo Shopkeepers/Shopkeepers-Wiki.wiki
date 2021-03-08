@@ -74,7 +74,7 @@ Trades won't work if the item required by the shopkeeper and the item provided b
 
 Another issue could be that the item required by the shopkeeper has previously been repaired in an anvil. In vanilla Minecraft, it becomes increasingly more expensive to repair items. Minecraft keeps track of this repair cost by adding or modifying the item's internal `RepairCost` data whenever the item is repaired. If the item required by the shopkeeper has this `RepairCost` data, then the repair cost of any items provided by players will have to be the same.
 
-If you want players to be able to provide any item, regardless if its repair cost value, then you have to setup the trade with an item that does not have this `RepairCost` data, i.e. with an item that has not yet been repaired before.
+If you want players to be able to trade with any item, regardless if their repair cost, then you have to setup the trade with an item that does not have this `RepairCost` data, i.e. with an item that has not yet been repaired before. If you don't have `use-strict-item-comparison` enabled inside the config (this is disabled by default), the shopkeeper will then ignore the repair cost of the items provided by players.
 
 ### Colors don't seem to be working in the config! They turn into weird characters!
 
