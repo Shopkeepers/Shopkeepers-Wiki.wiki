@@ -72,7 +72,7 @@ So in order for the trade to ignore the damage value of the item (i.e. accept it
 
 Trades won't work if the item required by the shopkeeper and the item provided by the player have different damage values. It is not possible to setup trades that ignore the damage value. See also [Can I setup trades that repair items](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items-ie-ignore-the-damage-of-items).
 
-Another issue could be that the item required by the shopkeeper has previously been repaired in an anvil. In vanilla Minecraft, it becomes increasingly more expensive to repair items. Minecraft keeps track of this repair cost by adding or modifying the item's internal data `RepairCost` whenever the item is repaired. If the item required by the shopkeeper has this `RepairCost` data, then any items provided by players will have to also contain this data and the repair cost has to be the same.
+Another issue could be that the item required by the shopkeeper has previously been repaired in an anvil. In vanilla Minecraft, it becomes increasingly more expensive to repair items. Minecraft keeps track of this repair cost by adding or modifying the item's internal `RepairCost` data whenever the item is repaired. If the item required by the shopkeeper has this `RepairCost` data, then any items provided by players will have to also contain this data and the repair cost has to be the same.
 
 If you want players to be able to provide any item, regardless if its repair cost value, then you have to setup the trade with an item that does not have this `RepairCost` data, i.e. with an item that has not yet been repaired before.
 
