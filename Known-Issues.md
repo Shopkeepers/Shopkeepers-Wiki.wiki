@@ -1,6 +1,6 @@
 This list documents differences between different Minecraft/Spigot versions, as well as known issues and incompatibilities with other plugins or server software.  
 
-### Current minecraft version (1.16.x):
+### Current Minecraft version (1.16.x):
 
 * **Previous Bukkit/Spigot versions**: Compatibility with older Bukkit/Spigot versions is untested. If you encounter any problems let me know and I will look into it. Migrating back to older versions is usually not supported though and will likely corrupt Shopkeepers' save data.
 * **Unsupported mob types**: A bunch of entity types are only meant for experimental usage. They might cause all kinds of issues if used. See the changelog of v1.50.
@@ -65,7 +65,7 @@ I created a BungeeCoord and Spigot plugin that forwards cancelled chat events fr
 * [InvSee](https://www.spigotmc.org/resources/invsee-plugin-with-config-1-8-x-1-16-5.74292/): This plugin forcefully uncancels inventory click events for all inventories when the player is not using the invsee feature currently (ref: https://image.prntscr.com/image/Sak5a0E4SC6-QHfNu3Lljw.png). One effect of this is that players are able to pick up the items from within the shopkeeper editor inventory. I reported this to the author here: https://www.spigotmc.org/threads/invsee-plugin-with-config-1-8-x-1-16-5.412888/#post-4093874
 * [AutoSort](https://dev.bukkit.org/projects/autosort-chests): This plugin sorts chest-typed inventories, without differentiating between regular chest inventories and custom inventories created by other plugins. This breaks, for example, the editor of the Shopkeepers plugin. Ticket: https://github.com/DougKeller/AutoSort/issues/2
 
-## Previous minecraft versions:
+## Previous Minecraft versions:
 
 * On early versions of Shopkeepers, server crashes and improper shutdowns might cause living non-citizens shopkeeper entities to duplicate sometimes.
 * The `always-show-nameplates` setting is not working on MC 1.8. On later versions it works again.
