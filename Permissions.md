@@ -18,6 +18,9 @@ permissions:
     shopkeeper.debug:
         description: Toggle debug mode and access debugging commands
         default: op
+    shopkeeper.cleanup-citizen-shopkeepers:
+        description: Delete invalid Citizen shopkeepers via command
+        default: op
 
     shopkeeper.list.own:
         description: List your own player shops
@@ -30,18 +33,31 @@ permissions:
         default: op
 
     shopkeeper.remove.own:
-        description: Remove all your own player shops via command
+        description: Remove your own shops via command
         default: op
     shopkeeper.remove.others:
-        description: Remove all the player shops of other players via command
-        default: op
-    shopkeeper.remove.all:
-        description: Remove all player shops of all players at once via command
+        description: Remove the shops of other players via command
         default: op
     shopkeeper.remove.admin:
+        description: Remove admin shops via command
+        default: op
+
+    shopkeeper.remove-all.own:
+        description: Remove all of your own shops via command
+        default: op
+    shopkeeper.remove-all.others:
+        description: Remove all the shops of another player via command
+        default: op
+    shopkeeper.remove-all.player:
+        description: Remove the player shops of all players via command
+        default: op
+    shopkeeper.remove-all.admin:
         description: Remove all admin shops via command
         default: op
 
+    shopkeeper.notify.trades:
+        description: Allows turning trade notifications for you on or off by command
+        default: true
     shopkeeper.give:
         description: Give shop creation items per command
         default: op
@@ -88,6 +104,9 @@ permissions:
         default: true
     shopkeeper.bypass:
         description: Bypass player shop restrictions (access player shops of others)
+        default: op
+    shopkeeper.maxshops.unlimited:
+        description: Allows the creation of an unlimited number of shops
         default: op
     # Dynamic max shops permissions: The default max shops limit is configured in the config.
     # shopkeeper.maxshops.<count>
@@ -137,6 +156,13 @@ permissions:
     #   description: Create shopkeepers of the specific mob type
     #   default: false
 
+    shopkeeper.trade-notifications.admin:
+        description: Receive trade notifications for admin shops
+        default: false
+    shopkeeper.trade-notifications.player:
+        description: Receive trade notifications for player shops
+        default: false
+
     # Star notation: Includes all other permissions
     shopkeeper.*:
         description: Access to everything
@@ -145,13 +171,17 @@ permissions:
             shopkeeper.help: true
             shopkeeper.reload: true
             shopkeeper.debug: true
+            shopkeeper.cleanup-citizen-shopkeepers: true
             shopkeeper.list.own: true
             shopkeeper.list.others: true
             shopkeeper.list.admin: true
             shopkeeper.remove.own: true
             shopkeeper.remove.others: true
-            shopkeeper.remove.all: true
             shopkeeper.remove.admin: true
+            shopkeeper.remove-all.own: true
+            shopkeeper.remove-all.others: true
+            shopkeeper.remove-all.player: true
+            shopkeeper.remove-all.admin: true
             shopkeeper.give: true
             shopkeeper.givecurrency: true
             shopkeeper.convertitems.own: true
@@ -165,6 +195,7 @@ permissions:
             shopkeeper.trade: true
             shopkeeper.hire: true
             shopkeeper.bypass: true
+            shopkeeper.maxshops.unlimited: true
             shopkeeper.admin: true
             shopkeeper.player: true
             shopkeeper.sign: true
