@@ -1,5 +1,5 @@
 There are two types of trade notifications:
-* Notifications for shop owners about trades thatr take place in their own shops.
+* Notifications for shop owners about trades that take place in their own shops.
 * Global trade notifications for all players with certain permission nodes
 
 In order to avoid that a player receives two notifications for the same trade, the shop owner notifications take precedence over the global trade notifications if both types of notifications are enabled.
