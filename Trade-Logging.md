@@ -14,7 +14,7 @@ The data format of these CSV files may not be fixed. If you write any tools that
 
 ### Item Metadata
 
-By default, to keep the log files smaller, we only log the item types of the items involved in the trades. The setting `log-item-metadata` (default: `false`) enables the additional logging of item metadata, such as for example item display names, lore, etc.
+By default, to keep the log files smaller, we only log the types of the items involved in the trades. The setting `log-item-metadata` (default: `false`) enables the additional logging of item metadata, such as for example item display names, lore, etc.
 
 This item metadata is represented in a compact Yaml representation based on Bukkit's item serialization. See [[Item Serialization]] for details.
 
