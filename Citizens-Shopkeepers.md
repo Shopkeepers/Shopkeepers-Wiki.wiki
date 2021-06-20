@@ -9,6 +9,6 @@ Alternatively, there is a `'shopkeeper'` trait which you can assign to already e
 
 Citizens shopkeepers default to a player NPC. For player shops, these NPCs use the name (and thereby skin) of their shop owner. There is a [[configuration setting|Configuration]] that determines whether players are allowed to rename their NPC player shops (default: `false`).
 
-Note: On recent versions of Citizens, player NPC with names that match the names of other online players are not supported on online mode servers. If you run an offline-mode server, you will have to change the default NPC type to something else inside the config with the setting `default-citizen-npc-type`.
+Note: On recent versions of Citizens, player NPC with names that match the names of other online players are not supported on offline mode servers. If you run an offline mode server, you will have to change the default NPC type to something else inside the config with the setting `default-citizen-npc-type`.
 
 Any other setup of the Citizens shopkeeper NPC, such as changing its type to another mob, needs to be done via the commands of the Citizens plugin. Note that some operations, such as renaming the NPC or copying it, will not work well for shopkeeper NPCs, because the Shopkeepers plugin takes over some aspects of the NPC setup.
