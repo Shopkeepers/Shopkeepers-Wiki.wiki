@@ -30,7 +30,7 @@ However, this does not completely prevent players from potentially causing spam 
 
 Players can also disable trade notifications with the command `/shopkeeper notify trades` (see [[Commands]]). The first trade notification received during the current game session informs the player about this command. This hint message is clickable and will automatically insert the command to execute into the player's chat box. This hint is only sent to players that have the permission to use the command (see [[Permissions]]).
 
-However, since the plugin does not yet keep track of user-specific data, the trade notifications are currently only disabled for the current game session, i.e. until the player reconnects.
+However, since the plugin does not yet keep track of any user-specific data, the trade notifications are currently only disabled for the current game session, i.e. until the player reconnects.
 
 ## Future improvements
 
