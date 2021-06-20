@@ -2,6 +2,8 @@ When a player sets up a trade in one of their shopkeepers to buy items from othe
 
 A placeholder nametag item can be created by **renaming a normal nametag item in an anvil**: If the namtag's name matches the name of a known item type, it is considered a 'placeholder item' by the shopkeeper and is immediately converted to the substituted item when used inside the shopkeeper editor.
 
+[[images/placeholder-items/DiamondAnvil.png | height = 160px]] [[images/placeholder-items/DiamondChest.png | height = 160px]] [[images/placeholder-items/DiamondEditor.png | height = 210px]]
+
 If what appears to be a placeholder item is not converted, its name probably does not match a known item type. Valid item type names can for example be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
 * Only item names are supported, not block names (such as for example `air`, `water`, `piston_head`, `bubble_column`, etc.)
 * Non-english item names, as well as some item display names that don't match their item type name, are not supported.
@@ -22,6 +24,8 @@ Other interesting facts:
 
 It is possible to specify basic enchanted books via placeholder items.
 
+[[images/placeholder-items/Efficiency5Chest.png | height = 90px]] [[images/placeholder-items/Efficiency5Editor.png | height = 210px]]
+
 * The used naming format is `<enchantment> <level>`.
 * The parsing is similar to that of item type names: The normalized display name has to match the id of the intended enchantment.
 * Aliases have been defined for some of the enchantments, so that for example `curse of binding` is correctly mapped to the enchantment with id `binding_curse`.
@@ -36,15 +40,20 @@ It is possible to specify basic enchanted books via placeholder items.
 
 It is also possible to specify basic potions, splash potions, lingering potions, and tipped arrows via placeholder items.
 
+[[images/placeholder-items/HealingPotionChest.png | height = 100px]] [[images/placeholder-items/HealingPotionEditor.png | height = 210px]]
+
 * The used naming formats are:
   * Potion: `[long] [strong] [potion] [of] [long] [strong] <potion type> [2|ii] [potion] [2|ii]`
   * Splash potion: `[long] [strong] <splash> [potion] [of] [long] [strong] <potion type> [2|ii] <splash> [potion] [2|ii]`
   * Lingering potion: `[long] [strong] <lingering> [potion] [of] [long] [strong] <potion type> [2|ii] <lingering> [potion] [2|ii]`
   * Tipped arrow: `[long] [strong] [tipped] [potion] <arrow> [of] [long] [strong] <potion type> [2|ii] [tipped] [potion] <arrow> [2|ii]`
-* The parsing of the `<potion type>` is similar to that of enchantment names: The normalized potion type name has to match the id of the intended potion type.
-* The supported potion types cover the potions that are found inside the creative inventory. Custom potion items with arbitrary effects and properties are not supported.
+* `<potion type>` has to match the name of a potion.
+  * Similar as for item type and enchantment names, the parsing of the potion name is also lenient to some extent.
+  * We support the potions that can be found in the creative inventory (see https://minecraft.fandom.com/wiki/Potion). Custom potion items with arbitrary effects and properties are not supported.
+  * Potion effect names (https://minecraft.fandom.com/wiki/Effect) are not recognized (eg. `instant health`).
+  * We may currently also recognize Bukkit's potion type names (https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html). However, these are not officially supported and may be removed in the future, so try to stick to Minecraft's potion names. For example, use `healing` instead of Bukkit's `instant heal`.
 * The keywords `splash`, `lingering`, and `arrow` are used to identify the different item types. If none of these keywords is found, a normal potion item is assumed.
-* The keywords `long`, `strong`, `2`, and `ii` specify long or strong variants of the specified type of potion. There are currently no potion variants that are both long and strong at the same time. Consequently, only one of these keywords is allowed to be used at the same time.  
+* The keywords `long`, `strong`, `2`, and `ii` specify long or strong variants of the specified potion. There are currently no potion variants that are both long and strong at the same time. Consequently, only one of these keywords is allowed to be used at the same time.  
 However, we currently ignore any additional occurrences of the respectively other keywords. If the specified potion type does not support the selected variant, the keyword is currently ignored as well. But this might change and potentially become more strict in a future release.
 * Any other words in the above formats that were not mentioned as keywords are optional.
 * Each keyword can occur at most once, but there may be multiple valid locations at which it can occur (which is why the above formats mention some keywords multiple times).  
