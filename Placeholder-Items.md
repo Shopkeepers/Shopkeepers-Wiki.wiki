@@ -5,7 +5,7 @@ A placeholder nametag item can be created by **renaming a normal nametag item in
 [[images/placeholder-items/DiamondAnvil.png | height = 160px]] [[images/placeholder-items/DiamondChest.png | height = 160px]] [[images/placeholder-items/DiamondEditor.png | height = 210px]]
 
 If what appears to be a placeholder item is not converted, its name probably does not match a known item type. Valid item type names can for example be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
-* Only item names are supported, not block names (such as for example `air`, `water`, `piston_head`, `bubble_column`, etc.)
+* Only item names are supported. Block names for which there exists no equally named item (such as for example `air`, `water`, `piston_head`, `bubble_column`, etc.) will not work.
 * Non-english item names, as well as some item display names that don't match their item type name, are not supported.
 * The parsing is lenient to some extent:
   * The Minecraft namespace prefix (`minecraft:`) is optional. Some item type names are even too long to be used in anvils if the prefix is included.
