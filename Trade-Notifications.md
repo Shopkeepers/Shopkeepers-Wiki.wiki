@@ -20,7 +20,7 @@ These notifications can be enabled with the setting `notify-players-about-trades
 
 The trade notification messages can be changed by creating a custom language file. See [[Translations]] on how to do that. There are different sets of trade notification messages for different trade variations and contexts. The default messages do not make use of all of these variations, but this should provide a lot of flexibility when adjusting the messages.
 
-Additionally, the config settings `trade-notification-sound` (disabled by default) and `shop-owner-trade-notification-sound` allow the setup of a sound effect that is played whenever a trade notification is received. These sound effects can be disabled by setting these settings to an empty String inside the config.
+Additionally, the config settings `trade-notification-sound` (disabled by default) and `shop-owner-trade-notification-sound` allow the setup of sound effects that are played whenever a trade notification is received. These sound effects can be disabled by setting these settings to an empty String inside the config.
 
 ## Avoiding Spam
 
