@@ -24,7 +24,9 @@ When a player purchases an item from a player shopkeeper, the item in the chest 
 
 This shopkeeper buys items for currency items.
 
-You can only buy items that you already own at least one of. First, you must place at least one of each type of item you want to buy into the chest, as well as plenty of currency items. Then, when you open the editor window, it works the same as the selling shopkeeper, except that the items you want to buy are at the bottom and the currency is at the top. The slot in the middle is not used.
+Usually, you can only buy items that you already own at least one of. However, you can also use renamed nametag items as substitutes for items that you don't have. See [[Placeholder Items]].
+
+First, you must place at least one of each type of item you want to buy into the chest, as well as plenty of currency items. Then, when you open the editor window, it works the same as the selling shopkeeper, except that the items you want to buy are at the bottom and the currency is at the top. The slot in the middle is not used.
 
 Note that the more specific the item is you are trying to buy, the less likely it is for other players to be able to sell you an item that matches your requested item. For example, if you try to buy another diamond sword, but the one you currently own has a specific enchantment, any diamond swords that other players try to sell to you will have to contain the exact same enchantment. And if your diamond sword has a specific damage value, any diamonds swords sold to you will also be required to have the exact same damage value.  
 Consequently, buying shops also don't work well for certain types of unique items, such as specific written books, or map items.
