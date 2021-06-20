@@ -32,7 +32,7 @@ Players can also disable trade notifications with the command `/shopkeeper notif
 
 However, since the plugin does not yet keep track of any user-specific data, the trade notifications are currently only disabled for the current game session, i.e. until the player reconnects.
 
-## Future improvements
+## Future Improvements
 
 There are several things to look into in the future:
 * Notifications about the shop being out of stock: https://github.com/Shopkeepers/Shopkeepers/issues/746
