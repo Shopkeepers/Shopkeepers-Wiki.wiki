@@ -17,9 +17,13 @@ Reloads the plugin. This will save any unsaved changes and then reload the confi
 
 Lists the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, or all admin shops. The listing is divided into pages.
 
-#### `/shopkeeper remove [player|'all'|'admin']`
+#### `/shopkeeper remove [shop]`
 
-Removes the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **`/shopkeeper confirm`**.
+Removes the specified shop. You have to either look at the shop to remove, or specify its id, unique id, or name.
+
+#### `/shopkeeper removeAll [player|'player'|'admin']`
+
+Removes the player's own shops (if no argument is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **`/shopkeeper confirm`**.
 
 #### `/shopkeepers give [player] [amount]`
 
