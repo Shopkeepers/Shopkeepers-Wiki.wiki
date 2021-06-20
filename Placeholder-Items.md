@@ -2,7 +2,7 @@ When a player sets up a trade in one of their shopkeepers to buy items from othe
 
 A placeholder nametag item can be created by **renaming a normal nametag item in an anvil**: If the namtag's name matches the name of a known item type, it is considered a 'placeholder item' by the shopkeeper and is immediately converted to the substituted item when used inside the shopkeeper editor.
 
-[[images/placeholder-items/DiamondAnvil.png | height = 140px]] [[images/placeholder-items/DiamondChest.png | height = 140px]] [[images/placeholder-items/DiamondEditor.png | height = 190px]]
+[[images/placeholder-items/DiamondAnvil.png | height = 140px]] [[images/placeholder-items/DiamondChest.png | height = 140px]] [[images/placeholder-items/DiamondEditor.png | height = 200px]]
 
 If what appears to be a placeholder item is not converted, its name probably does not match a known item type. Valid item type names can for example be found here: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
 * Only item names are supported. Block names for which there exists no equally named item (such as for example `air`, `water`, `piston_head`, `bubble_column`, etc.) will not work.
