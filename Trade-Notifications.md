@@ -24,7 +24,7 @@ Additionally, the config settings `trade-notification-sound` (disabled by defaul
 
 ## Avoiding Spam
 
-In order to avoid notification spam, the notifications for equal trades that take place in quick succession over a few second are merged into a single notification.
+In order to avoid notification spam, the notifications for equal trades that take place in quick succession over a few second are merged into a single notification. A side effect of this is that notifications may be sent several seconds after the trade took actually place.
 
 However, this does not completely prevent players from potentially causing spam by trading. If this is a concern to you, you may have to disable the trade notifications for now, until more sophisticated countermeasures are available to guard against this kind of spam.
 
