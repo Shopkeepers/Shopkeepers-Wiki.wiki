@@ -26,7 +26,7 @@ Additionally, the config settings `trade-notification-sound` (disabled by defaul
 
 In order to avoid notification spam, the notifications for equal trades that take place in quick succession over a few second are merged into a single notification. A side effect of this is that notifications may be sent several seconds after the trade took actually place.
 
-However, this does not completely prevent players from potentially causing spam by trading. If this is a concern to you, you may have to disable the trade notifications for now, until more sophisticated countermeasures are available to guard against this kind of spam.
+However, this does not completely prevent players from potentially causing spam by trading. If this is a concern to you, you may have to disable the trade notifications for now, until more sophisticated countermeasures are available to guard against spam.
 
 Players can also disable trade notifications with the command `/shopkeeper notify trades` (see [[Commands]]). The first trade notification received during the current game session informs the player about this command. This hint message is clickable and will automatically insert the command to execute into the player's chat box. This hint is only sent to players that have the permission to use the command (see [[Permissions]]).
 
