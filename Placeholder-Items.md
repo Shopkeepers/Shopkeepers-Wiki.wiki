@@ -27,7 +27,7 @@ It is possible to specify basic enchanted books via placeholder items.
 [[images/placeholder-items/Efficiency5Chest.png | height = 90px]] [[images/placeholder-items/Efficiency5Editor.png | height = 210px]]
 
 * The used naming format is `<enchantment> <level>`.
-* The parsing is similar to that of item type names: The normalized display name has to match the id of the intended enchantment.
+* The parsing is similar to that of item type names: The normalized item name has to match the id of the intended enchantment.
 * Aliases have been defined for some of the enchantments, so that for example `curse of binding` is correctly mapped to the enchantment with id `binding_curse`.
 * Only a single enchantment can be specified.
 * The enchantment level can be freely specified, even outside the range of enchantment levels that can usually be obtained in vanilla Minecraft.
