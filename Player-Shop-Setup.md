@@ -6,7 +6,7 @@ There are different types of player shops with slight differences in how their t
 
 This shopkeeper sells items for currency items.
 
-First, place the items you wish to sell into the chest. In order to sell written books you must use the special book shopkeeper.
+First, place the items you wish to sell into the chest. By using [[Placeholder Items]], you can also setup trades for items that you don't own yet. In order to sell written books you must use the special book shopkeeper.
 
 [[images/setup/setup-player-shop-sell-chest.png]]
 
@@ -38,6 +38,8 @@ And Minecraft's item matching logic that determines whether or not an item is ac
 This shopkeeper can trade basically any items you want.
 
 Just like for the selling shop, you insert the items you want to sell into the chest. When you open the editor window, these items will appear at the top. To specify the cost items, you click at some item inside your inventory to pick it up and then at a slot inside the editor window. The item on your cursor will be copied into that slot. You can also insert or replace items in the top row by this.
+
+You can use [[Placeholder Items]] to setup trades for items that you don't own yet.
 
 Then left and right click the items to increase or decrease their amount. You can remove trades again by decreasing the amount of the cost items until they disappear.
 
