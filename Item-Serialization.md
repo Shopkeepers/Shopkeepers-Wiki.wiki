@@ -1,6 +1,6 @@
 This page describes the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from files. Shopkeepers for example uses this for storing items inside its `data.yml` file. And the format used for specifying [[items inside the config|Configuration]] is derived from this format as well.
 
-This page requires updating whenever new meta data is added to items, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.16.4-R0.1-SNAPSHOT** (from 25.11.2020)
+This page requires updating whenever new meta data is added to items, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.17-R0.1-SNAPSHOT** (20.06.2021)
 
 Depending on the item's type, it can contain different data.
 
@@ -253,6 +253,14 @@ LodestonePosX: <lodestone x coordinate>
 LodestonePosY: <lodestone y coordinate>
 LodestonePosZ: <lodestone z coordinate>
 LodestoneTracked: <true|false>
+```
+
+## Bundle:
+**Meta type id:** `BUNDLE`
+```YAML
+items:
+- <ItemStack>
+- <More ItemStacks ..>
 ```
 
 ## Other items with entity tag (item frame, cod/pufferfish/salmon buckets, painting):
