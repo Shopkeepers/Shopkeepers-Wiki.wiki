@@ -27,7 +27,7 @@ It is possible to specify basic enchanted books via placeholder items.
 [[images/placeholder-items/Efficiency5Chest.png | height = 90px]] [[images/placeholder-items/Efficiency5Editor.png | height = 210px]]
 
 * The used naming format is `<enchantment> <level>`.
-* The parsing is similar to that of item type names: The normalized item name has to match the id of the intended enchantment.
+* The parsing is similar to that of item type names: The normalized item name has to match the id of the intended enchantment (see https://minecraft.fandom.com/wiki/Enchanting#Summary_of_enchantments).
 * Aliases have been defined for some of the enchantments, so that for example `curse of binding` is correctly mapped to the enchantment with id `binding_curse`.
 * Only a single enchantment can be specified.
 * The enchantment level can be freely specified, even outside the range of enchantment levels that can usually be obtained in vanilla Minecraft.
@@ -50,7 +50,7 @@ It is also possible to specify basic potions, splash potions, lingering potions,
 * `<potion type>` has to match the name of a potion.
   * Similar as for item type and enchantment names, the parsing of the potion name is also lenient to some extent.
   * We support the potions that can be found in the creative inventory (see https://minecraft.fandom.com/wiki/Potion). Custom potion items with arbitrary effects and properties are not supported.
-  * Potion effect names (https://minecraft.fandom.com/wiki/Effect) are not recognized (eg. `instant health`).
+  * Potion effect names (eg. `instant health`, see https://minecraft.fandom.com/wiki/Effect) are not recognized.
   * We may currently also recognize Bukkit's potion type names (https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html). However, these are not officially supported and may be removed in the future, so try to stick to Minecraft's potion names. For example, use `healing` instead of Bukkit's `instant heal`.
 * The keywords `splash`, `lingering`, and `arrow` are used to identify the different item types. If none of these keywords is found, a normal potion item is assumed.
 * The keywords `long`, `strong`, `2`, and `ii` specify long or strong variants of the specified potion. There are currently no potion variants that are both long and strong at the same time. Consequently, only one of these keywords is allowed to be used at the same time.  
