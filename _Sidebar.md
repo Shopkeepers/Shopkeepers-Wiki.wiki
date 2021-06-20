@@ -17,12 +17,15 @@
 
 #### [[Commands]]
 
-#### [[Editor for regular villagers]]
+#### Other Features
 
-#### [[Item Serialization]]
+* [[Trade Logging]]
+* [[Trade Notifications]]
+* [[Editor for regular villagers]]
 
-#### [[Known Issues]]
+#### More Information
 
-#### [[Frequently Asked Questions]]
-
-#### [[Creating an Economy]]
+* [[Creating an Economy]]
+* [[Item Serialization]]
+* [[Known Issues]]
+* [[Frequently Asked Questions]]
