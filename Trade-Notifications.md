@@ -16,7 +16,7 @@ These notifications can be enabled with the setting `notify-players-about-trades
 * `shopkeeper.trade-notifications.admin` (default: `false`): Players with this permission receive notifications for all trades that take place in admin shops.
 * `shopkeeper.trade-notifications.player` (default: `false`): Players with this permission receive notifications for all trades that take place in player shops.
 
-## Customizing Trade Notifications
+## Customization
 
 The trade notification messages can be changed by creating a custom language file. See [[Translations]] on how to do that. There are different sets of trade notification messages for different trade variations and contexts. The default messages do not make use of all of these variations, but this should provide a lot of flexibility when adjusting the messages.
 
