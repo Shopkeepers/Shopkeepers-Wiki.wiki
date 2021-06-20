@@ -14,7 +14,7 @@ If what appears to be a placeholder item is not converted, its name probably doe
   * Spaces and dashes are converted to underscores.
   * Any color codes are ignored.
 
-Other interesting facts:
+Other interesting notes:
 * Only the item type can be specified. Other properties of the substituted item are not supported.
 * Placeholder items are supported by the selling, buying, and trading player shopkeepers. Admin shopkeepers treat them like normal items.
 * Since the placeholder items are immediately replaced inside the editor, it is not possible to setup player shopkeeper trades that buy or sell the placeholder items themselves. But normal nametag items, and nametag items whose names do not match any valid item type, are treated like normal items and can be traded as usual.
