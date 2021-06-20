@@ -53,7 +53,7 @@ Giving players access to the `/shopkeeper give` command directly is not recommen
 
 ### Creating player shops via the shop creation item
 
-Make sure that you are **not in creative mode** when you try to create the shop. When you hold the shop creation item in your hand, it will then also print you the instructions on how to create a player shop in chat.
+When you hold the shop creation item in your hand, it will print the instructions on how to create a player shop in chat.
 
 First, make sure that you are **not aiming at any block**. You can then **right-click** to cycle through the different **player shop types** (selling, buying, trading, book). You can also hold **sneak while right-clicking** to cycle through the **shopkeeper object types** (villager, sign, witch, ..).
 
@@ -63,6 +63,8 @@ For editing and setting up the trades of the newly created shop, see [[Editing S
 
 ### Creating player shops by command
 
-If enabled inside the [[config|Configuration]] (setting `create-player-shop-with-command`, disabled by default), you can also create player shops by using the **`/shopkeeper [shop type] [object type]`** command **while looking at a chest**. This will make the shopkeeper spawn at the targetted side of the chest. If you aim at a block that is not a chest (or other type of supported container) while executing this command, the plugin will assume that you try to create an admin shop.
+If enabled inside the [[config|Configuration]] (setting `create-player-shop-with-command`, disabled by default), you can also create player shops by using the **`/shopkeeper [shop type] [object type]`** command **while looking at a chest**. This will make the shopkeeper spawn at the targetted side of the chest.
+
+If you aim at a block that is not a chest (or other type of supported container) while executing this command, and you don't explicitly specify a shop type, the plugin will assume that you try to create an admin shop.
 
 `[shop type]` and `[object type]` are optional. If not specified, then either your current selection (the one you made by right clicking with the shop-creation item in your hand), or the default will be used.
