@@ -39,7 +39,7 @@ The whole directory structure looks like this:
 
 ## Updating
 
-Most updates to newer versions of Shopkeepers can be done by simply stopping the server, exchanging the Shopkeepers.jar and starting the server again.  
+Most updates to newer versions of Shopkeepers can be done by simply stopping the server, replacing the Shopkeepers.jar, and starting the server again.  
 However, to prevent issues you should always follow these steps nevertheless:
 
 1. Read the **[changelogs](https://github.com/Shopkeepers/Shopkeepers/blob/master/CHANGELOG.md)** for **all** updates since your currently installed version. Sometimes those contain notes about potential issues and migration instructions. If you are updating from a very old version, you might even have to first update to a version in-between in case the latest version does no longer support migration from your currently installed version.
