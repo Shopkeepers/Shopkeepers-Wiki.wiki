@@ -54,6 +54,6 @@ It is also possible to specify basic potions, splash potions, lingering potions,
 * The keywords `splash`, `lingering`, and `arrow` are used to identify the different item types. If none of these keywords is found, a normal potion item is assumed.
 * The keywords `long`, `strong`, `2`, and `ii` specify long or strong variants of the specified potion. There are currently no potion variants that are both long and strong at the same time. Consequently, only one of these keywords is allowed to be used at the same time.  
 However, we currently ignore any additional occurrences of the respectively other keywords. If the specified potion type does not support the selected variant, the keyword is currently ignored as well. But this might change and potentially become more strict in a future release.
-* Any other words in the above formats that were not mentioned as keywords are optional.
 * Each keyword can occur at most once, but there may be multiple valid locations at which it can occur (which is why the above formats mention some keywords multiple times).  
 However, for simplicity, the parsing does not actually take the order or dependencies of words into account currently, but only checks for the presence of the various keywords. But this might change and potentially become more strict in a future release.
+* Any other words in the above formats that were not mentioned as keywords are optional.
