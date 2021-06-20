@@ -7,7 +7,7 @@ Displays the available commands. Commands for which the player doesn't have the 
 #### `/shopkeepers [shop type] [object type]`
 
 Creates an admin shopkeeper at the targeted block.  
-If creating player shops via command is enabled in the config and the executing player targets a chest block, this will create a player shopkeeper.
+If creating player shops via command is enabled in the config, and no shop type is specified, and the executing player targets a container block (eg. a chest), this will create a player shopkeeper.
 
 #### `/shopkeepers reload`
 
