@@ -1,16 +1,16 @@
 There are two types of trade notifications:
 * Notifications for shop owners about trades that take place in their own shops
-* Global trade notifications for all players with certain permission nodes
+* General trade notifications for all players with certain permission nodes
 
-In order to avoid that a player receives two notifications for the same trade, the shop owner notifications take precedence over the global trade notifications if both types of notifications are enabled.
+In order to avoid that a player receives two notifications for the same trade, the shop owner notifications take precedence over the general trade notifications if both types of notifications are enabled.
 
 ## Shop Owner Trade Notifications
 
 These notifications can be enabled inside the config with the setting `notify-shop-owners-about-trades` (default: enabled).
 
-An option inside the shopkeeper editor allows shop owners to disable the trade notifications for specific shopkeepers. This option is only available for player shops and only affects the trade notifications that are sent to the shop owner, not the global trade notifications that may be sent to other players.
+An option inside the shopkeeper editor allows shop owners to disable the trade notifications for specific shopkeepers. This option is only available for player shops and only affects the trade notifications that are sent to the shop owner, not the general trade notifications that may be sent to other players.
 
-## Global Trade Notifications
+## General Trade Notifications
 
 These notifications can be enabled with the setting `notify-players-about-trades` (default: disabled) inside the config. When enabled, trade notifications are sent to all online players with certain permissions:
 * `shopkeeper.trade-notifications.admin` (default: `false`): Players with this permission receive notifications for all trades that take place in admin shops.
