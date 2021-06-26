@@ -41,3 +41,4 @@ There are several things to look into in the future:
 * Storing notifications while the player is offline: https://github.com/Shopkeepers/Shopkeepers/issues/749
 * Remembering the selected notification state of players: https://github.com/Shopkeepers/Shopkeepers/issues/747
 * Logging trades to the console: https://github.com/Shopkeepers/Shopkeepers/issues/750
+* Propagating trade notifications to players on other servers within a BungeeCord network.
