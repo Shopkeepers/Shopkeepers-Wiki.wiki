@@ -263,6 +263,13 @@ items:
 - <More ItemStacks ..>
 ```
 
+## Axolotl bucket:
+**Meta type id:** `AXOLOTL_BUCKET`
+```YAML
+axolotl-variant: <variant integer>
+```
+Axolotl buckets can also store an entity tag in their `internal` data.
+
 ## Other items with entity tag (item frame, cod/pufferfish/salmon buckets, painting):
 **Meta type id:** `ENTITY_TAG`
 
