@@ -9,7 +9,7 @@ The scope of this feature is limited to simply configuring a selected vanilla vi
 
 Anything else is up to the user of this feature. For example, vanilla villagers may occassionally lose or change their trades, stop trading, have trade progression if they are traded with often, might change their profession, wander away, get killed, search for new villages, etc. The plugin does not deal with all of these vanilla mechanics and may actually conflict with some of them.
 
-Edited villager and their trades may behave similar to [[admin shopkeepers|Admin-Shop-Setup]]. They may no longer naturally change their profession, progress their trades, or take player-specific discounts into account.
+Edited villagers and their trades may behave similar to [[admin shopkeepers|Admin-Shop-Setup]]. They may no longer naturally change their profession, progress their trades, or take player-specific discounts into account.
 
 The edited villager may also not support all vanilla villager and trading features. For example, various options available for vanilla trading recipes are not available when using this villager editor (see [[Editing Trades|Editor-for-regular-villagers#editing-trades]] below).
 
