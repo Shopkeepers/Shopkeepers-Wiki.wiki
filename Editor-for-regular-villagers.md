@@ -45,6 +45,7 @@ However, if you reset the villager's profession again via the editor, the villag
 * Changing the **villager type** (i.e. the biome specific outfit).
 * Changing the **villager level** (i.e. the badge color). This also affects which level is displayed and whether the villager's xp is shown within the villager's trading UI.
 * Toggling the **villager's AI** on and off. This is useful to make the villager stationary while editing it. Otherwise it may wander away.
+* Toggling the villager's `Invulnerable` flag.
 
 ## Why is this not a separate plugin?
 
