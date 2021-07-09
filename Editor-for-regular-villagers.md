@@ -21,7 +21,7 @@ This villager editor works similar to the [[shopkeeper editor|Editing-Shops]] an
 
 You can use the command `/shopkeepers editVillager [villager]` (see the [[Commands]] page) to open the editor for a targeted villager or wandering trader. Players need the permissions `shopkeeper.edit-villagers` and `shopkeeper.edit-wandering-traders` (default: `op`) to edit regular villagers or wandering traders respectively.
 
-You can also enable the settings `edit-regular-villagers` and `edit-regular-wandering-traders` (default: `true`) inside the [[config|Configuration]] and then open the editor by **sneaking and right-clicking** a villager or wandering trader (similar to how opening the editor works for shopkeepers).
+You can also enable the settings `edit-regular-villagers` and `edit-regular-wandering-traders` (default: `false`) inside the [[config|Configuration]] and then open the editor by **sneaking and right-clicking** a villager or wandering trader (similar to how opening the editor works for shopkeepers).
 
 ## Editing Trades
 
