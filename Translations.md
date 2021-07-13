@@ -1,7 +1,7 @@
 ### Default translations
 
 The by default supported/included languages are currently:
-* English (`en_default`, default)
+* English (`en-default`, default)
 * German (`de`)
 
 You can switch to a different translation by changing the `language` setting inside the [[Configuration]]. For example, set it to `language: de` to use the included german translation.
