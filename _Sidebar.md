@@ -3,7 +3,7 @@
 #### [[Installation & Updating|Installation and Updating]]
 
 * [[Configuration]]
-* [[Translations]]
+* [[Language Files]]
 * [[Permissions]]
 * [[Plugin Statistics]]
 
