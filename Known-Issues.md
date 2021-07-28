@@ -25,7 +25,7 @@ On later versions of ClearLagg, it should be possible to configure it to ignore 
 * **[Moneynote](https://www.spigotmc.org/resources/moneynote-convert-digital-money-into-paper.59554/)**: In order to get Moneynote items to work inside Shopkeeper trades you will need to disable their `glow` effect, disable `reject-villager-trading`, and remove the `%signer%` line from the item's lore. If you are on MC 1.8.x you need to use Shopkeepers v2.2.3 (available on the Discord server, pinned in channel `announcements`).  
 Since the 1.16 update (I don't know which version; I checked v1.3.1), Moneynote adds an attribute to each created item and gives it a random UUID (https://prnt.sc/tq7bzm). On earlier versions this UUID would be the same for each created item. This breaks any trading of these items, since their internal UUIDs will likely not match. Ref: https://www.spigotmc.org/threads/moneynote-convert-digital-money-into-paper.333126/page-3#post-3895977  
 The UUID issue might have been fixed in v1.3.3, but I haven't tested this.  
-In some versions of this plugin the included default config is empty. So you may have to manually insert these settings:
+In some versions of this plugin (I checked v1.4) the included default config is empty. So you may have to manually insert these settings:
 ```
 use-static-uuid:
   enabled: true
