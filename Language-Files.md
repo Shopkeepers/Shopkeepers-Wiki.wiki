@@ -10,7 +10,7 @@ You can switch to a different translation by changing the `language` setting ins
 
 For any other language you will have to either create your own translation, or check out the [Shopkeepers-Translations project](https://github.com/Shopkeepers/Translations) if someone else has already created a translation for your language and your version of Shopkeepers. If no such translation exists yet, or the existing one has errors, **consider contributing**!
 
-### Creating and Using custom language files
+### Creating and using custom language files
 
 Language files follow the naming pattern `language-<languageKey>.yml` and are located in the `lang` folder inside the Shopkeepers plugin folder. The plugin's included language files are written to this folder the first time you select them inside the config.
 
