@@ -5,14 +5,14 @@ Note that this plugin is created to work with CraftBukkit (or alternatively Spig
 Other **CraftBukkit or Spigot derivatives/forks** _might_ work, but are not officially supported. So if you run into issues while using those, try to reproduce your issue on a fresh and up-to-date Spigot server first.
 
 2. **Download** the latest release version of Shopkeepers here: https://dev.bukkit.org/projects/shopkeepers/files  
-   Each release should mention the bukkit / minecraft versions it supports.
+   Each release should mention the Bukkit / Minecraft versions it supports.
 
-3. Stop your server. Drop the downloaded Shopkeepers.jar into your server's plugins folder. Restart your server.
+3. Stop your server. Drop the downloaded `Shopkeepers.jar` into your server's `plugins` folder. Restart your server.
 
 4. Check your server log for issues, and verify that everything works.
 
 After successful installation you might have to perform some additional setup:
-* Optional: Shopkeepers will create a `config.yml` file inside the Shopkeepers folder. There are several configuration options you can customize. See the [[Configuration Page|Configuration]] for more information.
+* Optional: Shopkeepers will create a `config.yml` file inside the `Shopkeepers` folder. There are several configuration options you can customize. See the [[Configuration Page|Configuration]] for more information.
 * Optional: If you are using a permissions plugin, you might want to assign your players and admins the permission nodes they need. See the [[Permissions Page|Permissions]] for more information.
 * Once everything is setup you can start [[creating shops|Creating Shops]]!
 * In case you run into issues (or have further questions), check out the [[FAQ|Frequently Asked Questions]].
