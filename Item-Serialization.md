@@ -153,7 +153,7 @@ custom-effects:
 ```
 Available potion type names: http://minecraft.fandom.com/Potion#Data_values  
 The color values are numbers between `0` and `255`.  
-Available potion effect type ids and other related information to potion effects: http://minecraft.fandom.com/Status_effect
+Available potion effect type ids and other related information to potion effects: http://minecraft.fandom.com/Effect
 
 ## Spawn egg:
 **Meta type id:** `SPAWN_EGG`  
