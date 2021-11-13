@@ -47,8 +47,8 @@ Available item type names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/M
 Available enchantment names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html  
 Available item flag names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html  
 Available attribute names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html  
-Minecraft's default attribute modifier names and uuids: https://minecraft.gamepedia.com/Attribute  
-Minecraft's attribute modifier operation ids: https://minecraft.gamepedia.com/Attribute#Operations  
+Minecraft's default attribute modifier names and uuids: https://minecraft.fandom.com/Attribute  
+Minecraft's attribute modifier operation ids: https://minecraft.fandom.com/Attribute#Operations  
 Note that the display name and lore use minecraft's color code character `§` (instead of `&`).
 
 Certain items can additionally contain more specific data inside the `meta` section. Their `meta-type` ids and the data they store are described next one by one.  
@@ -75,7 +75,7 @@ patterns:
 - < .. more patterns .. >
 ```
 Available color names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html  
-Available pattern codes: http://minecraft.gamepedia.com/Banner/Patterns  
+Available pattern codes: http://minecraft.fandom.com/Banner/Patterns  
 
 ## Block entities:
 **Meta type id:** `TILE_ENTITY`  
@@ -83,7 +83,7 @@ Available pattern codes: http://minecraft.gamepedia.com/Banner/Patterns
 blockMaterial: <item type>
 ```
 It seems like the `blockMaterial` entry can be omitted and gets automatically restored by the server when the item gets loaded.  
-List of existing block entities: http://minecraft.gamepedia.com/Block_entity  
+List of existing block entities: http://minecraft.fandom.com/Block_entity  
 They currently store all their data inside the `internal` data.
 
 ## Writable book (book-and-quill):
@@ -96,7 +96,7 @@ pages:
 - < .. more pages .. >
 generation: <generation code>
 ```
-Book generation codes: http://minecraft.gamepedia.com/Written_book#Data_values  
+Book generation codes: http://minecraft.fandom.com/Written_book#Data_values  
 
 ## Written book:
 **Meta type id:** `BOOK_SIGNED`  
@@ -151,9 +151,9 @@ custom-effects:
   has-particles: <true|false>
 - < .. more potion effects .. >
 ```
-Available potion type names: http://minecraft.gamepedia.com/Potion#Data_values  
+Available potion type names: http://minecraft.fandom.com/Potion#Data_values  
 The color values are numbers between `0` and `255`.  
-Available potion effect type ids and other related information to potion effects: http://minecraft.gamepedia.com/Status_effect
+Available potion effect type ids and other related information to potion effects: http://minecraft.fandom.com/Status_effect
 
 ## Spawn egg:
 **Meta type id:** `SPAWN_EGG`  
@@ -232,7 +232,7 @@ Recipes:
 ```YAML
 fish-variant: <variant integer>
 ```
-The variant determines the shape, pattern, pattern color, body color and name of the stored fish. See: https://minecraft.gamepedia.com/Tropical_Fish
+The variant determines the shape, pattern, pattern color, body color and name of the stored fish. See: https://minecraft.fandom.com/Tropical_Fish
 
 Fish buckets can also store an entity tag in their `internal` data.
 
