@@ -232,7 +232,7 @@ Recipes:
 ```YAML
 fish-variant: <variant integer>
 ```
-The variant determines the shape, pattern, pattern color, body color and name of the stored fish. See: https://minecraft.fandom.com/Tropical_Fish
+The variant determines the shape, pattern, pattern color, body color and name of the stored fish. See: https://minecraft.fandom.com/wiki/Tropical_Fish#Entity_data
 
 Fish buckets can also store an entity tag in their `internal` data.
 
