@@ -1,5 +1,11 @@
 Usually commands are not needed to create or setup shops. Most of the listed commands are therefore only useful for admins. Information about the required permission nodes for each command can be found at the [[Permissions]] page.
 
+# General notes
+
+All `[shop]` arguments require you to either look at a shopkeeper, or specify a shopkeeper name, id, or unique id.
+
+# Commands
+
 #### `/shopkeepers help`
 
 Displays the available commands. Commands for which the player doesn't have the needed permission will be hidden.
@@ -57,14 +63,27 @@ Sets, removes (-) or displays (?) the trading permission for an admin shopkeeper
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
 
-#### `/shopkeeper snapshot [list [shop] [page] | create [shop] <name> | remove [shop] <name> | restore [shop] <name>]`
-
-Lists the snapshots of a shopkeeper, creates a new snapshot with a given name, removes a snapshot by name, or restores a snapshot by name.  
-All `[shop]` arguments require you to either look at a shopkeeper, or specify a shopkeeper name, id, or unique id.
-
 #### `/shopkeepers editVillager [villager]`
 
 Opens an editor to edit the specified villager or wandering trader. The villager / wandering trader can either be specified by uuid or by looking at it.
+
+## Snapshot commands
+
+#### `/shopkeeper snapshot list [shop] [page]`
+
+Lists the snapshots of a shopkeeper.
+
+#### `/shopkeeper snapshot create [shop] <name>`
+
+Creates a new snapshot with a given name.
+
+#### `/shopkeeper snapshot remove [shop] <name|id>`
+
+Removes a snapshot by name or id.
+
+#### `/shopkeeper snapshot restore [shop] <name|id>]`
+
+Restores a snapshot by name or id.  
 
 ## Debugging and auxiliary commands
 
