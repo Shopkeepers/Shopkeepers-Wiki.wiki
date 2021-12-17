@@ -88,7 +88,7 @@ Creates a new shopkeeper snapshot with a given name. The name is not allowed to 
 
 Removes a shopkeeper snapshot by name or id.
 
-#### `/shopkeeper snapshot restore [shop] <name|id>]`
+#### `/shopkeeper snapshot restore [shop] <name|id>`
 
 Restores a shopkeeper snapshot by name or id.  
 
