@@ -88,6 +88,9 @@ permissions:
     shopkeeper.setforhire:
         description: Set a shopkeeper to be for hire
         default: op
+    shopkeeper.snapshot:
+        description: Access shopkeeper snapshot commands
+        default: op
     shopkeeper.edit-villagers:
         description: Edit regular villagers
         default: op
@@ -143,7 +146,7 @@ permissions:
         description: Create sign shopkeepers
         default: true
     shopkeeper.citizen:
-        description: Create citizens (npc) shopkeepers
+        description: Create Citizens NPC shopkeepers
         default: op
     shopkeeper.entity.*:
         description: Create shopkeepers of any mob type
