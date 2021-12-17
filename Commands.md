@@ -63,7 +63,7 @@ Transfers ownership of the targeted shopkeeper to another player.
 
 #### `/shopkeepers setTradePerm [shop] <permission|'-'|'?'>`
 
-Sets, removes (`-`), or displays (`?`) the trading permission of an admin shopkeeper. This trading permission will be required additionally to the general trading permission when a player tries to trade with the specified shopkeeper.  
+Sets, removes (`-`), or displays (`?`) the trading permission of an admin shopkeeper. This trading permission will be required additionally to the general trading permission whenever a player tries to trade with the specified shopkeeper.  
 You can use any text you want as trading permission. For example, `/shopkeeper setTradePerm Bob my.custom.permission` will require players to have the permission `my.custom.permission` when they try to trade with the shopkeeper named `Bob`.
 
 #### `/shopkeepers setForHire [shop]`
