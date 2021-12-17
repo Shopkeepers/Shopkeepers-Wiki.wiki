@@ -98,25 +98,23 @@ config-version: 4
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
-# - 'capabilities': Logs details of the server version dependent capabilities.
 # - 'log-all-events': Logs all events.
 # - 'print-listeners': Prints the registered listeners for the first call of
 #    each event.
 # - 'shopkeeper-activation': Enables debugging output related to shopkeeper
 #    activation.
-# - 'regular-tick-activities': Enables debug output related to shopkeeper
-#    ticking activities that may be considered non-exceptional, and might occur
-#    regularly and therefore cause debug spam otherwise. This includes, for
-#    example, the activity of teleporting shopkeepers back into place, or
-#    updating a shopkeeper's location when a mobile shopkeeper NPC moved
-#    around.
+# - 'regular-tick-activities': Enables debug output for regular shopkeeper
+#    activities and behaviors that would otherwise cause debug spam when being
+#    enabled by default. This includes for example the activity of teleporting
+#    shopkeepers back into place, updating their location when they are mobile
+#    and moved around, or behaviors such as the playing of sound effects.
 # - 'visualize-shopkeeper-ticks': Visualizes the ticking activities of
 #    shopkeepers in-game.
 # - 'commands': Enables additional commands related debugging output.
 # - 'owner-name-updates': Logs information when updating stored shop owner
 #    names.
-# - 'item-migrations': Logs whenever a shopkeeper performs item migrations (eg.
-#    for trading offers).
+# - 'item-migrations': Logs whenever a shopkeeper performs item migrations
+#    (e.g. for trade offers).
 # - 'item-conversions': Logs whenever we explicitly convert items to Spigot's
 #    data format. Note that this does not log when items get implicitly
 #    converted, which may happen under various circumstances.
@@ -153,11 +151,11 @@ file-encoding: "UTF-8"
 save-instantly: true
 
 # Enables the automatic conversion of items inside the inventories of players
-# and shop containers whenever a player opens a shopkeeper UI (eg. trading,
+# and shop containers whenever a player opens a shopkeeper UI (e.g. trading,
 # editor, hiring, etc.) The items are converted to conform to Spigot's internal
 # data format.
 # This setting helps with issues related to items which have been created on
-# previous Spigot versions or via some Minecraft mechanism (eg. give command,
+# previous Spigot versions or via some Minecraft mechanism (e.g. give command,
 # loot tables, etc.) no longer getting accepted when trading with shopkeepers.
 # In order for the items to get reliably accepted during trades, their data has
 # to match the internal format which Spigot uses when a plugin would create the
@@ -169,9 +167,9 @@ save-instantly: true
 # shopkeeper trades. This setting will not reliably help you prevent item
 # stacking related issues!
 # Enabling this setting comes with a performance impact! Try to avoid using
-# this option and search for alternative solutions instead (eg. stick to
+# this option and search for alternative solutions instead (e.g. stick to
 # Spigot's data format when creating items via Minecraft mechanisms). Try to
-# only keep this setting enabled for as long as required (eg. until you assume
+# only keep this setting enabled for as long as required (e.g. until you assume
 # that most of your players' legacy items got converted by now).
 convert-player-items: false
 # If 'convert-player-items' is enabled, this setting toggles whether the
@@ -201,7 +199,7 @@ enable-world-guard-restrictions: false
 # If enabled (additionally to the enable-world-guard-restrictions setting),
 # players will only be able to place shopkeepers in regions where the
 # 'allow-shop' flag is set, but nowhere else. However, players will still
-# require container access to setup shops. And in case they can't place
+# require container access to set up shops. And in case they can't place
 # containers in the affected region, shop containers need to be pre-setup by
 # someone else and the require-container-recently-placed setting needs to be
 # disabled.
@@ -220,7 +218,7 @@ enable-towny-restrictions: false
 # inventory, the Shopkeepers plugin verifies that the open inventory still
 # matches the expected type of inventory before it handles inventory
 # interactions. This setting disables this verification.
-# It is usually recommended to keep this verification enabled. However, when
+# It is usually recommended keeping this verification enabled. However, when
 # the Shopkeepers plugin is used on certain types of modded servers (such as
 # variants of Cauldron and its successors), a known issue is that these types
 # of servers sometimes report that the currently open inventory is of a type
@@ -233,7 +231,7 @@ enable-towny-restrictions: false
 disable-inventory-verification: false
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
-# Shop Creation (and removal)
+# Shop Creation and Removal
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # The item used to create player shops.
@@ -269,7 +267,7 @@ max-shops-per-player: -1
 max-shops-perm-options: 5,15,25
 
 # Whether to protect player shop containers from being accessed or broken. It
-# is usually recommended to keep this enabled.
+# is usually recommended keeping this enabled.
 protect-containers: true
 # Whether to prevent item movements from and to protected shop containers (via
 # hoppers, droppers, etc.). If you disable this, you and your players will have
@@ -370,7 +368,7 @@ disable-gravity: false
 # The range in chunks around players in which shopkeeper mobs will be affected
 # by gravity. Setting this too high may have a negative impact on performance.
 # And setting it below the server's entity tracking range will result in
-# players being able to see mobs floating in mid air until they get close
+# players being able to see mobs floating in mid-air until they get close
 # enough. A value of 0 will limit the gravity to mobs within chunks that
 # contain a player. This has no effect if gravity is disabled.
 gravity-chunk-range: 4
@@ -399,17 +397,28 @@ show-nameplates: true
 # when looking directly at the shopkeeper.
 always-show-nameplates: false
 
-# Whether to allow the creation of Citizen (NPC) shopkeepers. Requires the
+# Whether to allow the creation of Citizens NPC shopkeepers. Requires the
 # plugin Citizens.
 enable-citizen-shops: true
-# The entity type used by newly created Citizen NPC shopkeepers:
+# The entity type of newly created Citizens NPC shopkeepers.
 default-citizen-npc-type: 'PLAYER'
+# Whether to set the Citizens NPC owner of player-owned NPC shopkeepers. If
+# disabled, the Shopkeepers plugin will automatically remove the Citizens NPC
+# owners of player shopkeepers again.
+# By enabling this setting, and configuring the Citizens command permissions
+# for your players accordingly, you can allow shop owners to use the commands
+# of the Citizens plugin to edit the Citizens NPCs of their NPC shopkeepers.
+set-citizen-npc-owner-of-player-shops: false
 # Whether to immediately save all Citizens NPCs whenever the Shopkeepers plugin
 # modifies a Citizens NPC. If disabled, the Citizens plugin handles the saving
 # of the Citizens NPCs as usual: They are saved when the Citizens plugin shuts
 # down, periodically as configured in the Citizens config, and when manually
 # triggered via command by a player.
 save-citizen-npcs-instantly: false
+# Whether shopkeeper snapshots shall save and restore Citizens NPC data.
+# Warning: When you disable this setting, the Shopkeepers plugin automatically
+# deletes all NPC data that was previously saved by shopkeeper snapshots.
+snapshots-save-citizen-npc-data: true
 # Whether to automatically delete all invalid Citizen shopkeepers during plugin
 # startup. This includes for example Citizen shopkeepers that are attached to
 # the same Citizen NPC as another shopkeeper, or any shopkeepers for which the
@@ -441,8 +450,7 @@ enable-sign-post-shops: true
 # * "[A-Za-z0-9 ]{3,25}": The default. Allows the letters A to Z, in both upper
 # and lower case, and the digits 0 to 9. The name has to consist of at least 3
 # characters and can be maximal 25 characters long.
-# * "[A-Za-z0-9& ]{3,25}": Same as the default, but also allows the ampersand
-# character which enables color codes.
+# * "[A-Za-z0-9&§ ]{3,25}": Same as the default, but allows using color codes.
 # * "[\p{L}0-9 ]{3,25}": Same as the default, but allows any letter to be used,
 # regardless of the language. If you encounter errors when the config is
 # loaded, make sure that your config file is encoded as UTF-8.
@@ -456,8 +464,8 @@ name-regex: "[A-Za-z0-9 ]{3,25}"
 # Whether player shops get named via item. This will hide the naming option
 # from the editor menu.
 naming-of-player-shops-via-item: false
-# Whether renaming of player npc (citizen) shopkeepers is allowed. By default
-# those shopkeepers will be named after the player who owns the shop.
+# Whether shop owners are allowed to rename their Citizens NPC shopkeepers. By
+# default, those shopkeepers will be named after the player who owns the shop.
 allow-renaming-of-player-npc-shops: false
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
@@ -491,7 +499,7 @@ trade-notifications-item: BELL
 delete-item: BONE
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
-# Non-shopkeeper villagers
+# Non-Shopkeeper Villagers
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Whether to prevent trading with non-shopkeeper villagers.
@@ -544,16 +552,48 @@ prevent-trading-with-own-shop: true
 # This might be useful for role-playing servers, which wish to force players to
 # trade with each other directly while being online.
 prevent-trading-while-owner-is-online: false
-# Minecraft allows trading of not fully matching items in some situations
-# (ex. items with additional data are accepted in trades). With this enabled
-# Shopkeepers will always check that the traded items are fully matching and it
-# will prevent the trade once the player tries to pickup the item from the
-# trading result slot.
+# In some situations, Minecraft allows the trading of items even if they do not
+# fully match (e.g. villagers accept items with additional metadata). With this
+# setting enabled, the Shopkeepers plugin will always check that the traded
+# items fully match before allowing the trade to take place.
 use-strict-item-comparison: false
+
 # Whether to increment Minecraft's talked-to-villager and traded-with-villager
 # statistics whenever a player opens the trading menu and trades with a
 # shopkeeper.
 increment-villager-statistics: false
+# Whether to mimic Minecraft's normal villager trading sounds whenever a player
+# trades with a villager shopkeeper. This only applies to villager shopkeepers
+# and ignores the 'silence-living-shop-entities' setting.
+simulate-villager-trading-sounds: true
+# Whether to simulate villager ambient sounds for villager shopkeepers. This
+# ignores the 'silence-living-shop-entities' setting.
+simulate-villager-ambient-sounds: false
+# Whether to mimic Minecraft's normal wandering trader trading sounds whenever
+# a player trades with a wandering trader shopkeeper. This only applies to
+# wandering trader shopkeepers and ignores the 'silence-living-shop-entities'
+# setting.
+simulate-wandering-trader-trading-sounds: true
+# Whether to simulate wandering trader ambient sounds for wandering trader
+# shopkeepers. This ignores the 'silence-living-shop-entities' setting.
+simulate-wandering-trader-ambient-sounds: false
+# Whether to play the simulated trading sounds of villager and wandering trader
+# shopkeepers only to the trading player, instead of broadcasting them to all
+# nearby players as it is the case in vanilla Minecraft. This does not affect
+# the simulated ambient sounds.
+simulate-trading-sounds-only-for-the-trading-player: true
+
+# This sound effect is played to players when they trigger a successful trade.
+trade-succeeded-sound:
+  sound: UI_BUTTON_CLICK
+  pitch: 2.0
+  volume: 0.3
+# This sound effect is played to players when their trade attempt fails for any
+# reason.
+trade-failed-sound:
+  sound: BLOCK_BARREL_CLOSE
+  pitch: 2.0
+  volume: 0.5
 
 # The percentage that should be removed from player shop earnings.
 tax-rate: 0
@@ -598,7 +638,7 @@ shop-owner-trade-notification-sound:
 # maximum duration in ticks during which successive equal trades are merged.
 # Setting this to a value of 0 disables the merging of trades. Setting this to
 # a value of 1 will only merge trades that are triggered by the same inventory
-# action (eg. by the same shift click).
+# action (e.g. by the same shift click).
 # It is recommended to not set this value to something longer than a few
 # seconds: The longer the chosen duration, the greater the difference between
 # the logged timestamps and shopkeeper states may be to the actual timestamps
