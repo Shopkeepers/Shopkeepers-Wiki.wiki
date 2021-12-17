@@ -35,7 +35,7 @@ Lists the player's own shops (if no player nor `'admin'` is specified), the shop
 
 #### `/shopkeeper remove [shop]`
 
-Removes the specified shop. You have to either look at the shop to remove, or specify its id, unique id, or name.
+Removes the specified shopkeeper. You have to either look at the shop to remove, or specify its id, unique id, or name.
 
 #### `/shopkeeper removeAll [player|'player'|'admin']`
 
@@ -61,11 +61,12 @@ Allows editing shopkeepers remotely by targeting them, or by referencing them by
 
 Transfers ownership of the targeted shopkeeper to another player.
 
-#### `/shopkeepers setTradePerm [shop] <tradePerm|'-'|'?'>`
+#### `/shopkeepers setTradePerm [shop] <permission|'-'|'?'>`
 
-Sets, removes (`-`) or displays (`?`) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required, additionally to the general trading permission, when a player tries to trade with the affected shopkeeper.
+Sets, removes (`-`), or displays (`?`) the trading permission of an admin shopkeeper. This trading permission will be required additionally to the general trading permission when a player tries to trade with the specified shopkeeper.  
+You can use any text you want as trading permission. For example, `/shopkeeper setTradePerm Bob my.custom.permission` will require players to have the permission `my.custom.permission` when they try to trade with the shopkeeper named `Bob`.
 
-#### `/shopkeepers setforhire [shop]`
+#### `/shopkeepers setForHire [shop]`
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
 
