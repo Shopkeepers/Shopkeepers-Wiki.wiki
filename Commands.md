@@ -4,7 +4,7 @@ Usually commands are not needed to create or setup shops. Most of the listed com
 
 Displays the available commands. Commands for which the player doesn't have the needed permission will be hidden.
 
-#### `/shopkeepers [shop type] [object type]`
+#### `/shopkeepers [shop-type] [object-type]`
 
 Creates an admin shopkeeper at the targeted block.  
 If creating player shops via command is enabled in the config, and no shop type is specified, and the executing player targets a container block (eg. a chest), this will create a player shopkeeper.
@@ -37,11 +37,11 @@ Gives the specified player the specified amount of shop creation items.
 
 Gives the specified player the specified amount of currency items which have been defined inside the config.
 
-#### `/shopkeepers remote <shopName> [player]`
+#### `/shopkeepers remote <shop> [player]`
 
 Remotely opens the specified shop. The shop can be identified by name, id, unique id, or by looking at it. Optionally, and if the command executor has the `shopkeeper.remote.otherplayers` permission, the shop can also be opened for another player.
 
-#### `/shopkeepers edit [shopName]`
+#### `/shopkeepers edit [shop]`
 
 Allows editing shopkeepers remotely by targeting them, or by referencing them by their name, id or unique id.
 
@@ -49,13 +49,18 @@ Allows editing shopkeepers remotely by targeting them, or by referencing them by
 
 Transfers ownership of the targeted shopkeeper to another player.
 
-#### `/shopkeepers setTradePerm <shop-id> <tradePerm|-|?>`
+#### `/shopkeepers setTradePerm [shop] <tradePerm|-|?>`
 
 Sets, removes (-) or displays (?) the trading permission for an admin shopkeeper specified by id, unique id, or name. This trading permission will be required, additionally to the general trading permission, when a player tries to trade with the affected shopkeeper.
 
-#### `/shopkeepers setforhire`
+#### `/shopkeepers setforhire [shop]`
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
+
+#### `/shopkeeper snapshot [list [shop] [page] | create [shop] <name> | remove [shop] <name> | restore [shop] <name>]`
+
+Lists the snapshots of a shopkeeper, creates a new snapshot with a given name, removes a snapshot by name, or restores a snapshot by name.  
+All `[shop]` arguments require you to either look at a shopkeeper, or specify a shopkeeper name, id, or unique id.
 
 #### `/shopkeepers editVillager [villager]`
 
