@@ -37,7 +37,7 @@ Gives the specified player the specified amount of shop creation items.
 
 Gives the specified player the specified amount of currency items which have been defined inside the config.
 
-#### `/shopkeepers remote <shop> [player]`
+#### `/shopkeepers remote [shop] [player]`
 
 Remotely opens the specified shop. The shop can be identified by name, id, unique id, or by looking at it. Optionally, and if the command executor has the `shopkeeper.remote.otherplayers` permission, the shop can also be opened for another player.
 
