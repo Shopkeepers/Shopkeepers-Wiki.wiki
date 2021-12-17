@@ -1,10 +1,6 @@
 Usually commands are not needed to create or setup shops. Most of the listed commands are therefore only useful for admins. Information about the required permission nodes for each command can be found at the [[Permissions]] page.
 
-# General notes
-
 All `[shop]` arguments require you to either look at a shopkeeper, or specify a shopkeeper name, id, or unique id.
-
-# Commands
 
 #### `/shopkeepers help`
 
