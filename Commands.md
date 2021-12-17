@@ -1,6 +1,16 @@
 Usually commands are not needed to create or setup shops. Most of the listed commands are therefore only useful for admins. Information about the required permission nodes for each command can be found at the [[Permissions]] page.
 
-All `[shop]` arguments require you to either look at a shopkeeper, or specify a shopkeeper name, id, or unique id.
+## Command Arguments
+
+* `[arg]`: Optional argument. However, some arguments may only be optional in certain cases, such as when running the command as a player, or when looking at a target shopkeeper.
+* `<arg>`: Required argument.
+* `<arg1|arg2>`: Alternative arguments. Requires input for either argument `arg1` or argument `arg2`.
+* `<'label'>`: Literal argument. Requires the actual text `label` as input.
+* `[shop]`: Unless noted otherwise, requires you to either look at a shopkeeper, or specify a shopkeeper name, id, or unique id.
+* `[player]`: Unless noted otherwise, if no player is explicitly specified, the command affects the executing player.
+* `[page]`: Defaults to page `1` when not explicitly specified.
+
+## Commands
 
 #### `/shopkeepers help`
 
@@ -15,7 +25,7 @@ If creating player shops via command is enabled in the config, and no shop type 
 
 Reloads the plugin. This will save any unsaved changes and then reload the config file.
 
-#### `/shopkeeper notify trades`
+#### `/shopkeeper notify <'trades'>`
 
 Toggles trade notifications on and off during the current game session.
 
@@ -63,7 +73,7 @@ Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand 
 
 Opens an editor to edit the specified villager or wandering trader. The villager / wandering trader can either be specified by uuid or by looking at it.
 
-## Snapshot commands
+## Shopkeeper Snapshot Commands
 
 #### `/shopkeeper snapshot list [shop] [page]`
 
@@ -71,17 +81,18 @@ Lists the snapshots of a shopkeeper.
 
 #### `/shopkeeper snapshot create [shop] <name>`
 
-Creates a new snapshot with a given name.
+Creates a new shopkeeper snapshot with a given name. The name is not allowed to contain color codes or spaces.
 
 #### `/shopkeeper snapshot remove [shop] <name|id>`
 
-Removes a snapshot by name or id.
+Removes a shopkeeper snapshot by name or id.
 
 #### `/shopkeeper snapshot restore [shop] <name|id>]`
 
-Restores a snapshot by name or id.  
+Restores a shopkeeper snapshot by name or id.  
 
-## Debugging and auxiliary commands
+
+## Debugging and Auxiliary Commands
 
 #### `/shopkeepers confirm`
 
