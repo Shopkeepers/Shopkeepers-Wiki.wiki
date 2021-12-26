@@ -8,7 +8,8 @@
 
 Shopkeepers is a Bukkit plugin which allows you to set up custom villager shopkeepers that sell exactly what you want them to sell and for what price. You can set up admin shops, which have infinite supply, and you can also set up player shops, which pull supply from a chest.
 
-**BukkitDev Page**: https://dev.bukkit.org/projects/shopkeepers/  
+**BukkitDev**: https://dev.bukkit.org/projects/shopkeepers/  
+**Spigot**: https://www.spigotmc.org/resources/shopkeepers.80756/  
 **Wiki**: https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki  
 **Language Files**: https://github.com/Shopkeepers/Language-Files/  
 **Issue Tracker**: https://github.com/Shopkeepers/Shopkeepers/issues  
