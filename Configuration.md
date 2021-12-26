@@ -90,7 +90,7 @@ will allow players to use any villager spawn egg item to create shopkeepers, reg
 # Shopkeepers Config
 # Wiki: https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Configuration
 # The wiki also explains how item data gets specified inside the config.
-# Community translations: https://github.com/Shopkeepers/Translations
+# Community translations: https://github.com/Shopkeepers/Language-Files
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
