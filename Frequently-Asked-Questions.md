@@ -4,6 +4,7 @@
 * [The shop doesn't accept my head items!](Frequently-Asked-Questions#the-shop-doesnt-accept-my-head-items)
 * [I can't take the item out of the trade result slot!](Frequently-Asked-Questions#i-cant-take-the-item-out-of-the-trade-result-slot)
 * [Can I setup trades that repair items (i.e. ignore the damage of items)?](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items-ie-ignore-the-damage-of-items)
+* [Why not diverge from the vanilla Minecraft trading logic and allow trades that would usually not be possible?](Frequently-Asked-Questions#why-not-diverge-from-the-vanilla-minecraft-trading-logic-and-allow-trades-that-would-usually-not-be-possible)
 * [I am having issues with trading repairable items](Frequently-Asked-Questions#i-am-having-issues-with-trading-repairable-items)
 * [I cannot trade via shift click due to the player shop chest being full, even though it should be possible to store the items](Frequently-Asked-Questions#i-cannot-trade-via-shift-click-due-to-the-player-shop-chest-being-full-even-though-it-should-be-possible-to-store-the-items)
 * [Colors don't seem to be working in the config! They turn into weird characters!](Frequently-Asked-Questions#colors-dont-seem-to-be-working-in-the-config-they-turn-into-weird-characters)
@@ -68,6 +69,15 @@ The damage of a damageable item (tool or weapon) is stored in the item's data un
 The shopkeepers plugin follows the trading logic of vanilla villagers: If the item required by the trade contains a piece of data, the item offered by the player has to contain this data as well. If the required item does not specify a certain type of data, the player is allowed to offer any item regardless of whether or not it contains this data (unless you enabled `use-strict-item-comparisons` inside the config, in which case the data of the required and the offered items has to always perfectly match in all aspects).
 
 So in order for the trade to ignore the damage value of the item (i.e. accept items with any damage value), you would have to setup the trade with an item that does not contain this `Damage: <value>` data. However, Minecraft seems to always add this damage data to damageable items, no matter its value. So even an undamaged item will always contain the data `Damage: 0`. I haven't found a way to remove this damage data from items. When attempting to remove it (for example via Minecraft's `/data ..` command), Minecraft always immediately re-adds it.
+
+### Why not diverge from the vanilla Minecraft trading logic and allow trades that would usually not be possible?
+
+There are several benefits to sticking to vanilla's trading logic. One of them is certainly that it keeps the plugin simpler, and feature requests in check (which translates to less bugs, less feature-creep, less maintenance effort, more time to work on other things).
+
+However, there are even technical difficulties that arise when one tries to diverge from the vanilla logic: The last time I checked, the client does some predictions on what items to show inside the trading menu. For example, if it thinks that the trade cannot take place, it clears the result slot. And on various occasions (for example whenever some item in one of the inventory slots is changed), it checks this again and updates the client-side GUI state accordingly.  
+The problem is, this client-side inventory updating is even done when the plugin manually sets the item inside the result slot on the server-side, and the server then informs the client about this inventory change. So it is quite tricky (if even possible) to override this client-side behavior (at least without faking the items that are sent to and shown (!) on the client, and manually maintaining this faked inventory state). So any deviations to the trading logic on the server side would at least result in client-side visual glitches (e.g. the result slot being empty, even though the plugin on the server-side would allow the trade to take place).
+
+There are actually some cases in which Shopkeepers diverges from the vanilla trading logic. However, they all involve preventing a trade that would usually be allowed by Minecraft. And these deviations do indeed result in the mentioned visual glitch. But it is less severe to show the result item of a trade even if the trade cannot actually take place, compared to not showing it even though the trade could take place.
 
 ### I am having issues with trading repairable items
 
