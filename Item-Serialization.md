@@ -48,7 +48,8 @@ Available enchantment names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit
 Available item flag names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html  
 Available attribute names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html  
 Minecraft's default attribute modifier names and uuids: https://minecraft.fandom.com/Attribute  
-Minecraft's attribute modifier operation ids: https://minecraft.fandom.com/Attribute#Operations  
+Attribute modifier operation ids: https://minecraft.fandom.com/Attribute#Operations  
+
 Note that the display name and lore use Minecraft's color code character `§` (instead of `&`).
 
 Certain items can additionally contain more specific data inside the `meta` section. Their `meta-type` ids and the data they store are described next one by one.  
