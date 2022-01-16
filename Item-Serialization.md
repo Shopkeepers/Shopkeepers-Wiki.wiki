@@ -1,6 +1,6 @@
 This page describes the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from files. Shopkeepers for example uses this for storing items inside its `save.yml` file. And the format used for specifying [[items inside the config|Configuration]] is derived from this format as well.
 
-This page requires updating whenever new meta data is added to items, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.17.1-R0.1-SNAPSHOT** (06.07.2021)
+This page requires updating whenever new item meta data is added, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.18.1-R0.1-SNAPSHOT** (16.01.2022)
 
 Depending on the item's type, it can contain different data.
 
@@ -49,7 +49,7 @@ Available item flag names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/i
 Available attribute names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html  
 Minecraft's default attribute modifier names and uuids: https://minecraft.fandom.com/Attribute  
 Minecraft's attribute modifier operation ids: https://minecraft.fandom.com/Attribute#Operations  
-Note that the display name and lore use minecraft's color code character `§` (instead of `&`).
+Note that the display name and lore use Minecraft's color code character `§` (instead of `&`).
 
 Certain items can additionally contain more specific data inside the `meta` section. Their `meta-type` ids and the data they store are described next one by one.  
 Every time some item contains any data which is not explicitly listed here, this data is getting stored inside the unhandled `internal` data mentioned above. There is no documentation for how this data looks like.
