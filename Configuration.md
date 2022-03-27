@@ -94,7 +94,7 @@ will allow players to use any villager spawn egg item to create shopkeepers, reg
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
-config-version: 4
+config-version: 5
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
@@ -186,6 +186,21 @@ convert-player-items-exceptions: []
 # Plugin Compatibility
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
+# During start-up, the plugin performs some basic checks to verify that certain
+# aspects of the server implementation work as expected. For example, one of
+# the tested aspects is that the comparison of item stacks works correctly,
+# which is quite essential for an item-based trading plugin such as
+# Shopkeepers. If any of these tests fail, the plugin disables itself to avoid
+# problems that can otherwise arise later.
+# However, even if one of this tests fails, the plugin might still be usable to
+# some degree. For example, an issue with the item stack comparisons might only
+# affect specific kinds of item stacks.
+# If you want to take the risk and try running the plugin anyway, even though a
+# potential problem has been detected, you can enable this setting. However, do
+# not expect any support when you subsequently encounter problems while this
+# setting is enabled, or has been enabled in the past.
+ignore-failed-server-assumption-tests: false
+
 # If enabled, Shopkeepers tries to bypass other plugins which deny mob spawning
 # (ex. land protection plugins).
 bypass-spawn-blocking: true
@@ -234,17 +249,21 @@ disable-inventory-verification: false
 # Shop Creation and Removal
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
-# The item used to create player shops.
+# The item that is used to create player shops.
 # Use the '/shopkeeper give' command to give yourself this item in-game.
 shop-creation-item:
   type: VILLAGER_SPAWN_EGG
   display-name: "&aShopkeeper"
 
-# Whether to prevent normal usage of the shop-creation item. Players with the
+# Whether to prevent normal usage of the shop creation item. Players with the
 # bypass permission (usually admins) can bypass this.
 prevent-shop-creation-item-regular-usage: true
+# By default, the shop type is selected by right-clicking while holding the
+# shop creation item in hand, and the shop object type is selected by sneaking
+# and right-clicking. If this setting is enabled, these controls are inverted.
+invert-shop-type-and-object-type-selection: false
 # Whether deleting (or destroying) a player shopkeeper returns (drops) the
-# shop-creation item.
+# shop creation item.
 deleting-player-shop-returns-creation-item: false
 
 # Whether to allow creating player shops with the /shopkeeper command.
@@ -472,6 +491,37 @@ allow-renaming-of-player-npc-shops: false
 # Editor Menu
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
+# Placeholder items to use inside the editors for empty trades, and for empty
+# slots of partially set up trades. The display name and lore of these items
+# (unless they are set to AIR by default) are specified inside the language
+# file.
+# In combination with their display name and lore, these items must not match
+# any items that players are able to set up trades with.
+selling-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
+selling-empty-trade-item1: GRAY_STAINED_GLASS_PANE
+selling-empty-trade-item2: GRAY_STAINED_GLASS_PANE
+selling-empty-item1: BARRIER
+selling-empty-item2: BARRIER
+
+buying-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
+buying-empty-trade-item1: GRAY_STAINED_GLASS_PANE
+buying-empty-trade-item2: AIR
+buying-empty-result-item: BARRIER
+buying-empty-item2: AIR
+
+trading-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
+trading-empty-trade-item1: GRAY_STAINED_GLASS_PANE
+trading-empty-trade-item2: GRAY_STAINED_GLASS_PANE
+trading-empty-result-item: BARRIER
+trading-empty-item1: BARRIER
+trading-empty-item2: BARRIER
+
+book-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
+book-empty-trade-item1: GRAY_STAINED_GLASS_PANE
+book-empty-trade-item2: GRAY_STAINED_GLASS_PANE
+book-empty-item1: BARRIER
+book-empty-item2: BARRIER
+
 # The number of pages that can be filled with trades. The maximum is 10.
 max-trades-pages: 5
 
@@ -482,6 +532,11 @@ previous-page-item: WRITABLE_BOOK
 next-page-item: WRITABLE_BOOK
 current-page-item: WRITABLE_BOOK
 trade-setup-item: PAPER
+
+# The item that players can rename and then use as a substitute for items they
+# don't have yet when they set up their trade offers.
+# Set this to AIR to disable the use of placeholder items.
+placeholder-item: PAPER
 
 # The item used for the set-name button, and the naming item (if enabled).
 name-item: NAME_TAG
@@ -669,19 +724,12 @@ log-item-metadata: false
 # Currencies
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
-# The item for the currency used in player shops.
+# The currency item that is used in player shops.
 currency-item: EMERALD
 
-# The item for the placeholder when a player has not set the cost for an item.
-zero-currency-item: BARRIER
-
-# The item for a second, higher-value currency used in the second trading slot
-# of player shops. Set to 'AIR' to disable the second currency.
+# A second, higher-value currency item that is used in the second trading slot
+# of player shops. Set this to 'AIR' to disable the second currency.
 high-currency-item: EMERALD_BLOCK
-
-# The item for the placeholder when a player has not set the second currency
-# cost for an item.
-zero-high-currency-item: BARRIER
 
 # The value of the second currency, based on the first currency.
 high-currency-value: 9
