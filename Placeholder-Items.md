@@ -1,6 +1,6 @@
-When a player sets up a trade in one of their shopkeepers to buy items from other players, they usually need to own at least one of the items they want to buy more of. To alleviate this limitation, players can use **renamed nametag items** as substitutes for items that they don't have.
+When a player sets up a trade in one of their shopkeepers to buy items from other players, they usually need to own at least one of the items they want to buy more of. To alleviate this limitation, players can use **renamed paper items** as substitutes for items that they don't have.
 
-A placeholder nametag item can be created by **renaming a normal nametag item in an anvil**: If the namtag's name matches the name of a known item type, it is considered a 'placeholder item' by the shopkeeper and is immediately converted to the substituted item when used inside the shopkeeper editor.
+A placeholder paper item can be created by **renaming a normal paper item in an anvil**: If the paper's name matches the name of a known item type, it is considered a 'placeholder item' by the shopkeeper and is immediately converted to the substituted item when used inside the shopkeeper editor.
 
 [[images/placeholder-items/DiamondAnvil.png | height = 140px]] [[images/placeholder-items/DiamondChest.png | height = 140px]] [[images/placeholder-items/DiamondEditor.png | height = 200px]]
 
@@ -17,7 +17,7 @@ If what appears to be a placeholder item is not converted, its name probably doe
 Other interesting notes:
 * Only the item type can be specified. Other properties of the substituted item are not supported.
 * Placeholder items are supported by the selling, buying, and trading player shopkeepers. Admin shopkeepers treat them like normal items.
-* Since the placeholder items are immediately replaced inside the editor, it is not possible to setup player shopkeeper trades that buy or sell the placeholder items themselves. But normal nametag items, and nametag items whose names do not match any valid item type, are treated like normal items and can be traded as usual.
+* Since the placeholder items are immediately replaced inside the editor, it is not possible to setup player shopkeeper trades that buy or sell the placeholder items themselves. But normal paper items, and paper items whose names do not match any valid item type, are treated like normal items and can be traded as usual.
 * Placeholder items can not only be used for items that are bought, but also for items that are sold. This allows players to setup trades before they have the items required to fulfill these trades.
 
 ## Enchanted books
