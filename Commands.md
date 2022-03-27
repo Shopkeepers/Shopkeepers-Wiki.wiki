@@ -45,9 +45,13 @@ Removes the player's own shops (if no argument is specified), the shops of a spe
 
 Gives the specified player the specified amount of shop creation items.
 
-#### `/shopkeepers givecurrency [player] ['low'|'high'] [amount]`
+#### `/shopkeepers giveCurrency [player] ['base'|'high'] [amount]`
 
 Gives the specified player the specified amount of currency items which have been defined inside the config.
+
+#### `/shopkeepers setCurrency ['base'|'high']`
+
+Sets the item of the specified currency to the item currently held in hand.
 
 #### `/shopkeepers remote [shop] [player]`
 
