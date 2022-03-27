@@ -1,6 +1,6 @@
 This list documents differences between different Minecraft/Spigot versions, as well as known issues and incompatibilities with other plugins or server software.  
 
-### Currently supported Minecraft versions (1.18.x, 1.17.x, 1.16.5, 1.15.2, 1.14.4):
+### Currently supported Minecraft versions (1.18.x, 1.17.x, 1.16.5):
 
 * **Older Bukkit/Spigot versions**: Testing is primarily done with the latest version. If you encounter any problems with older server versions, let me know and I will look into it. Also note that migrating from a newer server version back to an older one is not supported and will likely corrupt Shopkeepers' save data. Always make backups when you update your server version.
 * **Unsupported mob types**: Some entity types can be enabled inside the config for experimental use, but might cause all kinds of issues. Only the by default enabled mob types are officially supported. See the changelog of v1.50.
@@ -115,6 +115,7 @@ One idea to resolve this incompatibility, without having to hook into the API of
 
 ## Previous Minecraft and Shopkeepers versions:
 
+* MC 1.18.2: Early builds of Spigot 1.18.2 had some chunk loading related issue (https://hub.spigotmc.org/jira/browse/SPIGOT-6980) that _might_ affect the activation (spawning, ticking, etc.) of shopkeepers. This has been fixed in later builds, so make sure that your server is up-to-date.
 * [ChatColor](https://dev.bukkit.org/projects/chatcolor-s): When naming a shopkeeper, the Shopkeepers plugin uses the player's next chat input to set the new shopkeeper name. By default, color codes are not allowed to be used in shopkeeper names (but you can enable them inside the config via the `name-regex` setting). However, this ChatColor plugin seems to inject (at lowest event priority, i.e. very early of the chat processing) a chat color at the beginning of every message sent by players. Depending on the random order in which the Shopkeepers plugin extracts the chat message to apply it as new shopkeeper name, and the ChatColor plugin modifying the chat message to inject this color code, the Shopkeepers plugin might complain about the chat message not being a valid shopkeeper name, due this this additional color code at the beginning.  
 To resolve this plugin incompatibility, you previously had to either remove the ChatColor plugin, or enable color codes for shopkeeper names inside the Shopkeepers config. I left the plugin author a message about this incompatibility: https://dev.bukkit.org/projects/chatcolor-s#c371  
 Edit: Newer versions of the ChatColor plugin now contain a setting to manually change the event priority at which the ChatColor plugin modifies the chat message. However, this is likely only useful once you have identified the casue of the Shopkeeper naming problem.  
