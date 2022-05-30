@@ -1,4 +1,4 @@
-Usually the default permissions setup should let Shopkeepers work right out the box after installation: Players with OP rights have access to everything, and regular players have access to trading, basic commands, and creating basic player shops.
+Usually the default permissions setup should let Shopkeepers work right out the box after installation: Players with OP rights have access to everything, and regular players have access to trading, basic commands (such as `/shopkeeper list`), and creating basic player shops.
 
 If you want to make adjustments, you may have to use a 'permissions plugin' and configure it to add or remove specific permissions from specific players or groups of players.
 
