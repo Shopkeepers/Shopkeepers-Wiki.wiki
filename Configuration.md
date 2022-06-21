@@ -202,7 +202,7 @@ convert-player-items-exceptions: []
 ignore-failed-server-assumption-tests: false
 
 # If enabled, Shopkeepers tries to bypass other plugins which deny mob spawning
-# (ex. land protection plugins).
+# (e.g. land protection plugins).
 bypass-spawn-blocking: true
 # If enabled, Shopkeepers takes into account whether other plugins deny
 # interaction with the shopkeepers.
@@ -315,6 +315,7 @@ player-shopkeeper-inactive-days: 0
 # work and can cause all kinds of issues.
 enabled-living-shops:
 - VILLAGER
+- ALLAY
 - AXOLOTL
 - BEE
 - BLAZE
@@ -330,6 +331,7 @@ enabled-living-shops:
 - ENDERMAN
 - EVOKER
 - FOX
+- FROG
 - GHAST
 - GIANT
 - GLOW_SQUID
@@ -367,12 +369,14 @@ enabled-living-shops:
 - SQUID
 - STRAY
 - STRIDER
+- TADPOLE
 - TRADER_LLAMA
 - TROPICAL_FISH
 - TURTLE
 - VEX
 - VINDICATOR
 - WANDERING_TRADER
+- WARDEN
 - WITCH
 - WITHER_SKELETON
 - WOLF
@@ -540,6 +544,11 @@ placeholder-item: PAPER
 
 # The item used for the set-name button, and the naming item (if enabled).
 name-item: NAME_TAG
+
+# Whether to allow shop owners to move their shops.
+enable-moving-of-player-shops: true
+# The item used for the move button.
+move-item: ENDER_PEARL
 
 # Whether the editor menu of player shops contains an option to open the shop's
 # container.
