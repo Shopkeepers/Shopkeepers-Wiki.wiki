@@ -17,6 +17,21 @@ The new name gets verified using a regular expression specified in the [[config|
 
 Some shop object types provide multiple variants you can select from inside the editor window. For example, for a villager shopkeeper you can cycle through the various villager professions and biome types by clicking the corresponding items.
 
+### Moving the shop
+
+To move the shopkeeper to another location, click the enderpearl. The editor closes and you can then right-click a block to place the shopkeeper there. You can abort the action by left-clicking.
+
+When you right-click a block to place the shopkeeper, we ignore interactions with some types of blocks that are relevant for navigation, such as doors, trap doors, fence doors, buttons, levers, etc. Other types of interactable blocks (work benches, chests, signs, etc.) are not ignored, because we want shopkeepers to be placeable against those (even if some plugins may use them for navigation purposes, e.g. command signs).
+
+The shopkeeper is only moved if the clicked location is a valid spawn location, which depends on the shopkeeper and shop object type. The same placement restrictions apply as when you initially placed the shopkeeper: For example, player shopkeepers can only be placed in a certain radius around the shop container.
+
+The moving of player shopkeepers can be disabled via the config setting `enable-moving-of-player-shops`.
+
+Moving the shopkeeper also allows you to rotate it, as it is the case when you freshly created the shopkeeper: The placed shopkeeper will be rotated to face towards you. However, it is currently not possible to rotate the shopkeeper 'in-place', i.e. without first moving it to another location.
+
+When sign post shopkeepers are enabled inside the config, moving a sign shop object will convert it between the sign post and wall sign variant depending on the block face you clicked.
+
+
 ### Deleting the shop
 
 If you want to delete the shopkeeper, you can click on the bone in the bottom-right corner. Be careful, there is no undo!
