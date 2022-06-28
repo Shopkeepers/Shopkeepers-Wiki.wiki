@@ -1,6 +1,6 @@
 This list documents differences between different Minecraft/Spigot versions, as well as known issues and incompatibilities with other plugins or server software.  
 
-### Currently supported Minecraft versions (1.18.x, 1.17.x, 1.16.5):
+### Currently supported Minecraft versions (1.19.x, 1.18.x, 1.17.x, 1.16.5):
 
 * **Older Bukkit/Spigot versions**: Testing is primarily done with the latest version. If you encounter any problems with older server versions, let me know and I will look into it. Also note that migrating from a newer server version back to an older one is not supported and will likely corrupt Shopkeepers' save data. Always make backups when you update your server version.
 * **Unsupported mob types**: Some entity types can be enabled inside the config for experimental use, but might cause all kinds of issues. Only the by default enabled mob types are officially supported. See the changelog of v1.50.
@@ -113,7 +113,10 @@ Currently, there is no workaround yet for the Shopkeepers plugin to bypass these
 In the case of NoCheatPlus, there are config settings (`direction`, `reach`, and `visible` under the `blockinteract` category) that can be disabled, and there are permission nodes for players to bypass these checks (`nocheatplus.checks.blockinteract.reach`, `nocheatplus.checks.blockinteract.direction`, `nocheatplus.checks.blockinteract.visible`).  
 One idea to resolve this incompatibility, without having to hook into the API of all the various anti-cheat plugins out there, is to add a new setting to the Shopkeepers plugin that allows admins to define a list of bypass permission nodes that are temporarily assigned to the player during the interaction check (https://github.com/Shopkeepers/Shopkeepers/issues/786). But this feature has so far not yet been added.
 * [ItemEffects](https://www.spigotmc.org/resources/item-effects.91208/): Some users reported an issue with players apparently being killed several times in a row, lagging the server, and somehow duplicating their held or traded items, when being killed while trading with a shopkeeper. They tracked the issue down to this plugin. No further information is available regarding the underlying cause of the issue, or whether it only affects specific shopkeepers, or when specific items are involved. It is also unclear if this plugin alone is somehow causing the issue, or if the issue is caused by a combination of multiple plugins.
-* ViaVersion: A user ran into an issue with clients being disconnected whenever they opened the trading menu of some shopkeepers with certain trades (error: something along the lines of "DecoderException: IndexOutOfBoundsException"). No special items were required to reproduce this issue.   If you run into issues with clients being disconnected, try to reproduce your issue without any packet modifying plugins such as ViaVersion.
+* ViaVersion: A user ran into an issue with clients being disconnected whenever they opened the trading menu of some shopkeepers with certain trades (error: something along the lines of "DecoderException: IndexOutOfBoundsException"). No special items were required to reproduce this issue. Updating to a later snapshot build apparently resolved the issue.
+* [Protocolize](https://www.spigotmc.org/resources/protocolize-protocollib-for-bungeecord-waterfall-velocity.63778/): A user ran into an issue with trades sometimes not working (2022-6-28): The client was displaying the result item of the trade, but the server and the Shopkeepers plugin reported this slot to be empty. Apparently, the issue was somehow caused by this plugin (or another plugin depending on it) on the proxy server. 
+
+If you run into issues with clients being disconnected or trading not working correctly, try to reproduce your issue without any packet modifying plugins such as ViaVersion, ProtocolLib and plugins that depend on it, Protocolize, etc.
 
 ## Previous Minecraft and Shopkeepers versions:
 
