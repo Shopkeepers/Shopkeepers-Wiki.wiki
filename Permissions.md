@@ -4,7 +4,7 @@ If you want to make adjustments, you may have to use a 'permissions plugin' and 
 
 This page contains a short description for every existing permission. A `default: true` indicates that every player has this permission by default.
 
-An always up-to-date list of all **static** permission nodes, their defaults and their child-permissions can also be found in the [[plugin.yml|https://github.com/Shopkeepers/Shopkeepers/blob/master/src/main/resources/plugin.yml]] of the plugin.
+An always up-to-date list of all **static** permission nodes, their defaults and their child-permissions can also be found in the [[plugin.yml|https://github.com/Shopkeepers/Shopkeepers/blob/master/modules/main/src/main/resources/plugin.yml]] of the plugin.
 
 ```YAML
 permissions:
