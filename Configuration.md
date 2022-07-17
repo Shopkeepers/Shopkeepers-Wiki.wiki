@@ -1,6 +1,6 @@
 Usually the default config should already come with sane default values to let Shopkeepers work right out the box after installation. And if you want to make adjustments, it should contain comments with all the information you need for that.
 
-However, when the plugin adds missing settings to the config (usually as result of plugin updates) those comments get removed currently. You can then always find the **default configuration** here (at the bottom of this page), formatted and with all the comments. Or alternatively, an always up-to-date version of the default configuration file can also be found [[here | https://github.com/Shopkeepers/Shopkeepers/blob/master/src/main/resources/config.yml]].
+However, when the plugin adds missing settings to the config (usually as result of plugin updates) those comments get removed currently. You can then always find the **default configuration** here (at the bottom of this page), formatted and with all the comments. Or alternatively, an always up-to-date version of the default configuration file can also be found [[here | https://github.com/Shopkeepers/Shopkeepers/blob/master/modules/main/src/main/resources/config.yml]].
 
 If you run into issues with your customized configuration, try if the issue persists when using the default configuration.
 
