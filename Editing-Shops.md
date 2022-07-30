@@ -11,7 +11,13 @@ _Example of the (empty) admin shop editor window:_
 
 To set the shop's name, click the name tag and then type the new name into the chat.
 
-The new name gets verified using a regular expression specified in the [[config|Configuration]]. This regular expression specifies the allowed characters, as well as the allowed minimum and maximum length of the name.  
+The new name is validated according to the `name-regex` [[setting|Configuration]]: This regular expression specifies the allowed characters, as well as the allowed minimum and maximum length of the name.
+
+If wanted, the server admin can modify this `name-regex` setting by adding `&` and `§` to the list of allowed characters in order to allow the use of `&`-based [color and formatting codes](https://minecraft.fandom.com/wiki/Formatting_codes) in shopkeeper names: For example, `&cName` will then result in a red `Name`.
+
+Is is also possible to use hex color codes, either via Bukkit's hex format (`&x&a&a&b&b&c&c`), or using the more compact hex format (`&#aabbcc`). Internally, since Spigot only supports the Bukkit hex format in a few contexts, any user-specified compact hex color codes are automatically converted to the Bukkit hex format before the name is validated and applied to the shopkeeper.
+
+Be aware that color codes count towards the maximum length of the shopkeeper name.
 
 ### Changing the object variant
 
