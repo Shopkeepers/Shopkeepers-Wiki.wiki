@@ -27,6 +27,8 @@ You can use `&`-based [color and formatting codes](https://minecraft.fandom.com/
 
 You can also apply hex colors, either via Bukkit's hex format (`&x&a&a&b&b&c&c`) or via the more compact hex format (`&#aabbcc`).
 
+Other text features (fonts, hover events, text interactions, ...) are not yet supported.
+
 #### Troubleshooting
 
 Make sure to encode your custom language file in **UTF8**. The text editor [Notepad++](https://notepad-plus-plus.org/) for example allows you to easily determine and change the encoding of your language file. Try to use UTF8 right from the beginning, before creating your translation or copying one into the file, because changing the file encoding in retrospect might break certain characters.
