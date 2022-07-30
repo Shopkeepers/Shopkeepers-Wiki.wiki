@@ -21,6 +21,12 @@ The default language file `language-en-default.yml` is always written to this fo
 * Reload the plugin.
 * Check the server log: The plugin will try to detect issues with your language file, such as missing messages or unexpected additional messages. If issues are found, the plugin may switch back to using the default language file until you have resolved these issues.
 
+#### Text styling
+ 
+You can use `&`-based [color and formatting codes](https://minecraft.fandom.com/wiki/Formatting_codes) to apply styling to your messages. For example, `&c` will colorize any subsequent text red.
+
+You can also apply hex colors, either via Bukkit's hex format (`&x&a&a&b&b&c&c`) or via the more compact hex format (`&#aabbcc`).
+
 #### Troubleshooting
 
 Make sure to encode your custom language file in **UTF8**. The text editor [Notepad++](https://notepad-plus-plus.org/) for example allows you to easily determine and change the encoding of your language file. Try to use UTF8 right from the beginning, before creating your translation or copying one into the file, because changing the file encoding in retrospect might break certain characters.
