@@ -203,6 +203,10 @@ Nisovin has actually put a bit of thought into this. You can [[read his opinions
 
 Every shopkeeper entity should be tagged with the `'shopkeeper'` metadata, so you can check for that: `entity.hasMetadata("shopkeeper")`
 
+If you want to check if a given `Merchant` or `MerchantInventory` belongs to the Shopkeepers plugin:
+* To figure out in general if a `Merchant` is a custom plugin-created merchant, you could check if it is `instanceof AbstractVillager`. This would also detect merchants created by plugins other than the Shopkeepers plugin, and not require a Shopkeepers plugin dependency.
+* If you really need to know if a particular inventory is associated with the Shopkeepers plugin, you could use `UIRegistry#getUISession(Player)`, accessed via `ShopkeepersAPI#getUIRegistry()`: If there is an active `UISession` for the player, you can assume that the currently open inventory is associated with the Shopkeepers plugin. This requires a dependency to the Shopkeepers API.
+
 ### Can I see the source code?
 
 Certainly, [here it is](https://github.com/Shopkeepers/Shopkeepers).
