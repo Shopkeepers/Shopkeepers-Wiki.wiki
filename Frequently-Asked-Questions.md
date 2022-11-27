@@ -114,6 +114,7 @@ You may also be interested in the one of the following plugins which dynamically
 * [Gringotts](https://dev.bukkit.org/projects/gringotts)
 * [Coins](https://www.spigotmc.org/resources/coins.33382/)
 * [GoldIsMoney](https://dev.bukkit.org/projects/goldismoney)
+* [BagOfGold](https://www.spigotmc.org/resources/bagofgold.49332/): Since v4.5.1, the author has added an integration to enable bag of gold items to work in villager/shopkeeper trades. Reference: https://github.com/Rocologo/BagOfGold/issues/92
 
 ### How do I disable player shops?
 
