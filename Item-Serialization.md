@@ -194,7 +194,7 @@ firework-effects:
 power: <power>
 ```
 The color values are numbers between `0` and `255`.  
-Power is a number between `0` and `127`. Each power is approximately half a second of flight time.
+Power is a number between `0` and `127`. Each power is approximately half a second of flight time.  
 Available firework effect type names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/FireworkEffect.Type.html
 
 ## Firework star:
