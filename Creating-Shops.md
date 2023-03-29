@@ -1,4 +1,4 @@
-Shopkeepers supports different types of admin and player shops, which differ in how their trades are setup and where they get their supplies from.  
+Shopkeepers supports different types of admin and player shops, which differ in how their trades are set up and where they get their supplies from.  
 And Shopkeepers supports a wide range of object types, which are the things that represent the shop in the world.
 
 ## Shop Types
