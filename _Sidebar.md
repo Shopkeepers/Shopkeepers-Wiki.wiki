@@ -25,6 +25,7 @@
 
 #### More Information
 
+* [[Video Tutorials]]
 * [[Creating an Economy]]
 * [[Item Serialization]]
 * [[Known Issues]]
