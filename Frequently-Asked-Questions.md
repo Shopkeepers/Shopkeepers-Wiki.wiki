@@ -79,6 +79,8 @@ The problem is, this client-side inventory updating is even done when the plugin
 
 There are actually some cases in which Shopkeepers diverges from the vanilla trading logic. However, they all involve preventing a trade that would usually be allowed by Minecraft. And these deviations do indeed result in the mentioned visual glitch. But it is less severe to show the result item of a trade even if the trade cannot actually take place, compared to not showing it even though the trade could take place.
 
+Another write-down of the issues caused by diverging from the vanilla item comparisons, and of some of the other alternatives: https://github.com/Shopkeepers/Shopkeepers/issues/832#issuecomment-1560031363
+
 ### I am having issues with trading repairable items
 
 Trades won't work if the item required by the shopkeeper and the item provided by the player have different damage values. It is not possible to setup trades that ignore the damage value. See also [Can I setup trades that repair items](Frequently-Asked-Questions#can-i-setup-trades-that-repair-items-ie-ignore-the-damage-of-items).
