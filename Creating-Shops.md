@@ -12,8 +12,8 @@ In order to create shops of a certain type, the player is required to have the p
 ## Object Types
 
 Object types are the things that represent the shop in the world, such as for example the villager entity by default.  
-The default available object types are: **sign**, **npc** (alias **citizen**), or the **mob name** for all currently supported and enabled mob types.  
-The creation of sign shops works exactly the same as the creation of shops that are represented by a mob. But instead of a new mob being spawned when the shop is created, a new sign is placed.
+The default available object types are: **sign**, **hanging-sign**, **npc** (alias **citizen**), or the **mob name** for all currently supported and enabled mob types.  
+The creation of sign and hanging-sign shops works exactly the same as the creation of shops that are represented by a mob. But instead of a new mob being spawned when the shop is created, a new sign is placed.
 
 For each object type there is a permission node that a player needs to have in order to be able to create shops with that object type. See the [[Permissions Page|Permissions]]. By default, players have access to all enabled mob types, as well as sign shops.  
 Additionally, each object type can be globally disabled inside the config. See the [[Configuration Page|Configuration]]. Some object types might be disabled by default.
