@@ -90,7 +90,6 @@ will allow players to use any villager spawn egg item to create shopkeepers, reg
 # Shopkeepers Config
 # Wiki: https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Configuration
 # The wiki also explains how item data gets specified inside the config.
-# Community translations: https://github.com/Shopkeepers/Language-Files
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
@@ -131,6 +130,8 @@ enable-metrics: true
 # Messages
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
+# Find community translations at https://github.com/Shopkeepers/Language-Files
+# Wiki: https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Language-Files
 language: en-default
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
@@ -319,6 +320,7 @@ enabled-living-shops:
 - AXOLOTL
 - BEE
 - BLAZE
+- CAMEL
 - CAT
 - CAVE_SPIDER
 - CHICKEN
@@ -364,6 +366,7 @@ enabled-living-shops:
 - SKELETON
 - SKELETON_HORSE
 - SLIME
+- SNIFFER
 - SNOWMAN
 - SPIDER
 - SQUID
@@ -473,6 +476,8 @@ delete-invalid-citizen-shopkeepers: false
 enable-sign-shops: true
 # Whether to allow the creation of sign posts (instead of only wall signs).
 enable-sign-post-shops: true
+# Whether to allow the creation of hanging sign shops.
+enable-hanging-sign-shops: true
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Naming
@@ -487,8 +492,8 @@ enable-sign-post-shops: true
 # and lower case, and the digits 0 to 9. The name has to consist of at least 3
 # characters and can be maximal 25 characters long.
 # * "[A-Za-z0-9&§# ]{3,25}": Same as the default, but allows using color codes.
-# * "[\p{L}0-9 ]{3,25}": Same as the default, but allows any letter to be used,
-# regardless of the language. If you encounter errors when the config is
+# * "[\\p{L}0-9 ]{3,25}": Same as the default, but allows any letters to be
+# used, regardless of the language. If you encounter errors when the config is
 # loaded, make sure that your config file is encoded as UTF-8.
 # * ".*": Matches everything.
 # * Adding "(?i)" at the front enables case insensitive matching.
