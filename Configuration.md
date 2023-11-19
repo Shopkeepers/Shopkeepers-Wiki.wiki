@@ -414,6 +414,12 @@ gravity-chunk-range: 4
 # Values above 3 are clearly noticeable and offer little additional benefit.
 mob-behavior-tick-period: 3
 
+# Whether shulker shopkeepers shall peek when a player is nearby.
+shulker-peek-if-player-nearby: true
+# A value between 0.0 and 1.0 that defines how much the shulker opens when it
+# peeks.
+shulker-peek-height: 0.3
+
 # Whether mob shopkeepers make sounds.
 silence-living-shop-entities: true
 
@@ -677,7 +683,10 @@ trade-failed-sound:
   pitch: 2.0
   volume: 0.5
 
-# The percentage that should be removed from player shop earnings.
+# The percentage of items (0-100) that are removed from the items that shop
+# owners receive in trades in their shops.
+# Be careful: Depending on the configuration, shop owners may end up not
+# receiving any items!
 tax-rate: 0
 # Whether to round up instead of down when calculating the tax of a player shop
 # transaction.
