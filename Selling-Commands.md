@@ -22,4 +22,4 @@ Any more advanced features are left to be implemented by third-party plugins or 
 
 If additional context information is required, e.g. about the shopkeeper's location or shop owner, a custom plugin that listens for the `ShopkeeperTradeEvent` might be better suited to implement the intended behavior.
 
-Simple command sequences can also be defined via command aliases in Bukkit's [´commands.yml` file](https://bukkit.fandom.com/wiki/Commands.yml).
+Simple command sequences can also be defined via command aliases in Bukkit's [`commands.yml`](https://bukkit.fandom.com/wiki/Commands.yml) file.
