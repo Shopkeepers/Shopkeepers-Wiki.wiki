@@ -15,7 +15,7 @@ You can use other tools, commands, or plugins to change the appearance and other
 This feature is not meant to replace the requirement for custom third-party plugins or scripts in order to implement complex or custom behaviors. In order to reduce implementation and maintenance effort and prevent this feature from evolving into a complex scripting engine over time, only a single command can be assigned to an item, and only a very limited set of placeholders is supported:
 - `{player_name}`: Replaced with the trading player's name.
 - `{player_uuid}`: Replaced with the trading player's unique id.
-- `{player_displayName}`: Replaced with the trading player's display name.
+- `{player_displayname}`: Replaced with the trading player's display name.
 - `{shop_uuid}`: Replaced with the shopkeeper's unique id.
 
 Any more advanced features are left to be implemented by third-party plugins or scripts, and then for example be invoked via command.
