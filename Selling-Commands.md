@@ -2,7 +2,10 @@ It is possible to create items that execute a command when they are traded, inst
 
 ## Create an item that executes a command when traded
 
-You can use the [`/shopkeeper setTradedCommand <command|'-'|'?'>`](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Commands/) command to assign a command to the item that you currently hold in your main hand: When the item is traded (either sold by or to a shopkeeper), it is destroyed and the assigned command is executed as often as there are items in the traded item stack.
+You can use the [`/shopkeeper setTradedCommand <command|'-'|'?'>`](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Commands/) command to assign a command to the item that you currently hold in your main hand.  
+Example: `/shopkeepers setTradedCommand say Hello {player_name}!`
+
+When the item is traded (either sold by or to a shopkeeper), it is destroyed and the assigned command is executed as often as there are items in the traded item stack.
 
 The command is stored inside the item's data in the `PublicBukkitValues` section with key `shopkeepers:traded_command`.  
 You can use other tools, commands, or plugins to change the appearance and other properties of the item however you like: As long as the item contains a value with this key, it will execute the command when it is traded.
