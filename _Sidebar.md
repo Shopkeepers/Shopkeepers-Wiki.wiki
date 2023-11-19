@@ -21,6 +21,7 @@
 
 * [[Trade Logging]]
 * [[Trade Notifications]]
+* [[Selling Commands]]
 * [[Editor for regular villagers]]
 
 #### More Information
