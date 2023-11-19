@@ -70,6 +70,13 @@ Transfers ownership of the targeted shopkeeper to another player.
 Sets, removes (`-`), or displays (`?`) the trading permission of an admin shopkeeper. This trading permission will be required additionally to the general trading permission whenever a player tries to trade with the specified shopkeeper.  
 You can use any text you want as trading permission. For example, `/shopkeeper setTradePerm Bob my.custom.permission` will require players to have the permission `my.custom.permission` when they try to trade with the shopkeeper named `Bob`.
 
+#### `/shopkeepers setTradedCommand <command|'-'|'?'>`
+
+Sets, removes (`-`), or displays (`?`) the traded command assigned to the item that is currently held in the main hand.  
+Example: `/shopkeepers setTradedCommand say Hello world!`
+
+See [Selling Commands](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Selling-Commands).
+
 #### `/shopkeepers setForHire [shop]`
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
