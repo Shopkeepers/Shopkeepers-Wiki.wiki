@@ -21,7 +21,7 @@
 
 * [[Trade Logging]]
 * [[Trade Notifications]]
-* [Selling Commands / Trading for nothing](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Selling-Commands)
+* [[Selling Commands]]
 * [[Editor for regular villagers]]
 
 #### More Information
