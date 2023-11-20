@@ -20,7 +20,7 @@ The following placeholders are supported inside the assigned command:
 
 ## Trading for nothing in return
 
-This feature can also be used to set up trades that give nothing in return, e.g. if you, as an admin, want to use a player shopkeeper as a sophisticated way to collect items: Just set up a trade with a result item that has some dummy (e.g. `tellraw`) command assigned.
+This feature can also be used to set up trades that give nothing in return, e.g. if you, as an admin, want to use a player shopkeeper as a sophisticated way to collect items: Just set up a trade with a result item that has some dummy command (e.g. `tellraw`) assigned.
 
 ## Limitations
 
