@@ -46,6 +46,6 @@ You can use Minecraft's [`/execute`](https://minecraft.fandom.com/wiki/Commands/
 
 For more advanced features, e.g. random command selections, conditional commands, delays between commands, etc., you need to find a third-party plugin that implements this feature and that can be invoked via a single command.
 
-Alternatively, you can also take a look at scripting plugins such as [`DenizenScript`](https://denizenscript.com/): This plugin allows you to write custom scripts that can then be invoked via their [`/ex`](https://meta.denizenscript.com/Docs/Languages#/ex%20command) command.
+Alternatively, you can also take a look at scripting plugins such as [`DenizenScript`](https://denizenscript.com/): This plugin allows you to write custom scripts that can then be invoked via the [`/ex`](https://meta.denizenscript.com/Docs/Languages#/ex%20command) command.
 
 
