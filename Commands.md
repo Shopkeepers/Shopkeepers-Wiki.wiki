@@ -12,16 +12,16 @@ Usually commands are not needed to create or setup shops. Most of the listed com
 
 ## Commands
 
-#### `/shopkeepers help`
+#### `/shopkeeper help`
 
 Displays the available commands. Commands for which the player doesn't have the needed permission will be hidden.
 
-#### `/shopkeepers [shop-type] [object-type]`
+#### `/shopkeeper [shop-type] [object-type]`
 
 Creates an admin shopkeeper at the targeted block.  
 If creating player shops via command is enabled in the config, and no shop type is specified, and the executing player targets a container block (eg. a chest), this will create a player shopkeeper.
 
-#### `/shopkeepers reload`
+#### `/shopkeeper reload`
 
 Reloads the plugin. This will save any unsaved changes and then reload the config file.
 
@@ -41,47 +41,47 @@ Removes the specified shopkeeper. You have to either look at the shop to remove,
 
 Removes the player's own shops (if no argument is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **`/shopkeeper confirm`**.
 
-#### `/shopkeepers give [player] [amount]`
+#### `/shopkeeper give [player] [amount]`
 
 Gives the specified player the specified amount of shop creation items.
 
-#### `/shopkeepers giveCurrency [player] ['base'|'high'] [amount]`
+#### `/shopkeeper giveCurrency [player] ['base'|'high'] [amount]`
 
 Gives the specified player the specified amount of currency items which have been defined inside the config.
 
-#### `/shopkeepers setCurrency ['base'|'high']`
+#### `/shopkeeper setCurrency ['base'|'high']`
 
 Sets the item of the specified currency to the item currently held in hand.
 
-#### `/shopkeepers remote [shop] [player]`
+#### `/shopkeeper remote [shop] [player]`
 
 Remotely opens the specified shop. The shop can be identified by name, id, unique id, or by looking at it. Optionally, and if the command executor has the `shopkeeper.remote.otherplayers` permission, the shop can also be opened for another player.
 
-#### `/shopkeepers edit [shop]`
+#### `/shopkeeper edit [shop]`
 
 Allows editing shopkeepers remotely by targeting them, or by referencing them by their name, id or unique id.
 
-#### `/shopkeepers transfer <newOwner>`
+#### `/shopkeeper transfer <newOwner>`
 
 Transfers ownership of the targeted shopkeeper to another player.
 
-#### `/shopkeepers setTradePerm [shop] <permission|'-'|'?'>`
+#### `/shopkeeper setTradePerm [shop] <permission|'-'|'?'>`
 
 Sets, removes (`-`), or displays (`?`) the trading permission of an admin shopkeeper. This trading permission will be required additionally to the general trading permission whenever a player tries to trade with the specified shopkeeper.  
 You can use any text you want as trading permission. For example, `/shopkeeper setTradePerm Bob my.custom.permission` will require players to have the permission `my.custom.permission` when they try to trade with the shopkeeper named `Bob`.
 
-#### `/shopkeepers setTradedCommand <command|'-'|'?'>`
+#### `/shopkeeper setTradedCommand <command|'-'|'?'>`
 
 Sets, removes (`-`), or displays (`?`) the traded command assigned to the item that is currently held in the main hand.  
-Example: `/shopkeepers setTradedCommand say Hello world!`
+Example: `/shopkeeper setTradedCommand say Hello world!`
 
 See [Selling Commands](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Selling-Commands).
 
-#### `/shopkeepers setForHire [shop]`
+#### `/shopkeeper setForHire [shop]`
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
 
-#### `/shopkeepers editVillager [villager]`
+#### `/shopkeeper editVillager [villager]`
 
 Opens an editor to edit the specified villager or wandering trader. The villager / wandering trader can either be specified by uuid or by looking at it.
 
@@ -106,15 +106,21 @@ Restores a shopkeeper snapshot by name or id.
 
 ## Debugging and Auxiliary Commands
 
-#### `/shopkeepers confirm`
+#### `/shopkeeper confirm`
 
 Players are sometimes prompted to confirm a potentially dangerous action (such as when deleting all shops via command).
 
-#### `/shopkeepers cleanupCitizenShopkeepers`
+#### `/shopkeeper replaceAllWithVanillaVillagers`
+
+This utility command deletes all shopkeepers and replaces them with corresponding vanilla villagers without AI that are configured very similar to villager shopkeepers. This might for example be useful when migrating a world to vanilla Minecraft, e.g. when a server closes a world but wants to provide it as download to its players with all the shopkeepers included.
+
+This command requires all of the following permissions: `shopkeeper.debug`, `shopkeeper.remove-all.player`, `shopkeeper.remove-all.admin`
+
+#### `/shopkeeper cleanupCitizenShopkeepers`
 
 Removes all invalid Citizen shopkeepers. This are for example shopkeepers whose Citizens NPC no longer exists.
 
-#### `/shopkeepers convertItems [player] ['all']`
+#### `/shopkeeper convertItems [player] ['all']`
 
 This command can be used to convert the held (or all) items to conform to Spigot's internal item data format. I.e. this runs the items through Spigot's item serialization and deserialization in the same way as it would happen when these items are used inside shopkeeper trades and the plugin gets reloaded.
 
@@ -122,25 +128,25 @@ This can be used to manually fix individual items which cannot be traded due to 
 
 On newer Spigot versions, this command may no longer have the original effect, because Spigot now persists the original format of text data of items (item display name, lore, etc.).
 
-#### `/shopkeepers debug [option]`
+#### `/shopkeeper debug [option]`
 
 Toggles the debug mode or a specific debug option on and off. The debug mode and debug options can also be set inside the config.
 
 With debug mode enabled, the plugin logs additional information to the server console in various situations, which might help with troubleshooting issues.
 
-#### `/shopkeepers check`
+#### `/shopkeeper check`
 
 Prints statistics about the amount of loaded chunks, entities, loaded shopkeepers and the time spent for AI and gravity processing.
 
-#### `/shopkeepers debugCreateShops [shopCount]`
+#### `/shopkeeper debugCreateShops [shopCount]`
 
 Creates the specified amount of admin shopkeepers. This might be useful for performance testing. Starting at the player's location, the shopkeepers are spawned next to each other in the x direction with a spacing of 1 block between them.
 
-#### `/shopkeepers checkitem`
+#### `/shopkeeper checkitem`
 
 Prints debug information about the held items and compares the items in main and off hand.
 
-#### `/shopkeepers yaml`
+#### `/shopkeeper yaml`
 
 Prints Bukkit's yaml serialization of the item held in hand, as well as its formatted item data for use inside the config. The output gets also logged to the console for easier copying (and because it is often too large for the in-game chat).
 
