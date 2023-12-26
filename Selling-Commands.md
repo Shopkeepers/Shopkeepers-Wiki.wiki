@@ -22,7 +22,7 @@ The following placeholders are supported inside the assigned command:
 
 ## Executing multiple commands
 
-Simple command sequences can be defined via command aliases in Bukkit's [`commands.yml`](https://bukkit.fandom.com/wiki/Commands.yml) file.
+Only a single command can be assigned to an item (see [Limitations](#limitations)). However, you can define simple command sequences and execute them via a command alias in Bukkit's [`commands.yml`](https://bukkit.fandom.com/wiki/Commands.yml) file.
 
 ## Executing the command as the trading player
 
@@ -37,7 +37,8 @@ This feature can also be used to set up trades that give nothing in return, e.g.
 
 This feature is not meant to replace the requirement for custom third-party plugins or scripts in order to implement complex or custom trading behaviors. In order to reduce implementation and maintenance effort and prevent this feature from evolving into a complex scripting engine over time, only a single command can be assigned to an item, and only a very limited set of placeholders is supported (see above).
 
-Any more advanced features, e.g. random command selections, conditional commands, delays between commands, etc., are left to be implemented by third-party plugins or scripts, and then be invoked via command.  
+Any more advanced features, e.g. random command selections, conditional commands, delays between commands, etc., are left to be implemented by third-party plugins or scripts, and then be invoked via command.
+
 For example, you can also take a look at scripting plugins such as [`DenizenScript`](https://denizenscript.com/): This plugin allows you to write custom scripts that can then be invoked via the [`/ex`](https://meta.denizenscript.com/Docs/Languages#/ex%20command) command.
 
 If additional context information is required, e.g. about the shopkeeper's location or shop owner, a custom plugin that listens for the `ShopkeeperTradeEvent` might be better suited to implement the intended behavior.
