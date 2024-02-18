@@ -30,7 +30,7 @@ Note that for all other, lower-level item data with these data type ids, they ar
     type: VILLAGER_SPAWN_EGG
   ```
 
-Note that the YAML format is **indention sensitive**. If you run into issues with your config not getting loaded correctly, make sure that you are using **spaces instead of tabs** and check your config with some YAML syntax checker available online, such as for example https://yamlvalidator.com/ or https://yamlchecker.com/.  
+Note that the YAML format is **indention sensitive**. If you run into issues with your config not getting loaded correctly, make sure that you are using **spaces instead of tabs** and check your config with some YAML syntax checker available online, such as for example https://yamlchecker.com/.  
 Also make sure that you haven't misspelled any of the item's attributes.
 
 #### Common mistakes:
