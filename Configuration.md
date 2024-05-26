@@ -120,6 +120,8 @@ debug: false
 # - 'empty-trades': Logs detailed item information for the selected trade and
 #    the items in the input slots whenever a player clicks an empty trading
 #    result slot.
+# - 'text-components': Logs additional debug output whenever component-based
+#    text is sent.
 debug-options: []
 # Whether to report anonymous usage statistics to https://bStats.org
 # All reported information can be found here:
@@ -254,7 +256,30 @@ disable-inventory-verification: false
 # Use the '/shopkeeper give' command to give yourself this item in-game.
 shop-creation-item:
   type: VILLAGER_SPAWN_EGG
-  display-name: "&aShopkeeper"
+  display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'
+
+# Whether to add a custom NBT tag to newly created shop creation items, e.g.
+# when created via the '/shopkeeper give' command.
+# Tag: 'PublicBukkitValues: {"shopkeepers:shop_creation_item": 1b}'
+# In combination with 'identify-shop-creation-item-by-tag', this provides
+# several benefits, such as being able to change the 'shop-creation-item' in
+# the future without breaking any existing shop creation items in the world
+# (e.g. in chests, player inventories, trades, third-party plugin data, etc.).
+# By default, this and 'identify-shop-creation-item-by-tag' are enabled for new
+# configurations, but disabled for backwards compatibility reasons for servers
+# that migrated from a config-version of 5 or lower.
+add-shop-creation-item-tag: true
+# Whether to identify the shop creation item by the custom NBT tag added via
+# 'add-shop-creation-item-tag'.
+# This is a separate setting in order to help server owners with the migration
+# process: Server owners can enable 'add-shop-creation-item-tag' very early to
+# already add the tag to all newly created shop creation items, but separately
+# enable 'identify-shop-creation-item-by-tag' later, once they expect or
+# verified that the old shop creation item is no longer in use.
+# Unfortunately, the Shopkeepers plugin provides no built-in solution to
+# automatically migrate all occurrences of the old shop creation item in the
+# world or plugin data.
+identify-shop-creation-item-by-tag: true
 
 # Whether to prevent normal usage of the shop creation item. Players with the
 # bypass permission (usually admins) can bypass this.
@@ -317,6 +342,7 @@ player-shopkeeper-inactive-days: 0
 enabled-living-shops:
 - VILLAGER
 - ALLAY
+- ARMADILLO
 - AXOLOTL
 - BEE
 - BLAZE
