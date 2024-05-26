@@ -93,7 +93,7 @@ will allow players to use any villager spawn egg item to create shopkeepers, reg
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
-config-version: 5
+config-version: 6
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
