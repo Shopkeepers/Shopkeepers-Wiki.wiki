@@ -1,8 +1,8 @@
-Usually the default config should already come with sane default values to let Shopkeepers work right out the box after installation. And if you want to make adjustments, it should contain comments with all the information you need for that.
+The default config comes with sane default values to let the Shopkeepers plugin work right out the box after installation. If you want to make adjustments, the config file should contain comments with all the information you need for that.
 
-However, when the plugin adds missing settings to the config (usually as result of plugin updates) those comments get removed currently. You can then always find the **default configuration** here (at the bottom of this page), formatted and with all the comments. Or alternatively, an always up-to-date version of the default configuration file can also be found [[here | https://github.com/Shopkeepers/Shopkeepers/blob/master/modules/main/src/main/resources/config.yml]].
+Sometimes, for example when the plugin automatically adds missing settings to the config during plugin updates, those comments might get lost. You can then always find the **default configuration** here (at the bottom of this page), formatted and with all the comments. Alternatively, an always up-to-date version of the default configuration file can also be found [[here | https://github.com/Shopkeepers/Shopkeepers/blob/master/modules/main/src/main/resources/config.yml]].
 
-If you run into issues with your customized configuration, try if the issue persists when using the default configuration.
+If you run into issues with your customized configuration, try if the issue persists when you use the default configuration.
 
 ## Item data
 
@@ -20,9 +20,8 @@ To make the format slightly easier to use by hand inside the config, a few adapt
 Note that for all other, lower-level item data with these data type ids, they are still required (eg. `==: org.bukkit.attribute.AttributeModifier` for attribute modifiers, or `==: Pattern` for banner patterns, etc.).
   * The item's `meta-type` id
 * The display name and lore support color/formatting codes starting with `&` (instead of using minecraft's `§`), eg. `&a` for green. See https://minecraft.gamepedia.com/Formatting_codes for a list of all existing formatting codes in Minecraft.  
-  However, in the past, there have been various occasions in which the Minecraft server made changes to how it converts these legacy formatting codes to the newer internal Json-based text representation. This has caused issues with items created in one version of Minecraft no longer matching items created in another version. We therefore recommend that instead of using legacy color codes, you use the newer Json-based text format inside the config directly. See https://minecraft.fandom.com/wiki/Raw_JSON_text_format.  
+  However, in the past, there have been various occasions in which the Minecraft server made changes to how it converts these legacy formatting codes to the newer internal Json-based text representation. This has caused issues with items created in one version of Minecraft not matching items created in another version. We therefore recommend that instead of using these legacy color codes, you use the newer Json-based text format inside the config directly. See https://minecraft.fandom.com/wiki/Raw_JSON_text_format.  
   Example: Instead of `display-name: '&aShopkeeper'`, use `display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'`.
-However, in the past, there have been various cases in which the Minecraft server conversion 
 * For specifying an item without any special data, a more compact representation is used. For example: 
   ```YAML
   shop-creation-item: VILLAGER_SPAWN_EGG
@@ -46,10 +45,10 @@ Also make sure that you haven't misspelled any of the item's attributes.
 ```YAML
 currency-item:
   type: EMERALD
-  display-name: '&aA fancy looking crystal'
+  display-name: '{"text":"A fancy looking crystal","italic":false,"color":"green"}'
   lore:
-  - 'It looks precious.'
-  - 'I might be able to sell it.'
+  - '{"text":"It looks precious."}'
+  - '{"text":"I might be able to sell it."}'
   enchants:
     DURABILITY: 1
   ItemFlags:
@@ -58,7 +57,7 @@ currency-item:
 
 ### Command `/shopkeepers yaml`
 
-The `/shopkeepers yaml` [[command|Commands]] can be used to print Bukkit's yaml serialization of the item held in hand, as well as its formatted item data for use inside the config. The output gets also logged to the console for easier copying (and because it is often too large for the in-game chat).
+The `/shopkeepers yaml` [[command|Commands]] can be used to print Bukkit's yaml serialization of the item held in hand, as well as its formatted item data for use inside the config. The output also gets logged to the console for easier copying, and because it is often too large for the in-game chat.
 
 ### Item matching
 
@@ -70,7 +69,7 @@ shop-creation-item:
 ```
 inside the config, any villager spawn egg item with display name `{"text":"Shopkeeper","italic":false,"color":"green"}` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
 
-Also note that specified list data (such as item lore) has to perfectly match (it's not possible for the checked item to contain additional lore lines), while for data such as enchantments it is possible for a matching item to contain enchantments additional to the ones specified in the config.
+Also note that specified list data (such as item lore) has to perfectly match (it is not possible for the checked item to contain additional lore lines), while for data such as enchantments it is possible for a matching item to contain enchantments additional to the ones specified in the config.
 
 Another limitation (due to the simple nature of the implementation) is that it is currently not possible to specify that a matching item is supposed to **not contain** certain data. For example, it is not possible to specify that an item is supposed to not have a special display name, or not contain any lore or enchantments. Both
 ```YAML
@@ -85,6 +84,18 @@ shop-creation-item:
 ```
 will allow players to use any villager spawn egg item to create shopkeepers, regardless of whether the used item has a custom display name or not.
 
+Note that for the `shop-creation-item`, by default we actually use a different mechanism to match it with items in-game. See below for details.
+
+## The Shop Creation Item
+
+The `shop-creation-item` is used to create [player shops](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Creating-Shops#creating-player-shops). By default, we don't actually use the item matching mechansim outlined above to match it with items in-game, but instead we identify it based on the presence of a custom tag `shopkeepers:shop_creation_item`. This allows server admins to alter the item data for newly created shop creation items in the future, without breaking existing shop creation items in the world and inside player inventories.
+
+This behavior is configured by the following settings, details for which can be found in the comments inside the default configuration.
+
+```YAML
+add-shop-creation-item-tag: true
+identify-shop-creation-item-by-tag: true
+```
 
 ## Default configuration
 
