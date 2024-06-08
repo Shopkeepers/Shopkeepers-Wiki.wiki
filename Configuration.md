@@ -19,7 +19,10 @@ To make the format slightly easier to use by hand inside the config, a few adapt
   * The data type ids `==: org.bukkit.inventory.ItemStack` and `==: ItemMeta`.  
 Note that for all other, lower-level item data with these data type ids, they are still required (eg. `==: org.bukkit.attribute.AttributeModifier` for attribute modifiers, or `==: Pattern` for banner patterns, etc.).
   * The item's `meta-type` id
-* The display name and lore support color/formatting codes starting with `&` (instead of using minecraft's `§`), eg. `&a` for green. See https://minecraft.gamepedia.com/Formatting_codes for a list of all existing formatting codes in minecraft.
+* The display name and lore support color/formatting codes starting with `&` (instead of using minecraft's `§`), eg. `&a` for green. See https://minecraft.gamepedia.com/Formatting_codes for a list of all existing formatting codes in Minecraft.  
+  However, in the past, there have been various occasions in which the Minecraft server made changes to how it converts these legacy formatting codes to the newer internal Json-based text representation. This has caused issues with items created in one version of Minecraft no longer matching items created in another version. We therefore recommend that instead of using legacy color codes, you use the newer Json-based text format inside the config directly. See https://minecraft.fandom.com/wiki/Raw_JSON_text_format.  
+  Example: Instead of `display-name: '&aShopkeeper'`, use `display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'`.
+However, in the past, there have been various cases in which the Minecraft server conversion 
 * For specifying an item without any special data, a more compact representation is used. For example: 
   ```YAML
   shop-creation-item: VILLAGER_SPAWN_EGG
@@ -63,9 +66,9 @@ When checking if some in-game item matches the item data specified in the config
 ```YAML
 shop-creation-item:
   type: VILLAGER_SPAWN_EGG
-  display-name: '&aShopkeeper egg'
+  display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'
 ```
-inside the config, any villager spawn egg item with display name `&aShopkeeper egg` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
+inside the config, any villager spawn egg item with display name `{"text":"Shopkeeper","italic":false,"color":"green"}` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
 
 Also note that specified list data (such as item lore) has to perfectly match (it's not possible for the checked item to contain additional lore lines), while for data such as enchantments it is possible for a matching item to contain enchantments additional to the ones specified in the config.
 
