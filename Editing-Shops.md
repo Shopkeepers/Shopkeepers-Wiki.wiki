@@ -37,6 +37,26 @@ Moving the shopkeeper also allows you to rotate it, as it is the case when you f
 
 When sign post shopkeepers are enabled inside the config, moving a sign shop object will convert it between the sign post and wall sign variant depending on the block face you clicked.
 
+### Changing the mob equipment
+
+The visual appereance of shopkeepers that are represented by a mob can be further customized by editing their equipment.
+
+By default, the equipment can only be edited for mobs and slots that are known, at least for certain items, to visually affect the mob. If a mob is not visually affected by any equipment, the editor option to open the equipment editor is omitted.
+
+If a mob already provides dedicated editor buttons for certain equipment slots (e.g. horse armor, llama carpet), we omit these slots from the equipment editor.
+
+Admins can enable the setting `enable-all-equipment-editor-slots` (default: `false`) inside the config to enable the equipment editor for all mobs and all equipment slots, regardless of which equipment slots the mob actually supports. This can for example be useful for testing purposes. If the mob provides dedicated editor options for certain equipment slots, any non-empty equipment configured in the equipment editor takes precedence.
+
+Additional notes:
+- There is no equipment editor yet for [Citizens NPC](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Citizens-Shopkeepers) shopkeepers.
+- You can also use [placeholder items](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Placeholder-Items) to equip the mob with items that you don't have available.
+- Vindicators: By default, vindicators don't support the mainhand slot, because they only render their item when they chase a target, which is not the case for shopkeeper mobs. 
+- Mobs that usually burn in sunlight (zombies, skeletons, etc.): To reduce the amount of entity combust events that the plugin needs to handle, we automatically apply a small (invisible) default head item for these mobs. If a custom head item is configured inside the editor, the item from the editor is used instead. If the configured item is destructible, it is automatically made unbreakable to not break when it is exposed to the sunlight.
+- Enderman: You can configure the carried block of enderman shopkeepers by assigning a block item to the main hand slot.
+  - Only items with a corresponding block type result in a block to be carried by the enderman.
+  - You can also use placeholder items to specify the block type. This also allows you to use block types for which there doesn't exist a corresponding item (e.g. potted flowers).
+  - Any block state data contained by the item (`BlockStateTag` / `block_state` component) is applied to the carried block. If the equipped item is a placeholder item, any contained block state data is applied to the substituted block type.
+  - Some blocks do not properly render (e.g. player heads, signs, etc.).
 
 ### Deleting the shop
 
