@@ -54,7 +54,7 @@ Additional notes:
 - Mobs that usually burn in sunlight (zombies, skeletons, etc.): To reduce the amount of entity combust events that the plugin needs to handle, we automatically apply a small (invisible) default head item for these mobs. If a custom head item is configured inside the editor, the item from the editor is used instead. If the configured item is destructible, it is automatically made unbreakable to not break when it is exposed to the sunlight.
 - Enderman: You can configure the carried block of enderman shopkeepers by assigning a block item to the main hand slot.
   - Only items with a corresponding block type result in a block to be carried by the enderman.
-  - You can also use placeholder items to specify the block type. This also allows you to use block types for which there doesn't exist a corresponding item (e.g. potted flowers).
+  - You can also use [placeholder items](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Placeholder-Items) to specify the block type. This also allows you to use block types for which there doesn't exist a corresponding item (e.g. potted flowers).
   - Any block state data contained by the item (`BlockStateTag` / `block_state` component) is applied to the carried block. If the equipped item is a placeholder item, any contained block state data is applied to the substituted block type.
   - Some blocks do not properly render (e.g. player heads, signs, etc.).
 
