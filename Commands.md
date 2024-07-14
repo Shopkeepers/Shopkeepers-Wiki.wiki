@@ -114,7 +114,7 @@ Players are sometimes prompted to confirm a potentially dangerous action (such a
 
 Deletes all shopkeepers and replaces them with corresponding vanilla villagers without AI that are configured very similar to villager shopkeepers. This might for example be useful when migrating a world to vanilla Minecraft, e.g. when a server closes a world but wants to provide it as download to its players with all the shopkeepers included.
 
-Mob equipment is not preserved, because vanilla villagers can drop their equipment in certain situation, which might not be intended.
+Mob equipment is not preserved, because vanilla villagers can drop their equipment in certain situations, which might not be intended.
 
 This command requires all of the following permissions: `shopkeeper.debug`, `shopkeeper.remove-all.player`, `shopkeeper.remove-all.admin`
 
