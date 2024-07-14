@@ -144,8 +144,8 @@ Prints statistics about the amount of loaded chunks, entities, loaded shopkeeper
 
 Creates shopkeepers for testing purposes.
 
-- Argument `'testEquipment'` is specified: Creates a shopkeeper for each enabled mob type and applies a default equipment. This can be useful to test which equipment slots are supported by the individual mobs. The shopkeepers are spawned in one line, starting at the player's location, in the cardinal direction the player is facing, each spaced by 2 blocks. The `shopCount` argument is ignored.
-- Otherwise: Creates the specified amount of admin shopkeepers (default: `10`). This can be useful for performance testing. The shopkeepers are spawned in one line, starting at the player's location, in the cardinal direction the player is facing, each spaced by 2 blocks.
+- Argument `'testEquipment'` is specified: Creates a shopkeeper for each enabled mob type and applies a default equipment. This can be useful to test which equipment slots are supported by the individual mobs. The shopkeepers are spawned in one line, starting at the player's location, in the cardinal direction the player is facing, spaced by 2 blocks. The `shopCount` argument is ignored.
+- Otherwise: Creates the specified amount of admin shopkeepers (default: `10`). This can be useful for performance testing. The shopkeepers are spawned in one line, starting at the player's location, in the cardinal direction the player is facing, spaced by 1 blocks.
 
 #### `/shopkeeper checkitem`
 
