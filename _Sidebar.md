@@ -23,6 +23,7 @@
 * [[Trade Notifications]]
 * [[Selling Commands]]
 * [[Editor for regular villagers]]
+* [[Third‐Party Add‐On Plugins]]
 
 #### More Information
 
