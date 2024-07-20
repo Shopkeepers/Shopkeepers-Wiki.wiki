@@ -360,6 +360,8 @@ enabled-living-shops:
 - AXOLOTL
 - BEE
 - BLAZE
+- BOGGED
+- BREEZE
 - CAMEL
 - CAT
 - CAVE_SPIDER
@@ -385,8 +387,8 @@ enabled-living-shops:
 - IRON_GOLEM
 - LLAMA
 - MAGMA_CUBE
+- MOOSHROOM
 - MULE
-- MUSHROOM_COW
 - OCELOT
 - PANDA
 - PARROT
@@ -407,7 +409,7 @@ enabled-living-shops:
 - SKELETON_HORSE
 - SLIME
 - SNIFFER
-- SNOWMAN
+- SNOW_GOLEM
 - SPIDER
 - SQUID
 - STRAY
@@ -605,12 +607,23 @@ current-page-item: WRITABLE_BOOK
 trade-setup-item: PAPER
 
 # The item that players can rename and then use as a substitute for items they
-# don't have yet when they set up their trade offers.
+# don't have yet when they set up their trade offers or mob equipment.
 # Set this to AIR to disable the use of placeholder items.
 placeholder-item: PAPER
 
 # The item used for the set-name button, and the naming item (if enabled).
 name-item: NAME_TAG
+
+# Whether to enable the equipment editor for all mobs and all equipment slots.
+# By default, the equipment can only be edited for mobs and slots that are known, at least for
+# certain items, to visually affect the mob. Enabling this setting can for example be useful for
+# testing purposes, e.g. when new mobs are added to the game, or when existing mobs start to support
+# additional equipment slots.
+# Certain shop objects, such as for example horses (armor) or llamas (carpet), provide dedicated
+# editor buttons to edit certain equipment. This setting also enables the equipment editor for these
+# mobs and slots. Any non-empty equipment specified via the equipment editor overrides the equipment
+# of these dedicated editor buttons.
+enable-all-equipment-editor-slots: false
 
 # Whether to allow shop owners to move their shops.
 enable-moving-of-player-shops: true
