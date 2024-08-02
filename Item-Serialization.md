@@ -139,9 +139,7 @@ trim:
 ```
 Trim materials and patterns: https://minecraft.wiki/w/Armor#Item_data
 
-For player leather armor, see `Player leather armor`.
-
-## Horse leather armor:
+## Leather armor (e.g. horse leather armor):
 **Meta type id:** `LEATHER_ARMOR`  
 ```YAML
 color:
@@ -153,9 +151,7 @@ color:
 ```
 The color values are numbers between `0` and `255`. Alpha values other than the default `255` have no effect.
 
-For player leather armor, see `Player leather armor`.
-
-## Player leather armor:
+## Colorable armor (player leather armor, wolf armor, etc.):
 **Meta type id:** `COLORABLE_ARMOR`  
 ```YAML
 trim:
@@ -170,8 +166,6 @@ color:
 ```
 Trim materials and patterns: https://minecraft.wiki/w/Armor#Item_data  
 The color values are numbers between `0` and `255`. Alpha values other than the default `255` have no effect.
-
-Combines the trims of `Armor` and the coloring of `Leather armor`.
 
 ## Filled maps:
 **Meta type id:** `MAP`  
