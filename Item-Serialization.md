@@ -56,7 +56,7 @@ path-to-item:
         blocks: <Either a `#`-prefixed block tag namespaced key, or a list of block namespaced keys>
         speed: <float>
         correct-for-drops: <true/false>
-      - < .. more tool rules >
+      - < ... more tool rules >
     food:
       ==: Food
       nutrition: <integer>
@@ -166,7 +166,7 @@ Unlike written books, the pages are stored as plain text (not JSON text).
 title: <book title>
 author: <author name>
 pages:
-- <page text>
+- <page text Json>
 - < ... more pages >
 generation: <generation code>
 resolved: <true/false>
@@ -213,7 +213,7 @@ color:
 ```
 The color values are numbers between `0` and `255`. Alpha values other than the default `255` have no effect.
 
-## Colorable armor (player leather armor, wolf armor, etc.):
+## Colorable armor (e.g. player leather armor, wolf armor, etc.):
 **Meta type id:** `COLORABLE_ARMOR`  
 ```YAML
 trim:
@@ -265,10 +265,24 @@ Available potion type names: https://minecraft.wiki/w/Potion#Item_data
 The color values are numbers between `0` and `255`. Alpha values other than the default `255` have no effect.  
 Available potion effect type ids and other related information to potion effects: https://minecraft.wiki/w/Effect
 
+## Suspicious stew
+**Meta type id:** `SUSPICIOUS_STEW`
+```YAML
+effects:
+- ==: PotionEffect
+  effect: <effect type id>
+  duration: <duration>
+  amplifier: <amplifier>
+  ambient: <true|false>
+  has-particles: <true|false>
+- < ... more potion effects >
+```
+Available potion effect type ids and other related information on potion effects: https://minecraft.wiki/w/Effect
+
 ## Spawn egg:
 **Meta type id:** `SPAWN_EGG`  
 Since MC 1.13, the entity type is defined by the spawn egg's item type.  
-Any additional entity data (including for a potentially different entity type) is stored inside the `internal` data.
+Any additional entity data (including a potentially different entity type) is stored inside the `internal` data.
 
 ## Enchanted book:
 **Meta type id:** `ENCHANTED`  
@@ -360,20 +374,6 @@ LodestonePosZ: <lodestone z coordinate>
 LodestoneTracked: <true|false>
 ```
 
-## Suspicious stew
-**Meta type id:** `SUSPICIOUS_STEW`
-```YAML
-effects:
-- ==: PotionEffect
-  effect: <effect type id>
-  duration: <duration>
-  amplifier: <amplifier>
-  ambient: <true|false>
-  has-particles: <true|false>
-- < ... more potion effects >
-```
-Available potion effect type ids and other related information on potion effects: https://minecraft.wiki/w/Effect
-
 ## Bundle:
 **Meta type id:** `BUNDLE`
 ```YAML
@@ -410,7 +410,7 @@ instrument: <instrument namespaced key>
 ```
 Goat horn instruments: https://minecraft.wiki/w/Goat_Horn#Item_data
 
-## OMINOUS_BOTTLE
+## Ominous bottle
 **Meta type id:** `OMINOUS_BOTTLE`
 ```YAML
 ominous-bottle-amplifier: <ominous bottle amplifier level>
