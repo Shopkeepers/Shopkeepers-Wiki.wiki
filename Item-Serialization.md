@@ -14,15 +14,21 @@ path-to-item:
   meta:
     ==: ItemMeta
     meta-type: <meta type id>
-    display-name: <display name>
+    item-name: <item name Json, see https://minecraft.wiki/w/Data_component_format#item_name>
+    display-name: <custom name Json, see https://minecraft.wiki/w/Data_component_format#custom_name>
     lore:
-    - <lore line>
+    - <lore line Json, see https://minecraft.wiki/w/Data_component_format#lore>
     - < ... more lore lines >
-    custom-model-data: <custom model data integer value>
-    BlockStateTag: <serialized block state data> # TODO concretize/example?
+    custom-model-data: <custom model data integer value, see https://minecraft.wiki/w/Data_component_format#custom_model_data>
+    max-stack-size: <max stack size, see https://minecraft.wiki/w/Data_component_format#max_stack_size>
+    rarity: <rarity name, see https://minecraft.wiki/w/Data_component_format#rarity>
+    BlockStateTag:
+      <key>: <value>
+      < ... more block states, see https://minecraft.wiki/w/Data_component_format#block_state>
     enchants:
       <enchantment name>: <enchantment level>
       < ... more enchantment entries >
+    enchantment-glint-override: <true/false, see https://minecraft.wiki/w/Data_component_format#enchantment_glint_override>
     attribute-modifiers:
       <attribute name>:
       - ==: org.bukkit.attribute.AttributeModifier
@@ -32,19 +38,60 @@ path-to-item:
         operation: <operation id>
       - < ... more attribute modifiers >
       < ... more attributes >
-    repair-cost: <repair penalty>
     ItemFlags:
     - <item flag name>
     - < ... more item flag names >
-    Unbreakable: <true|false>
-    Damage: <damage value>
-    internal: <unhandled data encoded as base64 text>
-    PublicBukkitValues: <custom plugin data stored as SNBT string>
+    hide-tool-tip: <true/false, see https://minecraft.wiki/w/Data_component_format#hide_tooltip>
+    Unbreakable: <true|false, see https://minecraft.wiki/w/Data_component_format#unbreakable>
+    fire-resistant: <true/false, see https://minecraft.wiki/w/Data_component_format#fire_resistant>
+    Damage: <damage, see https://minecraft.wiki/w/Data_component_format#damage>
+    max-damage: <max damage, see https://minecraft.wiki/w/Data_component_format#max_damage>
+    repair-cost: <repair cost, see https://minecraft.wiki/w/Data_component_format#repair_cost>
+    tool:
+      ==: Tool
+      default-mining-speed: <float>
+      damage-per-block: <integer>
+      rules:
+      - ==: ToolRule
+        blocks: <Either a `#`-prefixed block tag namespaced key, or a list of block namespaced keys>
+        speed: <float>
+        correct-for-drops: <true/false>
+      - < .. more tool rules >
+    food:
+      ==: Food
+      nutrition: <integer>
+      saturation-modifier: <float>
+      can-always-eat: <true/false>
+      eat-seconds: <float>
+      using-converts-to: <serialized ItemStack>
+      effects:
+      - ==: FoodEffect
+        effect:
+          ==: PotionEffect
+          effect: <effect type id>
+          duration: <duration>
+          amplifier: <amplifier>
+          ambient: <true|false>
+          has-particles: <true|false>
+        probability: <float>
+      - < ... more food effects >
+    PublicBukkitValues: <custom plugin data as SNBT string>
+    custom: <custom data encoded as base64 text, see https://minecraft.wiki/w/Data_component_format#custom_data>
+    internal: <other data encoded as base64 text>
+    unhandled: <unhandled data encoded as base64 text>
 ```
 The `data version` depends on the used server version and determines the item data migrations performed by the server when the item gets loaded. There is no documentation available for this.  
 Available item type names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html  
 Available enchantment names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html  
 Available item flag names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html  
+Since Minecraft 1.20.5, item flags no longer map to the [`HideFlags`](https://minecraft.wiki/w/Item_format#Display_Properties) item tag, but to various other item properties / components:
+- `HIDE_ENCHANTS`: Enchantments `show-in-tooltip`
+- `HIDE_ATTRIBUTES`: Attributes `show-in-tooltip`
+- `HIDE_ADDITIONAL_TOOLTIP`: [`hide_additional_tooltip`](https://minecraft.wiki/w/Data_component_format#hide_additional_tooltip) and stored enchantments `show-in-tooltip`
+- `HIDE_UNBREAKABLE`: Unbreakable `show-in-tooltip`
+- `HIDE_ARMOR_TRIM`: Armor trim `show-in-tooltip`
+- `HIDE_DYE`: Leather armor dyed color `show-in-tooltip`
+
 Available attribute names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html  
 Minecraft's default attribute modifier names: https://minecraft.wiki/w/Attribute  
 Attribute modifier operation ids: https://minecraft.wiki/w/Attribute#Operations  
@@ -53,6 +100,10 @@ When a `namespaced key` is mentioned on this page, we refer to a Minecraft `reso
 
 In older Minecraft versions, the display name and lore used formatting codes starting with `§` (not `&`): https://minecraft.wiki/w/Formatting_codes.  
 In modern Minecraft versions, it is more common to use Json text for the display name and lore: https://minecraft.wiki/w/Raw_JSON_text_format
+
+Food component data: https://minecraft.wiki/w/Data_component_format#food  
+Information on potion effects: https://minecraft.wiki/w/Effect  
+Tool component data: https://minecraft.wiki/w/Data_component_format#tool  
 
 Certain items can additionally contain more specific data inside the `meta` section. Their `meta-type` ids and the data they store are described next one by one.  
 Every time some item contains any data which is not explicitly listed here, this data is getting stored inside the unhandled `internal` data mentioned above. There is no documentation for how this data looks like.
@@ -70,15 +121,26 @@ The item's entity tag is stored within the general `internal` data of the item.
 ## Banner:
 **Meta type id:** `BANNER`  
 ```YAML
-base-color: <color name>
 patterns:
 - ==: Pattern
   color: <color name>
   pattern: <pattern code>
 - < ... more patterns >
 ```
-Available color names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html  
-Available pattern codes: https://minecraft.wiki/w/Banner/Patterns  
+Available color names and pattern codes: https://minecraft.wiki/w/Banner#Block_data
+
+## Shield:
+**Meta type id:** `SHIELD`  
+```YAML
+base-color: <color name>
+patterns:
+- ==: Pattern
+  color: <color name>
+  pattern: <pattern code>
+- < ... more patterns >
+```  
+Available color names and pattern codes: https://minecraft.wiki/w/Banner#Block_data  
+Other block entity data is stored inside the `internal` data.
 
 ## Block entities:
 **Meta type id:** `TILE_ENTITY`  
@@ -280,19 +342,9 @@ Recipes:
 - <namespace>:<key>
 ```
 
-## Tropical fish bucket:
-**Meta type id:** `TROPICAL_FISH_BUCKET`  
-```YAML
-fish-variant: <variant integer>
-```
-The variant determines the shape, pattern, pattern color, body color and name of the stored fish. See: https://minecraft.wiki/w/Tropical_Fish#Entity_data
-
-Fish buckets can also store an entity tag in their `internal` data.
-
 ## Crossbow:
 **Meta type id:** `CROSSBOW`
 ```YAML
-charged: <true|false>
 charged-projectiles:
 - <serialized arrow item (uses the same format as described on this page)>
 - < ... more serialized arrow items >
@@ -330,12 +382,21 @@ items:
 - < ... more ItemStacks >
 ```
 
+## Tropical fish bucket:
+**Meta type id:** `TROPICAL_FISH_BUCKET`  
+```YAML
+fish-variant: <variant integer>
+```
+The variant determines the shape, pattern, pattern color, body color and name of the stored fish. See: https://minecraft.wiki/w/Tropical_Fish#Entity_data
+
+Fish buckets can also store an entity tag and a bucket entity tag in their `internal` data.
+
 ## Axolotl bucket:
 **Meta type id:** `AXOLOTL_BUCKET`
 ```YAML
 axolotl-variant: <variant integer>
 ```
-Axolotl buckets can also store an entity tag in their `internal` data.
+Axolotl buckets can also store an entity tag and a bucket entity tag in their `internal` data.
 
 ## Other items with entity tag (item frame, cod/pufferfish/salmon buckets, painting):
 **Meta type id:** `ENTITY_TAG`
