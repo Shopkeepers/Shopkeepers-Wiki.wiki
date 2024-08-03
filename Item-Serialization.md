@@ -26,8 +26,8 @@ path-to-item:
       <key>: <value>
       < ... more block states, see https://minecraft.wiki/w/Data_component_format#block_state>
     enchants:
-      <enchantment name>: <enchantment level>
-      < ... more enchantment entries >
+      <enchantment namespaced key>: <enchantment level>
+      < ... more enchantments >
     enchantment-glint-override: <true/false, see https://minecraft.wiki/w/Data_component_format#enchantment_glint_override>
     attribute-modifiers: # See https://minecraft.wiki/w/Data_component_format#attribute_modifiers
       <attribute name>:
@@ -86,7 +86,7 @@ path-to-item:
 ```
 The `data version` depends on the used server version and determines the item data migrations performed by the server when the item gets loaded. There is no documentation available for this.  
 Available item type names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html  
-Available enchantment names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html  
+Available enchantment names: See https://minecraft.wiki/w/Data_component_format#enchantments and https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html  
 Available item flag names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html  
 Since Minecraft 1.20.5, item flags no longer map to the [`HideFlags`](https://minecraft.wiki/w/Item_format#Display_Properties) item tag, but to various other item properties / components:
 - `HIDE_ENCHANTS`: Enchantments `show-in-tooltip`
