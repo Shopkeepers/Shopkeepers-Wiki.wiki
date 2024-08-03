@@ -29,13 +29,13 @@ path-to-item:
       <enchantment name>: <enchantment level>
       < ... more enchantment entries >
     enchantment-glint-override: <true/false, see https://minecraft.wiki/w/Data_component_format#enchantment_glint_override>
-    attribute-modifiers:
+    attribute-modifiers: # See https://minecraft.wiki/w/Data_component_format#attribute_modifiers
       <attribute name>:
       - ==: org.bukkit.attribute.AttributeModifier
-        amount: <amount>
-        name: <modifier name>
-        uuid: <modifier uuid>
+        key: <arbitrary namespaced key>
         operation: <operation id>
+        amount: <amount>
+        slot: <slot group name>
       - < ... more attribute modifiers >
       < ... more attributes >
     ItemFlags:
