@@ -1,6 +1,6 @@
 This page describes the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from files. Shopkeepers for example uses this for storing items inside its `save.yml` file. And the format used for specifying [[items inside the config|Configuration]] is derived from this format as well.
 
-This page requires updating whenever new item meta data is added, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.21-R0.1-SNAPSHOT** (2024-07-28)
+This page requires updating whenever new item meta data is added, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.21-R0.1-SNAPSHOT** (2024-08-03)
 
 Depending on the item's type, it can contain different data.
 
