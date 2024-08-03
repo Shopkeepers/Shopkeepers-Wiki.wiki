@@ -30,9 +30,9 @@ path-to-item:
       < ... more enchantments >
     enchantment-glint-override: <true/false, see https://minecraft.wiki/w/Data_component_format#enchantment_glint_override>
     attribute-modifiers: # See https://minecraft.wiki/w/Data_component_format#attribute_modifiers
-      <attribute name>:
+      <attribute namespaced key>:
       - ==: org.bukkit.attribute.AttributeModifier
-        key: <arbitrary namespaced key>
+        key: <arbitrary modifier namespaced key>
         operation: <operation id>
         amount: <amount>
         slot: <slot group name>
@@ -96,8 +96,7 @@ Since Minecraft 1.20.5, item flags no longer map to the [`HideFlags`](https://mi
 - `HIDE_ARMOR_TRIM`: Armor trim `show-in-tooltip`
 - `HIDE_DYE`: Leather armor dyed color `show-in-tooltip`
 
-Available attribute names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html  
-Minecraft's default attribute modifier names: https://minecraft.wiki/w/Attribute  
+Available attributes and vanilla modifiers: See https://minecraft.wiki/w/Attribute#Attributes and https://hub.spigotmc.org/javadocs/spigot/org/bukkit/attribute/Attribute.html  
 Attribute modifier operation ids: https://minecraft.wiki/w/Attribute#Operations  
 Stringified NBT (SNBT) format: https://minecraft.wiki/w/NBT_format#SNBT_format  
 When a `namespaced key` is mentioned on this page, we refer to a Minecraft `resource location`: https://minecraft.wiki/w/Resource_location
