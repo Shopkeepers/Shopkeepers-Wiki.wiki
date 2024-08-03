@@ -75,6 +75,10 @@ path-to-item:
           has-particles: <true|false>
         probability: <float>
       - < ... more food effects >
+    jukebox-playable:
+      ==: JukeboxPlayable
+      song: <song namespaced key, see https://minecraft.wiki/w/Data_component_format#jukebox_playable>
+      show-in-tooltip: <true/false>
     PublicBukkitValues: <custom plugin data as SNBT string>
     custom: <custom data encoded as base64 text, see https://minecraft.wiki/w/Data_component_format#custom_data>
     internal: <other data encoded as base64 text>
