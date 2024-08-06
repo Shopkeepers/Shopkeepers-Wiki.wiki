@@ -60,7 +60,7 @@ path-to-item:
     food:
       ==: Food
       nutrition: <integer>
-      saturation-modifier: <float>
+      saturation: <float>
       can-always-eat: <true/false>
       eat-seconds: <float>
       using-converts-to: <serialized ItemStack>
