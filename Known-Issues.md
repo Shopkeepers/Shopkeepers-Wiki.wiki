@@ -135,7 +135,7 @@ Another user provided an example of an item created by ItemsAdder containing leg
 * [GUIPlus](https://www.spigotmc.org/resources/guiplus-effortlessly-create-interactive-guis-in-game-gui-builder-1-8-1-21.38664/): 2024-08-09: A user tried to open a shopkeeper trading UI from within a GUIPlus menu, but the shopkeeper UI immediately closed again. Turning on the debug mode of the Shopkeepers plugin logs the following: `Closing inventory of type CHEST with title 'Default Title' for <user>, because a different open inventory was expected for 'trading'.`. Enabling the `GUI Close before execute Commands` options also did not work. The issue is caused by:
   1. The GUIPlus plugin executes the commands from within the `InventoryClickEvent`. According to the [Bukkit documentation of the event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/InventoryClickEvent.html), event handlers should avoid any actions that can affect the currently open inventory, including closing the inventory or opening a different inventory. The appropriate solution would be for GUIPlus to delay the item click actions (e.g. the executing of the commands) by 1 tick.
   2. The Shopkeepers plugin also handles the `InventoryClickEvent` afterwards. If it detects that the inventory of the click event does not match the expected currently open shopkeeper UI, it assumes that something unexpected went wrong and therefore decides to close the shopkeeper UI. This safeguard can be disabled with the config setting `disable-inventory-verification`, but it is recommended to keep this enabled.  
-  Another workaround is to manually delay the `shopkeeper open <id>` command by 1 tick for example via a scripting plugin such a [Denizen](https://www.spigotmc.org/resources/denizen.21039/). The following example can be executed via the command `/ex run openShopkeeper`  
+  Another workaround is to manually delay the `shopkeeper open <id>` command by 1 tick, for example via a scripting plugin such as [Denizen](https://www.spigotmc.org/resources/denizen.21039/). The following example can be executed via the command `/ex run openShopkeeper`  
   ```
   openShopkeeper:
     type: task
@@ -144,6 +144,7 @@ Another user provided an example of an item created by ItemsAdder containing leg
     - wait 1t
     - execute as_player "shopkeeper open <id>"
   ```
+  If anyone knows of a more light-weight way to delay a command by 1 tick, let me know.
 
 If you run into issues with clients being disconnected or trading not working correctly, try to reproduce your issue without any packet modifying plugins such as ViaVersion, ProtocolLib and plugins that depend on it, Protocolize, etc.
 
