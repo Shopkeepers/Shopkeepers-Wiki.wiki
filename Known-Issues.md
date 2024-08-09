@@ -132,6 +132,18 @@ Another user provided an example of an item created by ItemsAdder containing leg
 * [ExecutableItems](https://www.spigotmc.org/resources/custom-items-plugin-executable-items.77578/): A user noticed that non-admin users were not able to trade. It turned out that they were using items created by the ExecutableItems plugin and the items were configured to `cancel-merchant` trades. See https://docs.ssomar.com/executableitems/configurations/item-configuration/item-restrictions-resistances.
 * SuperiorSkyblock2: A user reported an issue with the shopkeeper trading UI that turned out to be caused by this plugin. With debug mode enabled, the Shopkeepers plugin logged something along the lines of "Ignoring late inventory event (InventoryClickEvent): UI session 'trading' of player X is no longer valid. Some plugin might have unexpectedly closed the inventory while the event was still being processed!". They apparently fixed this issue by setting `protection: false` in the SuperiorSkyblock2 configuration.
 *[Honey-AntiCrash](https://github.com/alphaalek/Honey-AntiCrash): A user reported that they are getting kicked when this plugin is running and they try to use the buttons inside the shopkeeper editor to swap pages. No further information was provided.
+* [GUIPlus](https://www.spigotmc.org/resources/guiplus-effortlessly-create-interactive-guis-in-game-gui-builder-1-8-1-21.38664/): 2024-08-09: A user tried to open a shopkeeper trading UI from within a GUIPlus menu, but the shopkeeper UI immediately closed again. Turning on the debug mode of the Shopkeepers plugin logs the following: `Closing inventory of type CHEST with title 'Default Title' for <user>, because a different open inventory was expected for 'trading'.`. Enabling the `GUI Close before execute Commands` options also did not work. The issue is caused by:
+  1. The GUIPlus plugin executes the commands from within the `InventoryClickEvent`. According to the [Bukkit documentation of the event](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/InventoryClickEvent.html), event handlers should avoid any actions that can affect the currently open inventory, including closing the inventory or opening a different inventory. The appropriate solution would be for GUIPlus to delay the item click actions (e.g. the executing of the commands) by 1 tick.
+  2. The Shopkeepers plugin also handles the `InventoryClickEvent` afterwards. If it detects that the inventory of the click event does not match the expected currently open shopkeeper UI, it assumes that something unexpected went wrong and therefore decides to close the shopkeeper UI. This safeguard can be disabled with the config setting `disable-inventory-verification`, but it is recommended to keep this enabled.  
+  Another workaround is to manually delay the `shopkeeper open <id>` command by 1 tick for example via a scripting plugin such a [Denizen](https://www.spigotmc.org/resources/denizen.21039/). The following example can be executed via the command `/ex run openShopkeeper`  
+  ```
+  openShopkeeper:
+    type: task
+    debug: false
+    script:
+    - wait 1t
+    - execute as_player "shopkeeper open <id>"
+  ```
 
 If you run into issues with clients being disconnected or trading not working correctly, try to reproduce your issue without any packet modifying plugins such as ViaVersion, ProtocolLib and plugins that depend on it, Protocolize, etc.
 
