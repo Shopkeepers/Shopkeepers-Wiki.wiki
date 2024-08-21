@@ -145,6 +145,8 @@ Another user provided an example of an item created by ItemsAdder containing leg
     - execute as_player "shopkeeper open <id>"
   ```
   If anyone knows of a more light-weight way to delay a command by 1 tick, let me know.
+* Client side mods: If you run into any issues, try to reproduce your issue without any client-side mods.
+  * [OffersHUD](https://github.com/naari3/offers-hud): Users reported issues with opening the trading menu. See https://github.com/naari3/offers-hud/issues/50
 
 If you run into issues with clients being disconnected or trading not working correctly, try to reproduce your issue without any packet modifying plugins such as ViaVersion, ProtocolLib and plugins that depend on it, Protocolize, etc.
 
