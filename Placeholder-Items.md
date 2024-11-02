@@ -27,7 +27,7 @@ It is possible to specify basic enchanted books via placeholder items.
 [[images/placeholder-items/Efficiency5Chest.png | height = 90px]] [[images/placeholder-items/Efficiency5Editor.png | height = 210px]]
 
 * The used naming format is `<enchantment> <level>`.
-* The parsing is similar to that of item type names: The normalized item name has to match the id of the intended enchantment (see https://minecraft.fandom.com/wiki/Enchanting#Summary_of_enchantments).
+* The parsing is similar to that of item type names: The normalized item name has to match the id of the intended enchantment (see https://minecraft.wiki/w/Enchanting#Summary_of_enchantments).
 * Aliases have been defined for some of the enchantments, so that for example `curse of binding` is correctly mapped to the enchantment with id `binding_curse`.
 * Only a single enchantment can be specified.
 * The enchantment level can be freely specified, even outside the range of enchantment levels that can usually be obtained in vanilla Minecraft.
@@ -49,8 +49,8 @@ It is also possible to specify basic potions, splash potions, lingering potions,
   * Tipped arrow: `[long] [strong] [tipped] [potion] <arrow> [of] [long] [strong] <potion type> [2|ii] [tipped] [potion] <arrow> [2|ii]`
 * `<potion type>` has to match the name of a potion.
   * Similar as for item type and enchantment names, the parsing of the potion name is also lenient to some extent.
-  * We support the potions that can be found in the creative inventory (see https://minecraft.fandom.com/wiki/Potion). Custom potion items with arbitrary effects and properties are not supported.
-  * Bukkit's potion type names (https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html) and some potion effect names (https://minecraft.fandom.com/wiki/Effect) may currently be recognized, but are not officially supported. They may be removed in the future. Try to stick to Minecraft's potion names. For example, use `healing` instead of `instant heal` or `instant health`.
+  * We support the potions that can be found in the creative inventory (see https://minecraft.wiki/w/Potion). Custom potion items with arbitrary effects and properties are not supported.
+  * Bukkit's potion type names (https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html) and some potion effect names (https://minecraft.wiki/w/Effect) may currently be recognized, but are not officially supported. They may be removed in the future. Try to stick to Minecraft's potion names. For example, use `healing` instead of `instant heal` or `instant health`.
 * The keywords `splash`, `lingering`, and `arrow` are used to identify the different item types. If none of these keywords is found, a normal potion item is assumed.
 * The keywords `long`, `strong`, `2`, and `ii` specify long or strong variants of the specified potion. There are currently no potion variants that are both long and strong at the same time. Consequently, only one of these keywords is allowed to be used at the same time.  
 However, we currently ignore any additional occurrences of the respectively other keywords. If the specified potion type does not support the selected variant, the keyword is currently ignored as well. But this might change and potentially become more strict in a future release.
