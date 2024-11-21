@@ -107,7 +107,7 @@ identify-shop-creation-item-by-tag: true
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
-config-version: 8
+config-version: 9
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
@@ -240,6 +240,10 @@ register-world-guard-allow-shop-flag: true
 # If enabled, players will only be able to place shopkeepers in places that
 # have been designated as commercial areas by Towny.
 enable-towny-restrictions: false
+
+# If enabled, players are only able to place shopkeepers in places where no
+# other plugin denies them to interact with blocks.
+check-spawn-location-interaction-result: false
 
 # In order to guard against unnoticed changes to a player's currently open
 # inventory, the Shopkeepers plugin verifies that the open inventory still
