@@ -37,6 +37,8 @@ Lists the player's own shops (if no player nor `'admin'` is specified), the shop
 
 Removes the specified shopkeeper. You have to either look at the shop to remove, or specify its id, unique id, or name.
 
+The executing player requires editing rights for the target shopkeeper.
+
 #### `/shopkeeper removeAll [player|'player'|'admin']`
 
 Removes the player's own shops (if no argument is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **`/shopkeeper confirm`**.
@@ -57,18 +59,26 @@ Sets the item of the specified currency to the item currently held in hand.
 
 Remotely opens the specified shop. The shop can be identified by name, id, unique id, or by looking at it. Optionally, and if the command executor has the `shopkeeper.remote.otherplayers` permission, the shop can also be opened for another player.
 
+The executing player requires trading rights for the target shopkeeper, even when opening the shop for another player.
+
 #### `/shopkeeper edit [shop]`
 
 Allows editing shopkeepers remotely by targeting them, or by referencing them by their name, id or unique id.
+
+The executing player requires editing rights for the target shopkeeper.
 
 #### `/shopkeeper transfer <newOwner>`
 
 Transfers ownership of the targeted shopkeeper to another player.
 
+The executing player requires editing rights for the target shopkeeper.
+
 #### `/shopkeeper setTradePerm [shop] <permission|'-'|'?'>`
 
 Sets, removes (`-`), or displays (`?`) the trading permission of an admin shopkeeper. This trading permission will be required additionally to the general trading permission whenever a player tries to trade with the specified shopkeeper.  
 You can use any text you want as trading permission. For example, `/shopkeeper setTradePerm Bob my.custom.permission` will require players to have the permission `my.custom.permission` when they try to trade with the shopkeeper named `Bob`.
+
+The executing player requires editing rights for the target shopkeeper.
 
 #### `/shopkeeper setTradedCommand <command|'-'|'?'>`
 
@@ -81,6 +91,8 @@ See [Selling Commands](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Sell
 
 Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
 
+The executing player requires editing rights for the target shopkeeper.
+
 #### `/shopkeeper editVillager [villager]`
 
 Opens an editor to edit the specified villager or wandering trader. The villager / wandering trader can either be specified by uuid or by looking at it.
@@ -91,17 +103,25 @@ Opens an editor to edit the specified villager or wandering trader. The villager
 
 Lists the snapshots of a shopkeeper.
 
+The executing player requires editing rights for the target shopkeeper.
+
 #### `/shopkeeper snapshot create [shop] <name>`
 
 Creates a new shopkeeper snapshot with a given name. The name is not allowed to contain color codes or spaces.
+
+The executing player requires editing rights for the target shopkeeper.
 
 #### `/shopkeeper snapshot remove [shop] <name|id>`
 
 Removes a shopkeeper snapshot by name or id.
 
+The executing player requires editing rights for the target shopkeeper.
+
 #### `/shopkeeper snapshot restore [shop] <name|id>`
 
-Restores a shopkeeper snapshot by name or id.  
+Restores a shopkeeper snapshot by name or id.
+
+The executing player requires editing rights for the target shopkeeper.
 
 
 ## Debugging and Auxiliary Commands
