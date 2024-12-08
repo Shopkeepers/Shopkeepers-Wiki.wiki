@@ -93,6 +93,12 @@ Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand 
 
 The executing player requires editing rights for the target shopkeeper.
 
+#### `/shopkeeper teleport [player] <shop> ['force']`
+
+Teleports a player near the specified shopkeeper.
+
+The command tries to find a safe teleport location in a small radius in front of the shopkeeper. The `force` argument can be used to teleport the player even if no safe location is found.
+
 #### `/shopkeeper editVillager [villager]`
 
 Opens an editor to edit the specified villager or wandering trader. The villager / wandering trader can either be specified by uuid or by looking at it.
