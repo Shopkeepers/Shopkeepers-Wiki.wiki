@@ -150,6 +150,10 @@ This can be used to manually fix individual items which cannot be traded due to 
 
 On newer Spigot versions, this command may no longer have the original effect, because Spigot now persists the original format of text data of items (item display name, lore, etc.).
 
+#### `/shopkeeper updateItems`
+
+Triggers third-party item updates.
+
 #### `/shopkeeper debug [option]`
 
 Toggles the debug mode or a specific debug option on and off. The debug mode and debug options can also be set inside the config.
