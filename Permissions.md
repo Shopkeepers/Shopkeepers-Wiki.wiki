@@ -73,6 +73,9 @@ permissions:
     shopkeeper.convertitems.others:
         description: Convert items of other players via command
         default: op
+    shopkeeper.updateitems:
+        description: Update third-party items
+        default: op
     shopkeeper.remote:
         description: Remotely open shops via command
         default: op
@@ -84,6 +87,12 @@ permissions:
         default: op
     shopkeeper.transfer:
         description: Transfer ownership of player shops
+        default: op
+    shopkeeper.teleport:
+        description: Teleport to shopkeepers via command
+        default: op
+    shopkeeper.teleport.others:
+        description: Teleport other players to shopkeepers
         default: op
     shopkeeper.settradeperm:
         description: Set the trade permissions for admin shops
@@ -198,6 +207,7 @@ permissions:
             shopkeeper.givecurrency: true
             shopkeeper.convertitems.own: true
             shopkeeper.convertitems.others: true
+            shopkeeper.updateitems: true
             shopkeeper.remote: true
             shopkeeper.remote.otherplayers: true
             shopkeeper.remoteedit: true
