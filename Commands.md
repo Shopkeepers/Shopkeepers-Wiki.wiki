@@ -99,6 +99,8 @@ Teleports a player near the specified shopkeeper.
 
 The command tries to find a safe teleport location in a small radius in front of the shopkeeper. The `force` argument can be used to teleport the player even if no safe location is found.
 
+The executing player requires trading rights for the target shopkeeper, even when opening the shop for another player.
+
 #### `/shopkeeper editVillager [villager]`
 
 Opens an editor to edit the specified villager or wandering trader. The villager / wandering trader can either be specified by uuid or by looking at it.
