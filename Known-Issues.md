@@ -145,6 +145,7 @@ Another user provided an example of an item created by ItemsAdder containing leg
     - execute as_player "shopkeeper open <id>"
   ```
   If anyone knows of a more light-weight way to delay a command by 1 tick, let me know.
+* RivalHarvesterHoes: 2025-01-09: A user reported that they could not edit shopkeeper villagers (baby variants work), and they traced the issue to this plugin.
 * Client side mods: If you run into any issues, try to reproduce your issue without any client-side mods.
   * [OffersHUD](https://github.com/naari3/offers-hud): Users reported issues with opening the trading menu. See https://github.com/naari3/offers-hud/issues/50
 
