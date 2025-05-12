@@ -1,6 +1,30 @@
-This page describes the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from files. Shopkeepers for example uses this for storing items inside its `save.yml` file. And the format used for specifying [[items inside the config|Configuration]] is derived from this format as well.
+This page describes the YAML format that the Shopkeepers plugin uses to save items to files.
+* In the past, items inside the `save.yml` file were saved in the default format implemented by the server's Bukkit implementation.
+* The format used for specifying [[items inside the config|Configuration]] is derived from the Bukkit format as well.
+* Since Shopkeepers v2.23.6, the items in the `save.yml` file are saved in a custom format that more closely matches how Minecraft represents item data.
 
-This page requires updating whenever new item meta data is added, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.21-R0.1-SNAPSHOT** (2024-08-03)
+# Shopkeepers Item Serialization Format (since v2.23.6)
+
+```YAML
+path-to-item:
+  DataVersion: <Minecraft data version>
+  id: <item id>
+  count: <stack size>
+  components:
+    <component id>: <component SNBT value>
+```
+
+`Minecraft data version`: Depends on the server's Minecraft version and determines the data migrations performed by the server when the item is loaded: https://minecraft.wiki/w/Java_Edition_data_values/Protocol_and_data_versions
+
+`item id`: The namespaced item id. Example: `minecraft:stone`. See https://minecraft.wiki/w/Resource_location and https://minecraft.wiki/w/Item
+
+`components`: If present, item data components are saved in [Minecraft's SNBT format](https://minecraft.wiki/w/NBT_format#SNBT_format). `component id` is the namespaced component id. Example: `minecraft:custom_name`. See https://minecraft.wiki/w/Data_component_format
+
+# Bukkit Item Serialization Format
+
+This section must be updated whenever new item meta data is added, or when Bukkit/Spigot changes something on its item serialization. The current version is based on: **1.21-R0.1-SNAPSHOT** (2024-08-03)
+
+Note: On Paper servers 1.21.5+, items are saved in a different format that more closely matches our custom format mentioned above.
 
 Depending on the item's type, it can contain different data.
 
@@ -8,7 +32,7 @@ Depending on the item's type, it can contain different data.
 ```YAML
 path-to-item:
   ==: org.bukkit.inventory.ItemStack
-  v: <data version>
+  v: <Minecraft data version>
   type: <item type name>
   amount: <stack size>
   meta:
@@ -84,7 +108,7 @@ path-to-item:
     internal: <other data encoded as base64 text>
     unhandled: <unhandled data encoded as base64 text>
 ```
-The `data version` depends on the used server version and determines the item data migrations performed by the server when the item gets loaded. There is no documentation available for this.  
+The `Minecraft data version` depends on the used server version and determines the data migrations performed by the server when the item gets loaded: https://minecraft.wiki/w/Java_Edition_data_values/Protocol_and_data_versions  
 Available item type names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html  
 Available enchantment names: See https://minecraft.wiki/w/Data_component_format#enchantments and https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html  
 Available item flag names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemFlag.html  
