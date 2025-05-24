@@ -23,6 +23,7 @@
 * [[Trade Notifications]]
 * [[Selling Commands]]
 * [[Editor for regular villagers]]
+* [[Troubleshooting]]
 * [[Third‐Party Add‐On Plugins]]
 
 #### More Information
@@ -30,6 +31,5 @@
 * [[Video Tutorials]]
 * [[Creating an Economy]]
 * [[Item Serialization]]
-* [[Troubleshooting]]
 * [[Known Issues]]
 * [[Frequently Asked Questions]]
