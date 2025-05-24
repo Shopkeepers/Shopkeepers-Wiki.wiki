@@ -30,5 +30,6 @@
 * [[Video Tutorials]]
 * [[Creating an Economy]]
 * [[Item Serialization]]
+* [[Troubleshooting]]
 * [[Known Issues]]
 * [[Frequently Asked Questions]]
