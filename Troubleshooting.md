@@ -1,5 +1,3 @@
-# Troubleshooting
-
 This page documents debugging and testing features that might help investigate or test functionality of the Shopkeepers plugin.
 
 ## Commands
