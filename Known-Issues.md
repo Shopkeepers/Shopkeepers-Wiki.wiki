@@ -146,6 +146,7 @@ Another user provided an example of an item created by ItemsAdder containing leg
   ```
   If anyone knows of a more light-weight way to delay a command by 1 tick, let me know.
 * RivalHarvesterHoes: 2025-01-09: A user reported that they could not edit shopkeeper villagers (baby variants work), and they traced the issue to this plugin.
+* Nexo: 2025-07: Since MC 1.21.7, multiple users reported issues in combination with Nexo with trades suddenly stopping to work: Input items just return back to the invetory. See also this related [GH ticket](https://github.com/Shopkeepers/Shopkeepers/issues/977). One user reported that updating Nexo resolved the issue. Another user was able to resolve the issue by setting `ItemUpdater: update_items: false` in Nexo's `settings.yml`. Apparently, with this feature enabled, Nexo can end up dynamically modifying the internal display name data of items to add additional `"italic": 0b` attributes.
 * Client side mods: If you run into any issues, try to reproduce your issue without any client-side mods.
   * [OffersHUD](https://github.com/naari3/offers-hud): Users reported issues with opening the trading menu. See https://github.com/naari3/offers-hud/issues/50
 
