@@ -30,7 +30,8 @@ Note that for all other, lower-level item data with these data type ids, they ar
   ```
 
 Note: In the past, for the display name and lore, we supported the use of color and formatting codes starting with `&` instead of [Minecraft's legacy color codes](https://minecraft.wiki/w/Formatting_codes) starting with `§`. Example `&a` for the color green. However, this color code conversion has been removed in recent plugin versions. There have been various occasions in which the Minecraft server made changes to how it converts these legacy formatting codes to the newer internal Json-based text representation. This has caused issues with items created in one version of Minecraft not matching items created in another version. We therefore recommend that instead of using these legacy color codes, you use the newer Json-based text format inside the config directly. See https://minecraft.wiki/w/Raw_JSON_text_format.  
-  Example: Instead of `display-name: '§aShopkeeper'`, use `display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'`.
+  Example: Instead of `display-name: '§aShopkeeper'`, use  
+`display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'`.
 
 Note that the YAML format is **indention sensitive**. If you run into issues with your config not getting loaded correctly, make sure that you are using **spaces instead of tabs** and check your config with some YAML syntax checker available online, such as for example https://yamlchecker.com/.  
 Also make sure that you haven't misspelled any of the item's attributes.
