@@ -61,7 +61,7 @@ The `/shopkeepers yaml` [[command|Commands]] can be used to print Bukkit's yaml 
 
 ### Item matching
 
-When checking if some in-game item matches the item data specified in the config, we only check if it contains the specified data. So this does **not** check for item data equality, but instead the checked item is **able to contain additional data** but still get matched. For example, when specifying
+When checking if some in-game item matches the item data specified in the config, we only check if it contains the specified data. This is similar to Minecraft's [NBT testing](https://minecraft.wiki/w/NBT_format#Testing_NBT_tags) in command target selectors or the `custom_data` predicate. Note that this does **not** check for item data equality. Instead, the checked item is **able to contain additional data** but still get matched. For example, when specifying
 ```YAML
 shop-creation-item:
   type: VILLAGER_SPAWN_EGG
@@ -69,7 +69,7 @@ shop-creation-item:
 ```
 inside the config, any villager spawn egg item with display name `{"text":"Shopkeeper","italic":false,"color":"green"}` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
 
-Also note that specified list data (such as item lore) has to perfectly match (it is not possible for the checked item to contain additional lore lines), while for data such as enchantments it is possible for a matching item to contain enchantments additional to the ones specified in the config.
+Also note that list data, such as for example item lore, is partially matched: The matched item must include the list items specified inside the config, but is allowed to contain additional items, in any order.
 
 Another limitation (due to the simple nature of the implementation) is that it is currently not possible to specify that a matching item is supposed to **not contain** certain data. For example, it is not possible to specify that an item is supposed to not have a special display name, or not contain any lore or enchantments. Both
 ```YAML
