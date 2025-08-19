@@ -23,7 +23,7 @@ The following adaptations were made to make the format slightly easier to use by
     id: 'minecraft:villager_spawn_egg'
   ```
 
-_Note: The item data format inside the config has changed in Shopkeepers v2.23.11. You can find the documentation for the old format here: [Item-Data-Config-Format-Before-v2.23.11](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Item-Data-Config-Format-Before-v2.23.11)_
+_Note: The item data format inside the config has changed in Shopkeepers v2.24.0. You can find the documentation for the old format here: [Item-Data-Config-Format-Before-v2.24.0](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Item-Data-Config-Format-Before-v2.24.0)_
 
 #### Troubleshooting
 
