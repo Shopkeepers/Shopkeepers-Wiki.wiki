@@ -1,5 +1,5 @@
 This page describes the YAML format that the Shopkeepers plugin uses to save items to files.
-* In the past, items inside the `save.yml` file were saved in the default format implemented by the server's Bukkit implementation. And the format used for specifying [[items inside the config|Configuration]] was derived from the Bukkit format as well (see [Item-Data-Config-Format-Before-v2.24.0](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Item-Data-Config-Format-Before-v2.24.9)).
+* In the past, items inside the `save.yml` file were saved in the default format implemented by the server's Bukkit implementation. And the format used for specifying [[items inside the config|Configuration]] was derived from the Bukkit format as well (see [Item-Data-Config-Format-Before-v2.24.0](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Item-Data-Config-Format-Before-v2.24.0)).
 * Since Shopkeepers v2.23.6, the items in the `save.yml` file are saved in a custom format that more closely matches how Minecraft represents item data.
 * Since Shopkeepers v2.24.0, items inside the config use a similar format as well, omitting the per-item `DataVersion` and `count` properties.
 
