@@ -4,56 +4,46 @@ Sometimes, for example when the plugin automatically adds missing settings to th
 
 If you run into issues with your customized configuration, try if the issue persists when you use the default configuration.
 
-## Item data
+## Item Data
 
 This section describes how items are specified inside the config.
 
-The used format is derived from [[Bukkit's item serialization|Item-Serialization]] (the YAML format Bukkit/Spigot uses when a plugin saves or loads items to/from YAML files, such as it is the case for Shopkeepers' `save.yml` file).
+The used format is derived from the [[item serialization format|Item-Serialization]] that we use for saving items inside the `save.yml` file.
 
-To make the format slightly easier to use by hand inside the config, a few adaptations have been made:
-* The meta data of the item (anything that is located inside the `meta` section of Bukkit's item serialization) is placed at the same level / the same section as the item's type. For example:
-  * Display name, lore, enchantments, etc.
-* Any (common) data that is not required for our purpose or can easily be restored by the plugin is omitted. For example:
-  * The item's `amount`
-  * The item's version `v`
-  * The data type ids `==: org.bukkit.inventory.ItemStack` and `==: ItemMeta`.  
-Note that for all other, lower-level item data with these data type ids, they are still required (eg. `==: org.bukkit.attribute.AttributeModifier` for attribute modifiers, or `==: Pattern` for banner patterns, etc.).
-  * The item's `meta-type` id
-* For specifying an item without any special data, a more compact representation is used. For example: 
+The following adaptations were made to make the format slightly easier to use by hand inside the config:
+- The per-item `DataVersion` is omitted. Instead, the config contains a single shared `data-version` setting that is used to migrate all item data inside the config whenever you update to a newer server version.
+- The `count` property is omitted. We usually only specify item types inside the config, not item stacks.
+- For specifying an item without any special components data, a more compact representation is used. For example: 
   ```YAML
-  shop-creation-item: VILLAGER_SPAWN_EGG
+  shop-creation-item: 'minecraft:villager_spawn_egg'
   ```
   instead of
   ```YAML
   shop-creation-item:
-    type: VILLAGER_SPAWN_EGG
+    id: 'minecraft:villager_spawn_egg'
   ```
 
-Note: In the past, for the display name and lore, we supported the use of color and formatting codes starting with `&` instead of [Minecraft's legacy color codes](https://minecraft.wiki/w/Formatting_codes) starting with `§`. Example `&a` for the color green. However, this color code conversion has been removed in recent plugin versions. There have been various occasions in which the Minecraft server made changes to how it converts these legacy formatting codes to the newer internal Json-based text representation. This has caused issues with items created in one version of Minecraft not matching items created in another version. We therefore recommend that instead of using these legacy color codes, you use the newer Json-based text format inside the config directly. See https://minecraft.wiki/w/Raw_JSON_text_format.  
-  Example: Instead of `display-name: '§aShopkeeper'`, use  
-`display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'`.
+_Note: The item data format inside the config has changed in Shopkeepers v2.23.11. You can find the documentation for the old format here: [Item-Data-Config-Format-Before-v2.23.11](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Item-Data-Config-Format-Before-v2.23.11)_
 
-Note that the YAML format is **indention sensitive**. If you run into issues with your config not getting loaded correctly, make sure that you are using **spaces instead of tabs** and check your config with some YAML syntax checker available online, such as for example https://yamlchecker.com/.  
-Also make sure that you haven't misspelled any of the item's attributes.
+#### Troubleshooting
 
-#### Common mistakes:
-* `enchantments` instead of `enchants`
-* `display name` instead of `display-name`
-* `damage` instead of `Damage`
+- Make sure that you haven't misspelled any of the item's properties.
+- YAML is **indention sensitive**. If you run into issues with your config not getting loaded correctly, make sure that you are using **spaces** instead of **tabs**. You can check your config with some YAML syntax checker available online, such as for example https://yamlchecker.com/
+- All item data components are represented in their [SNBT format](https://minecraft.wiki/w/NBT_format#SNBT_format), i.e. as text (strings). Make sure to wrap the SNBT representation in single or double quotes inside the config so that YAML correctly interprets it as text. If your SNBT data contains single or double quotes as well, you may have to escape those. I.e. if you wrap your SNBT in single quotes inside the config, you can escape a single quote inside the SNBT data via a two single quotes.  
+  Example: `minecraft:custom_name: '{text:"This item''s name is special!"}'`
+- Since Minecraft 1.21.5, text data is represented as SNBT directly instead of JSON wrapped inside SNBT. Example:  
+  In MC 1.20.5: `minecraft:custom_name: '''{"color":"green","italic":false,"text":"Shopkeeper"}'''`  
+  Since MC 1.21.5: `minecraft:custom_name: '{color:"green",italic:0b,text:"Shopkeeper"}'`
 
 ### Example:
 
 ```YAML
 currency-item:
-  type: EMERALD
-  display-name: '{"text":"A fancy looking crystal","italic":false,"color":"green"}'
-  lore:
-  - '{"text":"It looks precious."}'
-  - '{"text":"I might be able to sell it."}'
-  enchants:
-    DURABILITY: 1
-  ItemFlags:
-  - HIDE_ENCHANTS
+  id: 'minecraft:emerald'
+  components:
+    minecraft:custom_name: '{color:"green",italic:0b,text:"A fancy looking crystal"}'
+    minecraft:lore: '[{text:"It looks precious."}, {text:"I might be able to sell it."}]'
+    minecraft:enchantments: '{unbreaking:1}'
 ```
 
 ### Command `/shopkeepers yaml`
@@ -65,25 +55,27 @@ The `/shopkeepers yaml` [[command|Commands]] can be used to print Bukkit's yaml 
 When checking if some in-game item matches the item data specified in the config, we only check if it contains the specified data. This is similar to Minecraft's [NBT testing](https://minecraft.wiki/w/NBT_format#Testing_NBT_tags) in command target selectors or the `custom_data` predicate. Note that this does **not** check for item data equality. Instead, the checked item is **able to contain additional data** but still get matched. For example, when specifying
 ```YAML
 shop-creation-item:
-  type: VILLAGER_SPAWN_EGG
-  display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'
+  id: 'minecraft:villager_spawn_egg'
+  components:
+    minecraft:custom_name: '{color:"green",italic:0b,text:"Shopkeeper"}'
 ```
-inside the config, any villager spawn egg item with display name `{"text":"Shopkeeper","italic":false,"color":"green"}` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
+inside the config, any villager spawn egg item with custom name `{color:"green",italic:0b,text:"Shopkeeper"}` can be used to create shopkeepers, even if the actually used item contains additional data, such as lore or enchantments.
 
 Also note that list data, such as for example item lore, is partially matched: The matched item must include the list items specified inside the config, but is allowed to contain additional items, in any order.
 
-Another limitation (due to the simple nature of the implementation) is that it is currently not possible to specify that a matching item is supposed to **not contain** certain data. For example, it is not possible to specify that an item is supposed to not have a special display name, or not contain any lore or enchantments. Both
+Another limitation (due to the simple nature of the implementation) is that it is currently not possible to specify that a matching item is supposed to **not contain** certain data. For example, it is not possible to specify that an item is supposed to not have a custom name, or not contain any lore or enchantments. Both
 ```YAML
 shop-creation-item:
-  type: VILLAGER_SPAWN_EGG
+  id: 'minecraft:villager_spawn_egg'
 ```
 and
 ```YAML
 shop-creation-item:
-  type: VILLAGER_SPAWN_EGG
-  display-name: ''
+  id: 'minecraft:villager_spawn_egg'
+  components:
+    minecraft:custom_name: ''
 ```
-will allow players to use any villager spawn egg item to create shopkeepers, regardless of whether the used item has a custom display name or not.
+will allow players to use any villager spawn egg item to create shopkeepers, regardless of whether the used item has a custom name or not.
 
 Note that for the `shop-creation-item`, by default we actually use a different mechanism to match it with items in-game. See below for details.
 
@@ -109,6 +101,8 @@ identify-shop-creation-item-by-tag: true
 
 # Determines the required config migrations. Do not edit manually!
 config-version: 9
+# Determines the required config item data migrations. Do not edit manually!
+data-version: 3839
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
@@ -271,8 +265,9 @@ disable-inventory-verification: false
 # The item that is used to create player shops.
 # Use the '/shopkeeper give' command to give yourself this item in-game.
 shop-creation-item:
-  type: VILLAGER_SPAWN_EGG
-  display-name: '{"text":"Shopkeeper","italic":false,"color":"green"}'
+  id: 'minecraft:villager_spawn_egg'
+  components:
+    minecraft:custom_name: '''{"color":"green","italic":false,"text":"Shopkeeper"}'''
 
 # Whether to add a custom NBT tag to newly created shop creation items, e.g.
 # when created via the '/shopkeeper give' command.
@@ -383,6 +378,7 @@ enabled-living-shops:
 - GIANT
 - GLOW_SQUID
 - GOAT
+- HAPPY_GHAST
 - HOGLIN
 - HORSE
 - HUSK
@@ -465,6 +461,11 @@ shulker-peek-if-player-nearby: true
 # peeks.
 shulker-peek-height: 0.3
 
+# The maximum size of slime shopkeepers. Must be a value in the range of 1 to 10.
+slime-max-size: 5
+# The maximum size of magma cube shopkeepers. Must be a value in the range of 1 to 10.
+magma-cube-max-size: 5
+
 # Whether mob shopkeepers make sounds.
 silence-living-shop-entities: true
 
@@ -532,6 +533,8 @@ enable-sign-shops: true
 enable-sign-post-shops: true
 # Whether to allow the creation of hanging sign shops.
 enable-hanging-sign-shops: true
+# Whether to enable the use of glowing text for sign shops.
+enable-glowing-sign-text: true
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Naming
@@ -573,30 +576,30 @@ allow-renaming-of-player-npc-shops: false
 # file.
 # In combination with their display name and lore, these items must not match
 # any items that players are able to set up trades with.
-selling-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
-selling-empty-trade-item1: GRAY_STAINED_GLASS_PANE
-selling-empty-trade-item2: GRAY_STAINED_GLASS_PANE
-selling-empty-item1: BARRIER
-selling-empty-item2: BARRIER
+selling-empty-trade-result-item: 'minecraft:gray_stained_glass_pane'
+selling-empty-trade-item1: 'minecraft:gray_stained_glass_pane'
+selling-empty-trade-item2: 'minecraft:gray_stained_glass_pane'
+selling-empty-item1: 'minecraft:barrier'
+selling-empty-item2: 'minecraft:barrier'
 
-buying-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
-buying-empty-trade-item1: GRAY_STAINED_GLASS_PANE
-buying-empty-trade-item2: AIR
-buying-empty-result-item: BARRIER
-buying-empty-item2: AIR
+buying-empty-trade-result-item: 'minecraft:gray_stained_glass_pane'
+buying-empty-trade-item1: 'minecraft:gray_stained_glass_pane'
+buying-empty-trade-item2: 'minecraft:air'
+buying-empty-result-item: 'minecraft:barrier'
+buying-empty-item2: 'minecraft:air'
 
-trading-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
-trading-empty-trade-item1: GRAY_STAINED_GLASS_PANE
-trading-empty-trade-item2: GRAY_STAINED_GLASS_PANE
-trading-empty-result-item: BARRIER
-trading-empty-item1: BARRIER
-trading-empty-item2: BARRIER
+trading-empty-trade-result-item: 'minecraft:gray_stained_glass_pane'
+trading-empty-trade-item1: 'minecraft:gray_stained_glass_pane'
+trading-empty-trade-item2: 'minecraft:gray_stained_glass_pane'
+trading-empty-result-item: 'minecraft:barrier'
+trading-empty-item1: 'minecraft:barrier'
+trading-empty-item2: 'minecraft:barrier'
 
-book-empty-trade-result-item: GRAY_STAINED_GLASS_PANE
-book-empty-trade-item1: GRAY_STAINED_GLASS_PANE
-book-empty-trade-item2: GRAY_STAINED_GLASS_PANE
-book-empty-item1: BARRIER
-book-empty-item2: BARRIER
+book-empty-trade-result-item: 'minecraft:gray_stained_glass_pane'
+book-empty-trade-item1: 'minecraft:gray_stained_glass_pane'
+book-empty-trade-item2: 'minecraft:gray_stained_glass_pane'
+book-empty-item1: 'minecraft:barrier'
+book-empty-item2: 'minecraft:barrier'
 
 # The number of pages that can be filled with trades. The maximum is 10.
 max-trades-pages: 5
@@ -604,18 +607,18 @@ max-trades-pages: 5
 # The items used for the buttons and icons in the trades page row.
 # The display name and lore of these items get set via the corresponding
 # messages and can therefore not be defined here.
-previous-page-item: WRITABLE_BOOK
-next-page-item: WRITABLE_BOOK
-current-page-item: WRITABLE_BOOK
-trade-setup-item: PAPER
+previous-page-item: 'minecraft:writable_book'
+next-page-item: 'minecraft:writable_book'
+current-page-item: 'minecraft:writable_book'
+trade-setup-item: 'minecraft:paper'
 
 # The item that players can rename and then use as a substitute for items they
 # don't have yet when they set up their trade offers or mob equipment.
 # Set this to AIR to disable the use of placeholder items.
-placeholder-item: PAPER
+placeholder-item: 'minecraft:paper'
 
 # The item used for the set-name button, and the naming item (if enabled).
-name-item: NAME_TAG
+name-item: 'minecraft:name_tag'
 
 # Whether to enable the equipment editor for all mobs and all equipment slots.
 # By default, the equipment can only be edited for mobs and slots that are known, at least for
@@ -631,19 +634,19 @@ enable-all-equipment-editor-slots: false
 # Whether to allow shop owners to move their shops.
 enable-moving-of-player-shops: true
 # The item used for the move button.
-move-item: ENDER_PEARL
+move-item: 'minecraft:ender_pearl'
 
 # Whether the editor menu of player shops contains an option to open the shop's
 # container.
 enable-container-option-on-player-shop: true
 # The item used for the 'open container' editor button.
-container-item: CHEST
+container-item: 'minecraft:chest'
 
 # The item used for the trade notifications editor button in player shops.
-trade-notifications-item: BELL
+trade-notifications-item: 'minecraft:bell'
 
 # The item used for the delete button.
-delete-item: BONE
+delete-item: 'minecraft:bone'
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Non-Shopkeeper Villagers
@@ -681,7 +684,7 @@ edit-regular-wandering-traders: false
 
 # The item to use for the hire button in player shopkeepers that are for sale,
 # and for the hire-cost when hiring non-shopkeeper villagers.
-hire-item: EMERALD
+hire-item: 'minecraft:emerald'
 # The amount of hire-cost items it costs to hire a non-shopkeeper villager.
 hire-other-villagers-costs: 1
 # Whether hiring a player shopkeeper also requires the permission to create
@@ -823,11 +826,11 @@ log-item-metadata: false
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # The currency item that is used in player shops.
-currency-item: EMERALD
+currency-item: 'minecraft:emerald'
 
 # A second, higher-value currency item that is used in the second trading slot
 # of player shops. Set this to 'AIR' to disable the second currency.
-high-currency-item: EMERALD_BLOCK
+high-currency-item: 'minecraft:emerald_block'
 
 # The value of the second currency, based on the first currency.
 high-currency-value: 9
