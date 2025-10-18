@@ -150,14 +150,6 @@ This command requires all of the following permissions: `shopkeeper.debug`, `sho
 
 Removes all invalid Citizen shopkeepers. This are for example shopkeepers whose Citizens NPC no longer exists.
 
-#### `/shopkeeper convertItems [player] ['all']`
-
-This command can be used to convert the held (or all) items to conform to Spigot's internal item data format. I.e. this runs the items through Spigot's item serialization and deserialization in the same way as it would happen when these items are used inside shopkeeper trades and the plugin gets reloaded.
-
-This can be used to manually fix individual items which cannot be traded due to not (or no longer) conforming to Spigot's internal item data format. See also the notes inside the config regarding the related `convert-player-items` setting.
-
-On newer Spigot versions, this command may no longer have the original effect, because Spigot now persists the original format of text data of items (item display name, lore, etc.).
-
 #### `/shopkeeper updateItems`
 
 Triggers third-party item updates.
