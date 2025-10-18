@@ -27,6 +27,7 @@ The whole directory structure looks like this:
 ../plugins/ # The server's plugins folder
     +--Shopkeepers/ # Base directory for the plugin
         |-- config.yml # Configuration
+        |-- .force-fallback # Optional: Toggle for testing the fallback compatibility module
         +-- data/
             |-- save.yml # Saved shopkeeper data (shops, trade offers, ..)
             |-- save.yml.tmp # Temporary file, only exists briefly while saving the shopkeeper data
@@ -34,7 +35,8 @@ The whole directory structure looks like this:
             |-- language-en-default.yml # Default language file, cannot be modified, acts as template for custom language files
             |-- # Additional language files (optional)
         +-- trade-logs/
-            |-- # CSV trade log files (if trade logging is enabled in the config)
+            |-- # CSV trade log files (if CSV trade logging is enabled inside the config)
+            |-- trades.db # SQLite trade log database (if SQLite trade logging is enabled)
 ```
 
 ## Updating
