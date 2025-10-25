@@ -55,8 +55,8 @@ If you like this plugin, consider supporting its developers by making a donation
 | FatherWh0 (merchantvillages.com) | lukeeexd (tws-mc.com) | PapaJuan |
 | EmeraldHaze (Ninjalette) | Espen | kbtalkin |
 | Dimo (Beyond Vanilla) | RefugiaCraft | Frilioth |
-| Tabletopcheese / Ghostmuffin | Observant Minecraft Server | Ren Binden |
-| BadWolfMC |   |
+| Tabletopcheese / Ghostmuffin | Observant Minecraft Server | Ren B. |
+| BadWolfMC | Michael M. |
 
 ### Want to help?
 
