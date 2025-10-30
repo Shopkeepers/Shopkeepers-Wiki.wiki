@@ -29,11 +29,15 @@ _Note: The item data format inside the config has changed in Shopkeepers v2.24.0
 
 - Make sure that you haven't misspelled any of the item's properties.
 - YAML is **indention sensitive**. If you run into issues with your config not getting loaded correctly, make sure that you are using **spaces** instead of **tabs**. You can check your config with some YAML syntax checker available online, such as for example https://yamlchecker.com/
-- All item data components are represented in their [SNBT format](https://minecraft.wiki/w/NBT_format#SNBT_format), i.e. as text (strings). Make sure to wrap the SNBT representation in single or double quotes inside the config so that YAML correctly interprets it as text. If your SNBT data contains single or double quotes as well, you may have to escape those. I.e. if you wrap your SNBT in single quotes inside the config, you can escape a single quote inside the SNBT data via a two single quotes.  
+- All item data components are represented in their [SNBT format](https://minecraft.wiki/w/NBT_format#SNBT_format), i.e. as text (strings). Make sure to wrap the SNBT representation in single or double quotes inside the config so that the YAML parser correctly interprets it as text.
+  - If your SNBT data contains single or double quotes as well, you may have to escape those. I.e. if you wrap your SNBT in single quotes inside the config, you can escape a single quote inside the SNBT data via a two single quotes.  
   Example: `minecraft:custom_name: '{text:"This item''s name is special!"}'`
-- Since Minecraft 1.21.5, text data is represented as SNBT directly instead of JSON wrapped inside SNBT. Example:  
-  In MC 1.20.5: `minecraft:custom_name: '''{"color":"green","italic":false,"text":"Shopkeeper"}'''`  
-  Since MC 1.21.5: `minecraft:custom_name: '{color:"green",italic:0b,text:"Shopkeeper"}'`
+  - If your SNBT data is of type string, i.e. Minecraft expects the value in double quotes, you need to escape this SNBT value inside the YAML config, e.g. by wrapping it in single quotes, so that the double quotes are preserved when the config is loaded by the YAML parser.  
+    Example: `minecraft:item_model: '"minecraft:diamond_sword"'`
+  - Since Minecraft 1.21.5, text data is represented as SNBT directly instead of JSON wrapped inside SNBT. Example:  
+    In MC 1.20.5: `minecraft:custom_name: '''{"color":"green","italic":false,"text":"Shopkeeper"}'''`  
+    Since MC 1.21.5: `minecraft:custom_name: '{color:"green",italic:0b,text:"Shopkeeper"}'`
+- You can always use the `/shopkeeper yaml` command to get the expected config item data format for an in-game item. See below.
 
 ### Example:
 
