@@ -33,6 +33,20 @@ Toggles trade notifications on and off during the current game session.
 
 Lists the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, or all admin shops. The listing is divided into pages.
 
+#### `/shopkeeper history [player|'all'|'self'] [shop=...|owner=...|'own'|'player'|'admin'|'all'] [page]`
+
+Shows the trading history of a player, all players, or yourself with a specific shop, the shops owned by a specific player, your own shops, all player shops, all admin shops or all shops. The listing is divided into pages.
+
+This command is currently only supported when using `trade-log-storage: 'SQLITE'` (see [[Trade-Logging]]). Item metadata (e.g. item display names) can only be retrieved for trades that were logged while using `log-item-metadata: true`.
+
+Example: `/shopkeeper blablubbabc shop=Test` shows the trading history of player "blablubbabc" with the shopkeeper named "Test" (assuming there is only a single shopkeeper with this name).
+
+You can also target a specific shopkeeper via their id, unique id, or by looking at them in-game. However, only the currently existing shopkeepers can be specified by name or id. To look up the trading history of a no longer existing shop, use their unique id.
+
+The player and owner argument also support the look-up of offline players, taking into account the currently existing shop owners and existing online mode players.
+
+Check the permissions: By default, non-op players can only view their own trading history and that of shops owned by them. If the owner of a shop has changed, the previous owner only has access to the trading history from when the shop was still owned by them.
+
 #### `/shopkeeper remove [shop]`
 
 Removes the specified shopkeeper. You have to either look at the shop to remove, or specify its id, unique id, or name.
