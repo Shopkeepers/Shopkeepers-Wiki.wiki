@@ -47,6 +47,8 @@ The player and owner argument also support the look-up of offline players, takin
 
 Check the permissions: By default, non-op players can only view their own trading history and that of shops owned by them. If the owner of a shop has changed, the previous owner only has access to the trading history from when the shop was still owned by them.
 
+Note: Depending on the trade logging configuration, it can take a few seconds for trades to show up in the trading history.
+
 #### `/shopkeeper remove [shop]`
 
 Removes the specified shopkeeper. You have to either look at the shop to remove, or specify its id, unique id, or name.
