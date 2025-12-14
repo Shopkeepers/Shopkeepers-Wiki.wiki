@@ -106,7 +106,7 @@ identify-shop-creation-item-by-tag: true
 # Determines the required config migrations. Do not edit manually!
 config-version: 9
 # Determines the required config item data migrations. Do not edit manually!
-data-version: 3839
+data-version: 4325
 # The initial debugging state of the plugin.
 debug: false
 # Additional debugging options.
@@ -236,7 +236,7 @@ disable-inventory-verification: false
 shop-creation-item:
   id: 'minecraft:villager_spawn_egg'
   components:
-    minecraft:custom_name: '''{"color":"green","italic":false,"text":"Shopkeeper"}'''
+    minecraft:custom_name: '{color:"green",italic:0b,text:"Shopkeeper"}'
 
 # Whether to add a custom NBT tag to newly created shop creation items, e.g.
 # when created via the '/shopkeeper give' command.
@@ -330,6 +330,7 @@ enabled-living-shops:
 - BOGGED
 - BREEZE
 - CAMEL
+- CAMEL_HUSK
 - CAT
 - CAVE_SPIDER
 - CHICKEN
@@ -360,8 +361,10 @@ enabled-living-shops:
 - MANNEQUIN
 - MOOSHROOM
 - MULE
+- NAUTILUS
 - OCELOT
 - PANDA
+- PARCHED
 - PARROT
 - PHANTOM
 - PIG
@@ -399,6 +402,7 @@ enabled-living-shops:
 - ZOGLIN
 - ZOMBIE
 - ZOMBIE_HORSE
+- ZOMBIE_NAUTILUS
 - ZOMBIE_VILLAGER
 - ZOMBIFIED_PIGLIN
 
@@ -757,6 +761,8 @@ shop-owner-trade-notification-sound:
 # - 'DISABLED': Disables the logging of trades.
 # - 'SQLITE': Logs all trades to an SQLite database inside the plugin folder.
 # - 'CSV': Logs all trades to daily CSV files inside the plugin folder.
+# Note: The "/shopkeeper history" command is current only supported for the
+# storage type 'SQLITE'.
 trade-log-storage: 'DISABLED'
 
 # Players can trigger many equal trades in quick succession. For example, when
