@@ -43,6 +43,6 @@ By default, we merge successive equal trades for up to 15 seconds, but only if t
 
 ## Buffered Logging
 
-In order to not block the server's main thread with IO operations, the trade log is written asynchronously by another thread. Additionally, to further limit IO operations, we log the trades in batches by collecting the trades over a duration of 10 seconds before we write them to the trade log. This buffering duration cannot be configured.
+In order to not block the server's main thread with IO operations, the trade log is written asynchronously by another thread. Additionally, to further limit IO operations, we collect the trades over a duration of 10 seconds before we write them in a single batch to the trade log. This buffering duration cannot be configured.
 
 This buffering duration provides some reduction of IO operations on servers with lots of trades, while still being short enough to not delay the logging of trades, which would affect the user experience of other features such as the in-game or third-party trading histories: Depending on the configuration of trade merging (see above), it can take 10-25 seconds for trades to be written to the log and then show up in the in-game trading history.
