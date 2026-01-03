@@ -24,7 +24,7 @@
 * [[Selling Commands]]
 * [[Editor for regular villagers]]
 * [[Troubleshooting]]
-* [[Third‐Party Add‐On Plugins]]
+* [[Add‐On Plugins]]
 
 #### More Information
 
