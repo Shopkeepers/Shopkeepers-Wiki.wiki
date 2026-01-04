@@ -1,6 +1,6 @@
 Sometimes, a feature is either to specific to include directly into the Shopkeepers plugin, or I did not yet have the time to add something similar myself. The plugins listed here extend the functionality of the Shopkeepers plugin.
 
-There is no guarantee that these plugins are still maintained or up-to-date: You will need to check for yourself whether they are still compatible with the latest Shopkeepers version.
+There is no guarantee that these plugins are still maintained or up-to-date: You will need to check for yourself whether they are compatible with the latest Shopkeepers version.
 
 # Official Add-On Plugins
 
