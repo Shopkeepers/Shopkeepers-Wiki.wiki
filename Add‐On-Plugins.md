@@ -2,7 +2,7 @@ Sometimes, a feature is either to specific to include directly into the Shopkeep
 
 # Official Add-On Plugins
 
-In order to keep the maintenance effort of the core Shopkeepers plugin low, some features are implemented as additional add-on plugins. These are provided in a best-effort manner and may not always be up-to-date or regularly tested.
+In order to keep the maintenance effort of the core Shopkeepers plugin low, some features are implemented as separate add-on plugins. These plugins are provided in a best-effort manner and may not always be up-to-date or regularly tested.
 
 - [Shopkeepers-Dynmap](https://github.com/Shopkeepers/Shopkeepers-Dynmap): Adds shopkeeper markers to Dynmap.
 - [Shopkeepers-BlueMap](https://github.com/Shopkeepers/Shopkeepers-BlueMap): Adds shopkeeper markers to BlueMap.
