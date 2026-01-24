@@ -13,6 +13,7 @@ In order to keep the maintenance effort of the core Shopkeepers plugin low, some
 
 These plugins are maintained by other community members. If you run into issues while using any of these add-ons, try to first reproduce your problem without any add-ons before you report it.
 
+- [Pl3Markers](https://modrinth.com/plugin/pl3xmarkers): Adds shopkeepers markers to Pl3xMap.
 - [ShopkeepersEI](https://github.com/Reddishye/ShopkeepersEI): Update ExecutableItems inside shopkeepers when using the [`/shopkeepers updateItems`](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Commands#shopkeeper-updateitems) command.
 - [Shopkeepers-MMOItems](https://github.com/PlayZenka/Shopkeepers-MMOItems): Automatically update MMOItems inside shopkeepers to their latest configuration.
 - [Shopkeepers List](https://www.spigotmc.org/resources/shopkeepers-list-addon-for-shopkeepers-1-21-support.111014/): Adds commands and inventory-based GUIs to browse shops and find shops that trade a specific item.
