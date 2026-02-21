@@ -18,6 +18,9 @@ permissions:
     shopkeeper.debug:
         description: Toggle debug mode and access debugging commands
         default: op
+    shopkeeper.delete-unspawnable-shopkeepers:
+        description: Delete unspawnable shopkeepers via command
+        default: op
     shopkeeper.cleanup-citizen-shopkeepers:
         description: Delete invalid Citizen shopkeepers via command
         default: op
@@ -121,6 +124,9 @@ permissions:
     shopkeeper.hire:
         description: Allows hiring of shopkeepers
         default: true
+    shopkeeper.create:
+        description: Allows the creation of shopkeepers via command
+        default: op
     shopkeeper.bypass:
         description: Bypass player shop restrictions (access player shops of others)
         default: op
@@ -175,7 +181,7 @@ permissions:
     # https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html
     # The permissions use the lower case entity type name.
     # shopkeeper.entity.<mob-type>:
-    #   description: Create shopkeepers of the specific mob type
+    #   description: Create shopkeepers of the specific entity type
     #   default: false
 
     shopkeeper.trade-notifications.admin:
@@ -193,6 +199,7 @@ permissions:
             shopkeeper.help: true
             shopkeeper.reload: true
             shopkeeper.debug: true
+            shopkeeper.delete-unspawnable-shopkeepers: true
             shopkeeper.cleanup-citizen-shopkeepers: true
             shopkeeper.list.own: true
             shopkeeper.list.others: true
