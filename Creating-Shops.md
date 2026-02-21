@@ -63,7 +63,7 @@ For editing and setting up the trades of the newly created shop, see [[Editing S
 
 ### Creating player shops by command
 
-If enabled inside the [[config|Configuration]] (setting `create-player-shop-with-command`, disabled by default), you can also create player shops by using the **`/shopkeeper [shop type] [object type]`** command **while looking at a chest**. This will make the shopkeeper spawn at the targetted side of the chest.
+Players with the `shopkeeper.create` permission (default: `op`) can also create player shops by using the **`/shopkeeper [shop type] [object type]`** command **while looking at a chest**. This will make the shopkeeper spawn at the targeted side of the chest.
 
 If you aim at a block that is not a chest (or other type of supported container) while executing this command, and you don't explicitly specify a shop type, the plugin will assume that you try to create an admin shop.
 
