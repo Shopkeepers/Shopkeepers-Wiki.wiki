@@ -59,9 +59,13 @@ The executing player requires editing rights for the target shopkeeper.
 
 Removes the player's own shops (if no argument is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **`/shopkeeper confirm`**.
 
-#### `/shopkeeper give [player] [amount]`
+#### `/shopkeeper give [player] [shop-type] [object-type] [amount]`
 
 Gives the specified player the specified amount of shop creation items.
+
+If `shop-type` or `object-type` is specified, the created shop creation items can only be used to create shopkeepers of the respective type.
+
+`shop-type` only accepts player shop types.
 
 #### `/shopkeeper giveCurrency [player] ['base'|'high'] [amount]`
 
@@ -161,6 +165,10 @@ Deletes all shopkeepers and replaces them with corresponding vanilla villagers w
 Mob equipment is not preserved, because vanilla villagers can drop their equipment in certain situations, which might not be intended.
 
 This command requires all of the following permissions: `shopkeeper.debug`, `shopkeeper.remove-all.player`, `shopkeeper.remove-all.admin`
+
+#### `/shopkeeper deleteUnspawnableShopkeepers`
+
+Checks for shopkeepers that previously failed to spawn and optionally deletes them after confirmation.
 
 #### `/shopkeeper cleanupCitizenShopkeepers`
 
