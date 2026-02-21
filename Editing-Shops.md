@@ -2,10 +2,14 @@ Once you have [[created your shop|Creating-Shops]] (admin or player), there are 
 
 ## Opening the "Editor Window"
 
-By right-clicking on the shopkeeper while sneaking, you can open the shop's "Editor Window". This will look like a regular chest inventory, but it has a couple of special icons. Those represent buttons you can click to perform certain actions on the shopkeeper.
+By right-clicking on the shopkeeper while sneaking, you can open the shop's "Editor Window". This will look like a regular chest inventory, but it has a couple of special icons that either display information about the shopkeeper, or represent buttons you can click to perform certain actions on the shopkeeper.
 
 _Example of the (empty) admin shop editor window:_  
 [[images/setup/admin-shop-editor-empty.png]]
+
+### Closing the shop
+
+You can temporarily close the shop by clicking the banner item: Players cannot trade with or hire the shop while it is closed. This is for example useful if you are about to make changes to the shopkeeper and don't want players to interact with it until you are done. Click the banner item again to re-open the shop.
 
 ### Renaming the shop
 
@@ -39,7 +43,7 @@ When sign post shopkeepers are enabled inside the config, moving a sign shop obj
 
 ### Changing the mob equipment
 
-The visual appereance of shopkeepers that are represented by a mob can be further customized by editing their equipment.
+The visual appearance of shopkeepers that are represented by a mob can be further customized by editing their equipment.
 
 By default, the equipment can only be edited for mobs and slots that are known, at least for certain items, to visually affect the mob. If a mob is not visually affected by any equipment, the editor option to open the equipment editor is omitted.
 
