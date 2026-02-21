@@ -28,9 +28,12 @@ If you want to try out (**on your own risk**) if another mob type works as shopk
 Also, each of these enabled mob types can only be used if the player has the required permission node: `shopkeeper.entity.<mobtype>` (or `shopkeeper.entity.*` for access to all enabled mob types). Example: `shopkeeper.entity.villager`  
 By default, players are able to use all of the enabled mob types (permission `shopkeeper.entity.*`).
 
-Every shopkeeper entity's AI will be overwritten so that it doesn't wander away and is invulnerable to damage. It will also respawn or teleport back to its spawn location after a few seconds if it gets removed or teleported by another plugin, or if it gets somehow else bumped out of place.
+The AI of shopkeeper mobs is overwritten, so that it doesn't wander away, is invulnerable to damage and doesn't interfere with vanilla game mechanics. Shopkeepers are stationary: They don't move and are automatically respawned and teleported back to their original spawn location after a few seconds if they were somehow deleted or teleported, e.g. by another plugin.
 
-If you want to use other entity types you might want to try out Shopkeeper's integration with the Citizens plugin! You can find more information about that [[here|Citizens Shopkeepers]].
+Except for certain flying mobs (allay, bat, bee, chicken, blaze, ender dragon, ghast, happy ghast, parrot, phantom, vex, wither), the shopkeepers entities are affected by gravity and fall to the ground. This ensures that they don't float in midair even if they were placed 1-2 blocks above ground. However, if they end up further than that from their original spawn location, they periodically teleport back until their original spawn location is restored.  
+Shopkeeper mobs that are neither flying nor shulker cannot be placed in midair.
+
+If you want to use other entity types, you might want to try out Shopkeeper's integration with the Citizens plugin! You can find more information about that [[here|Citizens Shopkeepers]].
 
 ## Creating admin shops
 
