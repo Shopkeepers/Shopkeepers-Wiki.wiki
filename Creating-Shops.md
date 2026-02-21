@@ -39,7 +39,7 @@ If you want to use other entity types, you might want to try out Shopkeeper's in
 
 Admin shops have infinite supplies and can trade any items you want them to trade.
 
-To create an admin shop, just use the command **`/shopkeeper [object type]`** while looking at a (non-chest) block. A shopkeeper will be spawned at the block you are looking at.
+To create an admin shop, just use the command **`/shopkeeper [object type]`** while looking at a (non-chest) block. A shopkeeper is spawned at the block you are looking at.
 
 For editing the shop and setting up trades see [[Editing Shops]] and [[Admin Shop Setup]].
 
@@ -74,3 +74,11 @@ Players with the `shopkeeper.create` permission (default: `op`) can also create 
 If you aim at a block that is not a chest (or other type of supported container) while executing this command, and you don't explicitly specify a shop type, the plugin will assume that you try to create an admin shop.
 
 `[shop type]` and `[object type]` are optional. If not specified, then either your current selection (the one you made by right clicking with the shop-creation item in your hand), or the default will be used.
+
+## Unspawnable Shopkeepers
+
+Newly created shopkeepers that fail to spawn, e.g. when placed in a protected region and `bypass-spawn-blocking` is disabled (see [Configuration](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Configuration)), are immediately deleted again.
+
+We only automatically delete shopkeepers that fail to spawn immediately after creating them. We do not automatically delete shopkeepers that later fail to spawn, because this is potentially risky. However, each shopkeeper tracks if their last spawn attempt failed and during plugin startup we log a warning for each of them. As an admin, you can then either investigate those cases, or (not recommended) use the command `/shopkeeper deleteUnspawnableShopkeepers` (see [Commands](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Commands)) or the config setting `delete-unspawnable-shopkeepers` (default: `false`) to automatically delete them.
+
+Note: From brief testing, [[Citizens NPC shopkeepers|Citizens Shopkeepers]] seem to bypass region protection plugins like WorldGuard currently, since they don't call the usual Bukkit entity spawn events that WorldGuard listens to.
