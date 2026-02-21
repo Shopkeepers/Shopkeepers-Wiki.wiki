@@ -104,7 +104,7 @@ identify-shop-creation-item-by-tag: true
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
-config-version: 9
+config-version: 10
 # Determines the required config item data migrations. Do not edit manually!
 data-version: 4325
 # The initial debugging state of the plugin.
@@ -179,9 +179,24 @@ save-instantly: true
 # setting is enabled, or has been enabled in the past.
 ignore-failed-server-assumption-tests: false
 
-# If enabled, Shopkeepers tries to bypass other plugins that deny mob spawning
-# (e.g. land protection plugins).
+# If enabled, Shopkeepers tries to bypass other plugins that deny entity
+# spawning (e.g. land protection plugins).
 bypass-spawn-blocking: true
+# Whether to automatically delete all shopkeepers during plugin startup that
+# failed to spawn during their last spawn attempt.
+# This is disabled by default, because automatically deleting shopkeepers is
+# potentially risky: There might be ways for players to abuse this by somehow
+# causing shopkeepers of other players to fail to spawn. Or there might be a
+# bug in the plugin or server that occassionally prevents a shopkeeper from
+# spawning, or sporadic non-criticial reasons for why a shopkeeper failed to
+# spawned (e.g. some other plugin interfering, or the world not being loaded
+# currently).
+# It is therefore recommended to keep this disabled and instead periodically
+# check the server log for warnings about shopkeepers that failed to spawn: You
+# can then investigate these cases individually, or use the
+# '/shopkeepers deleteUnspawnableShopkeepers' command to manually delete these
+# shopkeepers.
+delete-unspawnable-shopkeepers: false
 # If enabled, Shopkeepers takes into account whether other plugins deny
 # interaction with the shopkeepers.
 check-shop-interaction-result: false
@@ -272,9 +287,6 @@ invert-shop-type-and-object-type-selection: false
 # shop creation item.
 deleting-player-shop-returns-creation-item: false
 
-# Whether to allow creating player shops with the /shopkeeper command.
-create-player-shop-with-command: false
-
 # Whether the selected container must have been recently placed by the player
 # who is attempting to create the shopkeeper.
 require-container-recently-placed: true
@@ -303,6 +315,12 @@ protect-containers: true
 # or pushing those minecarts into a protected region.
 # Item movement will always be allowed if the container protection is disabled.
 prevent-item-movement: true
+# Whether to prevent copper golems from interacting with protected copper chest
+# shop containers. If you disable this, you or your players will have to somehow
+# else protect the copper chest shop containers from unauthorized access by
+# players placing copper golems nearby. This setting has no effect if the
+# container protection is disabled.
+prevent-copper-golem-access: true
 # Whether to delete player shopkeepers when their container is broken.
 delete-shopkeeper-on-break-container: false
 
@@ -406,30 +424,40 @@ enabled-living-shops:
 - ZOMBIE_VILLAGER
 - ZOMBIFIED_PIGLIN
 
-# Whether shopkeeper mobs shall not be affected by gravity.
+# Whether to allow the creation of end crystal shops.
+enable-end-crystal-shops: true
+# Whether to allow placing end crystal shops in the end.
+# Disabled by default, because end crystal shops might have unexpected effects in the end, such as
+# affecting dragon fights (they, for example, heal nearby ender dragons).
+# Changes to this setting do no affect already existing shops.
+allow-end-crystal-shops-in-the-end: false
+
+# Whether shopkeeper entities shall not be affected by gravity.
 disable-gravity: false
-# The range in chunks around players in which shopkeeper mobs will be affected
-# by gravity. Setting this too high may have a negative impact on performance.
-# And setting it below the server's entity tracking range will result in
-# players being able to see mobs floating in mid-air until they get close
-# enough. A value of 0 will limit the gravity to mobs within chunks that
-# contain a player. This has no effect if gravity is disabled.
+# The range in chunks around players in which shopkeeper entities will be
+# affected by gravity. This has no effect if gravity is disabled.
+# Setting this too high may have a negative impact on performance. And setting
+# it below the server's entity tracking range will result in players being able
+# to see entities floating in mid-air until they get close enough.
+# A value of 0 will limit the gravity to entities within chunks that contain a
+# player.
 gravity-chunk-range: 4
 
-# The number of Minecraft ticks between behavior updates of shopkeeper mobs.
+# The number of Minecraft ticks between behavior updates of shopkeeper
+# entities.
 # This controls the rate at which we update the gravity and AI of shopkeeper
-# mobs. Values above 1 indicate a reduced tick rate and result in a less
+# entities. Values above 1 indicate a reduced tick rate and result in a less
 # smooth, less reactive, and possibly slower behavior in comparison to the
 # behavior of mobs in vanilla Minecraft.
 # In order to compensate for a reduced tick rate some activities may be scaled
 # accordingly. This ensures, for example, that mobs still rotate their head at
-# the same speed towards nearby players, or that mobs still fall at the same
-# speed when being affected by gravity.
+# the same speed towards nearby players, or that entities still fall at the
+# same speed when being affected by gravity.
 # Consequently, a reduced tick rate is less performance-intensive in total, but
 # may on the other hand be slightly more performance-intensive per individual
 # behavior update.
 # Values above 3 are clearly noticeable and offer little additional benefit.
-mob-behavior-tick-period: 3
+entity-behavior-tick-period: 3
 
 # Whether shulker shopkeepers shall peek when a player is nearby.
 shulker-peek-if-player-nearby: true
@@ -442,10 +470,10 @@ slime-max-size: 5
 # The maximum size of magma cube shopkeepers. Must be a value in the range of 1 to 10.
 magma-cube-max-size: 5
 
-# Whether mob shopkeepers make sounds.
-silence-living-shop-entities: true
+# Whether shopkeeper entities make sounds.
+silence-shop-entities: true
 
-# Whether to show nameplates of mob shopkeepers.
+# Whether to show nameplates of entity shopkeepers.
 show-nameplates: true
 # Whether to always show nameplates. If disabled, nameplates will only be shown
 # when looking directly at the shopkeeper.
@@ -587,11 +615,16 @@ previous-page-item: 'minecraft:writable_book'
 next-page-item: 'minecraft:writable_book'
 current-page-item: 'minecraft:writable_book'
 trade-setup-item: 'minecraft:paper'
+shop-information-item: 'minecraft:paper'
 
 # The item that players can rename and then use as a substitute for items they
 # don't have yet when they set up their trade offers or mob equipment.
 # Set this to AIR to disable the use of placeholder items.
 placeholder-item: 'minecraft:paper'
+
+# The editor items to represent the shop's open and closed states.
+shop-open-item: 'minecraft:green_banner'
+shop-closed-item: 'minecraft:red_banner'
 
 # The item used for the set-name button, and the naming item (if enabled).
 name-item: 'minecraft:name_tag'
@@ -630,23 +663,44 @@ delete-item: 'minecraft:bone'
 
 # Whether to prevent trading with non-shopkeeper villagers.
 disable-other-villagers: false
+# The names of the worlds affected by 'disable-other-villagers', or empty to
+# affect all worlds.
+disable-other-villagers-worlds: []
 # Whether to block regular non-shopkeeper villagers from spawning. Villagers
 # spawned by plugins, spawn eggs, mob spawners or by curing zombie villagers
 # are however not affected by this.
 block-villager-spawns: false
+# The names of the worlds affected by 'block-villager-spawns', or empty to
+# affect all worlds.
+block-villager-spawns-worlds: []
 # Whether to prevent curing of zombie villagers.
 disable-zombie-villager-curing: false
+# The names of the worlds affected by 'disable-zombie-villager-curing', or
+# empty to affect all worlds.
+disable-zombie-villager-curing-worlds: []
 # Whether non-shopkeeper villagers can be hired.
 hire-other-villagers: false
+# The names of the worlds affected by 'hire-other-villagers', or empty to
+# affect all worlds.
+hire-other-villagers-worlds: []
 
 # Whether to prevent trading with non-shopkeeper wandering traders.
 disable-wandering-traders: false
+# The names of the worlds affected by 'disable-wandering-traders', or empty to
+# affect all worlds.
+disable-wandering-traders-worlds: []
 # Whether to block non-shopkeeper wandering traders and trader llamas from
 # spawning. Wandering traders and trader llamas spawned by plugins, spawn eggs
 # or mob spawners are however not affected by this.
 block-wandering-trader-spawns: false
+# The names of the worlds affected by 'block-wandering-trader-spawns', or empty
+# to affect all worlds.
+block-wandering-trader-spawns-worlds: []
 # Whether non-shopkeeper wandering traders can be hired.
 hire-wandering-traders: false
+# The names of the worlds affected by 'hire-wandering-traders', or empty to
+# affect all worlds.
+hire-wandering-traders-worlds: []
 
 # Whether regular villagers can be edited by sneaking and right-clicking.
 edit-regular-villagers: false
