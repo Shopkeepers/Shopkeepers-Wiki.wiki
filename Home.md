@@ -38,7 +38,6 @@ If you encounter any issues or mistakes while reading the wiki, consider letting
 
 * [All contributors!](https://github.com/Shopkeepers/Shopkeepers/graphs/contributors)
 * MasterMithrandir for creating the current logo!
-* cube-nation.de for hosting the maven repository and development builds
 
 ### Donations
 
@@ -57,6 +56,7 @@ If you like this plugin, consider supporting its developers by making a donation
 | Dimo (Beyond Vanilla) | RefugiaCraft | Frilioth |
 | Tabletopcheese / Ghostmuffin | Observant Minecraft Server | Ren B. |
 | BadWolfMC | Michael M. | Alejandro A. |
+| Michael B. | | |
 
 ### Want to help?
 
