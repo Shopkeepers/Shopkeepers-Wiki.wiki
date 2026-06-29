@@ -104,7 +104,7 @@ identify-shop-creation-item-by-tag: true
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
-config-version: 10
+config-version: 11
 # Determines the required config item data migrations. Do not edit manually!
 data-version: 4325
 # The initial debugging state of the plugin.
@@ -123,8 +123,8 @@ debug: false
 # - 'visualize-shopkeeper-ticks': Visualizes the ticking activities of
 #    shopkeepers in-game.
 # - 'commands': Enables additional commands related debugging output.
-# - 'owner-name-updates': Logs information when updating stored shop owner
-#    names.
+# - 'player-name-updates': Logs information when updating stored player names,
+#    such as of shop owners or shop members.
 # - 'item-migrations': Logs whenever a shopkeeper performs item migrations
 #    (e.g. for trade offers).
 # - 'item-updates': Logs whenever items are updated via the UpdateItemEvent.
@@ -135,6 +135,8 @@ debug: false
 #    text is sent.
 # - 'unsafe-teleports': Logs additional debug output whenever a teleport is
 #    considered unsafe.
+# - 'shopkeeper-dirty': Logs additional debug output whenever a shopkeeper's
+#    data is marked as 'dirty'.
 debug-options: []
 # Whether to report anonymous usage statistics to https://bStats.org
 # All reported information can be found here:
@@ -406,6 +408,7 @@ enabled-living-shops:
 - SQUID
 - STRAY
 - STRIDER
+- SULFUR_CUBE
 - TADPOLE
 - TRADER_LLAMA
 - TROPICAL_FISH
@@ -469,6 +472,8 @@ shulker-peek-height: 0.3
 slime-max-size: 5
 # The maximum size of magma cube shopkeepers. Must be a value in the range of 1 to 10.
 magma-cube-max-size: 5
+# The maximum size of sulfur cube shopkeepers. Must be a value in the range of 1 to 10.
+sulfur-cube-max-size: 5
 
 # Whether shopkeeper entities make sounds.
 silence-shop-entities: true
@@ -490,6 +495,8 @@ default-citizen-npc-type: 'PLAYER'
 # By enabling this setting, and configuring the Citizens command permissions
 # for your players accordingly, you can allow shop owners to use the commands
 # of the Citizens plugin to edit the Citizens NPCs of their NPC shopkeepers.
+# Citizens NPCs only support a single owner, so any other shop members are not
+# registered as the NPC owner and can therefore not edit the NPC via Citizens.
 set-citizen-npc-owner-of-player-shops: false
 # Whether to make shopkeeper Citizens NPCs pushable by fluids (true), unpushable by fluids (false),
 # or not modify their current behavior ("undefined").
@@ -624,16 +631,18 @@ placeholder-item: 'minecraft:paper'
 
 # Whether to allow shop owners to close their shops.
 enable-closing-of-player-shops: true
-# When enable-closing-of-player-shops is disabled, this controls whether to automatically re-open
-# any currently closed player shops. This has no effect if enable-closing-of-player-shops is
-# enabled.
-# However, since we do not track whether a shop was closed by a shop owner or via the API, this also
-# effectively disables the closing of player shops via the API or when restoring shop snapshots. If
-# you want shops to still be closable via the API or when restoring snapshots, you can temporarily
-# enable this setting after having disabled enable-closing-of-player-shops, restart the server to
-# update all player shops, and then disable this setting again. However, be aware that the open
-# state in any previously captured shop snapshots is not automatically updated: This setting is only
-# taken into account at the time a snapshot is restored.
+# When enable-closing-of-player-shops is disabled, this controls whether to
+# automatically re-open any currently closed player shops. This has no effect
+# if enable-closing-of-player-shops is enabled.
+# However, since we do not track whether a shop was closed by a shop owner or
+# via the API, this also effectively disables the closing of player shops via
+# the API or when restoring shop snapshots. If you want shops to still be
+# closable via the API or when restoring snapshots, you can temporarily enable
+# this setting after having disabled enable-closing-of-player-shops, restart
+# the server to update all player shops, and then disable this setting again.
+# However, be aware that the open state in any previously captured shop
+# snapshots is not automatically updated: This setting is only taken into
+# account at the time a snapshot is restored.
 force-open-player-shops: true
 # The editor items to represent the shop's open and closed states.
 shop-open-item: 'minecraft:green_banner'
@@ -643,20 +652,37 @@ shop-closed-item: 'minecraft:red_banner'
 name-item: 'minecraft:name_tag'
 
 # Whether to enable the equipment editor for all mobs and all equipment slots.
-# By default, the equipment can only be edited for mobs and slots that are known, at least for
-# certain items, to visually affect the mob. Enabling this setting can for example be useful for
-# testing purposes, e.g. when new mobs are added to the game, or when existing mobs start to support
-# additional equipment slots.
-# Certain shop objects, such as for example horses (armor) or llamas (carpet), provide dedicated
-# editor buttons to edit certain equipment. This setting also enables the equipment editor for these
-# mobs and slots. Any non-empty equipment specified via the equipment editor overrides the equipment
-# of these dedicated editor buttons.
+# By default, the equipment can only be edited for mobs and slots that are
+# known, at least for certain items, to visually affect the mob. Enabling this
+# setting can for example be useful for testing purposes, e.g. when new mobs
+# are added to the game, or when existing mobs start to support additional
+# equipment slots.
+# Certain shop objects, such as for example horses (armor) or llamas (carpet),
+# provide dedicated editor buttons to edit certain equipment. This setting also
+# enables the equipment editor for these mobs and slots. Any non-empty
+# equipment specified via the equipment editor overrides the equipment of these
+# dedicated editor buttons.
 enable-all-equipment-editor-slots: false
 
 # Whether to allow shop owners to move their shops.
 enable-moving-of-player-shops: true
 # The item used for the move button.
 move-item: 'minecraft:ender_pearl'
+
+# The maximum number of players that shop owners can give access to their shop.
+# A value of 0 disables player shop members: The shop members option is removed
+# from the player shop editor and any existing shop members lose their access.
+# The maximum supported value is 36.
+max-members-per-shop: 9
+# Whether to allow shop members to have full access to the shop, which includes
+# access permissions that are usually limited to the shop owner, such as the
+# ability to edit shop members or delete the shop.
+# If disabled, any members with full access are downgraded to editor access.
+allow-members-with-full-access: true
+# The item used for the player shop members editor button.
+members-item: 'minecraft:player_head'
+# The item used for the add-member shop editor button.
+add-member-item: 'minecraft:name_tag'
 
 # Whether the editor menu of player shops contains an option to open the shop's
 # container.
@@ -738,13 +764,14 @@ hire-require-creation-permission: true
 # Trading
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
-# Whether to prevent players from trading with their own shopkeepers. Keeping
-# this enabled is recommended.
+# Whether to prevent players from trading with shopkeepers they own or are a
+# member of. It is recommended to keep this enabled.
 prevent-trading-with-own-shop: true
-# With this enabled player shopkeepers don't trade while their owner is online.
-# This might be useful for role-playing servers that want to force players to
-# trade with each other directly while they are online.
-prevent-trading-while-owner-is-online: false
+# When enabled, player shopkeepers don't trade while their owner or any other
+# shop member is online. This might be useful for role-playing servers that
+# want to force players to trade with each other directly while they are
+# online.
+prevent-trading-while-member-is-online: false
 # In some situations, Minecraft allows the trading of items even if they do not
 # fully match (e.g. villagers accept items with additional metadata). With this
 # setting enabled, the Shopkeepers plugin will always check that the traded
@@ -812,11 +839,12 @@ notify-players-about-trades: false
 # this to an empty String to disable the sound effect.
 trade-notification-sound: ""
 
-# Whether to inform shop owners about trades that take place in their shops.
-notify-shop-owners-about-trades: true
-# This sound effect is played when a shop owner receives a trade notification.
+# Whether to inform shop owners and other members about trades that take place
+# at their shops.
+notify-shop-members-about-trades: true
+# This sound effect is played when a shop member receives a trade notification.
 # Set this to an empty String to disable the sound effect.
-shop-owner-trade-notification-sound:
+shop-member-trade-notification-sound:
   sound: 'minecraft:entity.experience_orb.pickup'
   volume: 0.25
 
