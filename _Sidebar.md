@@ -12,7 +12,7 @@
 * [[Editing Shops]]
 * [[Admin Shop Setup]]
 * [[Player Shop Setup]]
-* [[Additional-Player-Shop-Members]]
+* [[Additional Player Shop Members]]
 * [[Placeholder Items]]
 * [[Citizens Shopkeepers]]
 
