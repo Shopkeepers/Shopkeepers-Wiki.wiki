@@ -66,6 +66,14 @@ Additional notes:
 
 If you want to delete the shopkeeper, you can click on the bone in the bottom-right corner. Be careful, there is no undo!
 
+### Player shops: Open the shop container
+
+Only for player shops: Click the chest item inside the editor to remotely open the container that contains the shop's stock.
+
+### Player shops: Add additional members
+
+Only for player shops: Click the head item to open the shop members menu that allows you to add and manage additional shop members. See [[Additional Player Shop Members]].
+
 ## Setting up trades
 
 The setup of trades works differently for each shop type. Information on that can be found at [[Admin Shop Setup]] and [[Player Shop Setup]].
