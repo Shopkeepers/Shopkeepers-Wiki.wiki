@@ -81,7 +81,7 @@ Click the chest item to remotely open the container that contains the shop's sto
 
 ### Toggle trade notifications
 
-Click the bell item to toggle trade notification for this shop.
+Click the bell item to toggle trade notifications for this shop. See also [[Trade Notifications]].
 
 ### Add additional members
 
