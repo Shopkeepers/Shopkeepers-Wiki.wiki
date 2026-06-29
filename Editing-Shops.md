@@ -7,8 +7,10 @@ By right-clicking on the shopkeeper while sneaking, you can open the shop's "Edi
 _Example of the (empty) admin shop editor window:_  
 [[images/setup/admin-shop-editor-empty.png]]
 
-_Example of the player selling shop editor window:_  
+_Example of a player selling shop editor window for a villager shop object:_  
 <img height="300" alt="image" src="https://github.com/user-attachments/assets/bd363978-b76a-4de5-8147-e29fb00104f8" />
+
+## Common Editor Options
 
 ### Closing the shop
 
@@ -69,13 +71,21 @@ Additional notes:
 
 If you want to delete the shopkeeper, you can click on the bone in the bottom-right corner. Be careful, there is no undo!
 
-### Player shops: Open the shop container
+## Player Shop Editor Options
 
-Only for player shops: Click the chest item inside the editor to remotely open the container that contains the shop's stock.
+These editor options are only available for player shops.
 
-### Player shops: Add additional members
+### Open the shop container
 
-Only for player shops: Click the head item to open the shop members menu that allows you to add and manage additional shop members. See [[Additional Player Shop Members]].
+Click the chest item to remotely open the container that contains the shop's stock.
+
+### Toggle trade notifications
+
+Click the bell item to toggle trade notification for this shop.
+
+### Add additional members
+
+Click the head item to open the shop members menu that allows you to add and manage additional shop members. See [[Additional Player Shop Members]].
 
 ## Setting up trades
 
