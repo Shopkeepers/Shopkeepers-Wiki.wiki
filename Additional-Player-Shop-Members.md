@@ -2,11 +2,11 @@ As the shop owner, you can allow other players to help you manage your shop.
 
 ## Editor
 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/8b3c6af4-4f22-45dd-9d01-3c6a2c4570d7" />
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/8b3c6af4-4f22-45dd-9d01-3c6a2c4570d7" />
 
 Inside the player shop editor, click the player head item to open the shop members list: This view lists all current shop members (besides yourself) and allows you to manage the existing members or add new members.
 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/5a6f3278-bf02-4a4a-a717-db4490ffdda6" />
+<img height="90" alt="image" src="https://github.com/user-attachments/assets/5a6f3278-bf02-4a4a-a717-db4490ffdda6" />
 
 ### Add Members
 
@@ -14,11 +14,11 @@ By default, you can add up `9` additional members to your shop.
 
 To add a new member, click the nametag item and then enter the name or the unique id of the player in chat.
 
-<img height="200" alt="image" src="https://github.com/user-attachments/assets/1804da79-6331-4365-95b6-556edb5a94b3" />
+<img height="150" alt="image" src="https://github.com/user-attachments/assets/1804da79-6331-4365-95b6-556edb5a94b3" />
 
 ### Member Access Levels
 
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/acf8b2cd-8a0e-4a0e-8d2f-20a944b451da" />
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/acf8b2cd-8a0e-4a0e-8d2f-20a944b451da" />
 
 Left/Right-click a member in the list to cycle through their access level: The access level defines what the player can access and edit.
 
