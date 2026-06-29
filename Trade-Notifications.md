@@ -1,14 +1,14 @@
 There are two types of trade notifications:
-* Notifications for shop owners about trades that take place in their own shops
+* Notifications for shop owners and members about trades that take place in their own shops
 * General trade notifications for all players with certain permission nodes
 
-In order to avoid that a player receives two notifications for the same trade, the shop owner notifications take precedence over the general trade notifications if both types of notifications are enabled.
+In order to avoid that a player receives two notifications for the same trade, the shop member notifications take precedence over the general trade notifications if both types of notifications are enabled.
 
-## Shop Owner Trade Notifications
+## Shop Member Trade Notifications
 
-These notifications can be enabled inside the config with the setting `notify-shop-owners-about-trades` (default: enabled).
+These notifications can be enabled inside the config with the setting `notify-shop-members-about-trades` (default: enabled).
 
-An option inside the shopkeeper editor allows shop owners to disable the trade notifications for specific shopkeepers. This option is only available for player shops and only affects the trade notifications that are sent to the shop owner, not the general trade notifications that may be sent to other players.
+An option inside the shopkeeper editor allows shop members to disable the trade notifications for specific shopkeepers. This option is only available for player shops and only affects the trade notifications that are sent to the shop members, not the general trade notifications that may be sent to other players.
 
 ## General Trade Notifications
 
@@ -20,7 +20,7 @@ These notifications can be enabled with the setting `notify-players-about-trades
 
 The trade notification messages can be changed by creating a custom language file. See [[Language Files]] on how to do that. There are different sets of trade notification messages for different trade variations and contexts. The default messages do not make use of all of these variations, but this should provide a lot of flexibility when adjusting the messages.
 
-Additionally, the config settings `trade-notification-sound` (disabled by default) and `shop-owner-trade-notification-sound` allow the setup of sound effects that are played whenever a trade notification is received. These sound effects can be disabled by setting these settings to an empty String inside the config.
+Additionally, the config settings `trade-notification-sound` (disabled by default) and `shop-member-trade-notification-sound` allow the setup of sound effects that are played whenever a trade notification is received. These sound effects can be disabled by setting these settings to an empty String inside the config.
 
 ## Avoiding Spam
 
