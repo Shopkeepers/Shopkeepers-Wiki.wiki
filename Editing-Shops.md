@@ -7,6 +7,9 @@ By right-clicking on the shopkeeper while sneaking, you can open the shop's "Edi
 _Example of the (empty) admin shop editor window:_  
 [[images/setup/admin-shop-editor-empty.png]]
 
+_Example of the player selling shop editor window:_  
+<img height="300" alt="image" src="https://github.com/user-attachments/assets/bd363978-b76a-4de5-8147-e29fb00104f8" />
+
 ### Closing the shop
 
 You can temporarily close the shop by clicking the banner item: Players cannot trade with or hire the shop while it is closed. This is for example useful if you are about to make changes to the shopkeeper and don't want players to interact with it until you are done. Click the banner item again to re-open the shop.
