@@ -31,7 +31,11 @@ Toggles trade notifications on and off during the current game session.
 
 #### `/shopkeeper list [player|'admin'|'all'] [page]`
 
-Lists the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, or all admin shops. The listing is divided into pages.
+Lists the player's own shops (if no player nor `'admin'` is specified), the shops of a specified player, or all admin shops. The listing is divided into pages. If player shop expiration is enabled, this also includes information about the remaining time until shop expiration.
+
+#### `/shopkeeper expiration [player]`
+
+List the own / specified player's shopkeepers that are about to expire next.
 
 #### `/shopkeeper history [player|'all'|'self'] [shop=...|owner=...|'own'|'player'|'admin'|'all'] [page]`
 
@@ -55,9 +59,13 @@ Removes the specified shopkeeper. You have to either look at the shop to remove,
 
 The executing player requires editing rights for the target shopkeeper.
 
+It is not possible to remove a hired shopkeeper, unless the executing player has the `shopkeeper.bypass` permission.
+
 #### `/shopkeeper removeAll [player|'player'|'admin']`
 
 Removes the player's own shops (if no argument is specified), the shops of a specified player, all player shops, or all admin shops. The command needs to be confirmed by the player via **`/shopkeeper confirm`**.
+
+It is not possible to remove hired shopkeepers, unless the executing player has the `shopkeeper.bypass` permission.
 
 #### `/shopkeeper give [player] [shop-type] [object-type] [amount]`
 
@@ -89,9 +97,11 @@ The executing player requires editing rights for the target shopkeeper.
 
 #### `/shopkeeper transfer <newOwner>`
 
-Transfers ownership of the targeted shopkeeper to another player.
+Transfers ownership of the targeted shopkeeper to another player. If the shop is currently for hire, this also marks the shop as hired, similar as if the new owner has just hired the shop. However, any previous trading offers are preserved.
 
 The executing player requires editing rights for the target shopkeeper.
+
+If the new owner is online, they are informed about the newly acquired shop.
 
 #### `/shopkeeper setTradePerm [shop] <permission|'-'|'?'>`
 
@@ -109,7 +119,13 @@ See [Selling Commands](https://github.com/Shopkeepers/Shopkeepers-Wiki/wiki/Sell
 
 #### `/shopkeeper setForHire [shop]`
 
-Sets the targeted player shopkeeper for sale. Hold the hiring cost in your hand and look at a shopkeeper or chest owned by a shopkeeper when you use this command. This will allow another player to pay the hiring cost and gain ownership of that shopkeeper.
+Offers the targeted player shopkeeper for hire. Hold the hiring cost item in your hand and look at a shopkeeper or shop container when you use this command. This allows another player to pay the hiring cost to gain (limited) ownership of that shopkeeper.
+
+The executing player requires editing rights for the target shopkeeper. Primarily meant for admins to set up shopkeepers in a market area that can then be hired by other players.
+
+#### `/shopkeeper setNotForHire [shop]`
+
+Stops offering the targeted player shopkeeper for hire. Look at a shopkeeper or shop container when you use this command.
 
 The executing player requires editing rights for the target shopkeeper.
 
