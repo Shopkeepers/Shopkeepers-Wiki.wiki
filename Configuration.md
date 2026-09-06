@@ -104,7 +104,7 @@ identify-shop-creation-item-by-tag: true
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 
 # Determines the required config migrations. Do not edit manually!
-config-version: 11
+config-version: 12
 # Determines the required config item data migrations. Do not edit manually!
 data-version: 4325
 # The initial debugging state of the plugin.
@@ -293,10 +293,16 @@ deleting-player-shop-returns-creation-item: false
 # who is attempting to create the shopkeeper.
 require-container-recently-placed: true
 # The maximum distance a player shopkeeper can be placed from its backing
-# container. This cannot be set to a value greater than 50.
+# container(s).
+# This cannot be set to a value greater than 50: The shop containers are meant
+# to be nearby so that they are loaded when a player interacts with the shop.
 max-container-distance: 15
 # The default maximum number of shops a player can have. Set to -1 to disable
 # this limit.
+# Shops that are currently for hire do not count towards this limit: They are
+# waiting to be hired by another player and cannot be traded with in the
+# meantime. This also allows the owner of an expired shop that reverted to its
+# for-hire state to create new shops, or hire the expired shop again.
 max-shops-per-player: -1
 # A list of permission nodes that can be used to set the maximum number of
 # shops a specific player or group of players can have. Use the permission node
@@ -306,15 +312,19 @@ max-shops-per-player: -1
 max-shops-perm-options: 5,15,25
 
 # Whether to protect player shop containers from being accessed or broken. It
-# is usually recommended keeping this enabled.
+# is usually recommended to keep this enabled.
+# Owners and members of hired shops can access the shop containers, but are
+# otherwise affected by the protection as well, i.e. they cannot break or place
+# blocks next to the containers of hired shops. Disabling this setting also
+# disables the protection of hired shop containers.
 protect-containers: true
 # Whether to prevent item movements from and to protected shop containers (via
 # hoppers, droppers, etc.). If you disable this, you and your players will have
-# to somehow else protect their shop container from unauthorized players who may
-# maliciously insert or extract items. This can be rather tricky even for land
-# protection plugins, because items can also be extracted via hopper minecarts.
-# Your land protection plugin would need to prevent other players from placing
-# or pushing those minecarts into a protected region.
+# to somehow else protect their shop containers from unauthorized players who
+# may maliciously insert or extract items. This can be rather tricky even for
+# land protection plugins, because items can also be extracted via hopper
+# minecarts. Your land protection plugin would need to prevent other players
+# from placing or pushing those minecarts into a protected region.
 # Item movement will always be allowed if the container protection is disabled.
 prevent-item-movement: true
 # Whether to prevent copper golems from interacting with protected copper chest
@@ -323,14 +333,62 @@ prevent-item-movement: true
 # players placing copper golems nearby. This setting has no effect if the
 # container protection is disabled.
 prevent-copper-golem-access: true
-# Whether to delete player shopkeepers when their container is broken.
+# Whether to delete player shopkeepers when their last container is broken.
+# This also deletes player shopkeepers that somehow ended up without any
+# container (e.g. save data modified or container removed via the API).
+# This also applies to hired shops: Breaking their last container deletes them
+# instead of restoring their for-hire state. However, unless
+# 'protect-containers' is disabled, shop owners and members are not able to
+# break the containers of their hired shops.
 delete-shopkeeper-on-break-container: false
 
-# If enabled (set to a value greater than 0), Shopkeepers will check for and
-# remove the shops of inactive players once every plugin start. This setting
-# determines how many days ago a player's last login has to be in order for the
-# player to be considered inactive.
+# If set to a value greater than 0, the plugin will periodically check for and
+# remove the shops of inactive players. This setting determines how many days
+# ago a player's last login has to be in order for them to be considered
+# inactive.
+# If 'hired-player-shop-expiration-days' is enabled, hired shops of inactive
+# players are restored to their for-hire state instead of being deleted.
 player-shopkeeper-inactive-days: 0
+
+# *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
+# Player Shop Expiration
+# *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
+
+# If enabled (set to a value greater than 0), player shopkeepers are deleted
+# after the configured number of days.
+# This only applies to non-hired shopkeepers. For hired shopkeepers, see
+# setting 'hired-player-shop-expiration-days' instead.
+# Expiration is measured from when the shop was created, hired, or otherwise
+# acquired. Changes to the shop owner or hire state reset the expiration.
+# The expiration duration is only an estimate. The actual shop expiration can
+# be delayed by several minutes.
+# When a shopkeeper is deleted due to expiration, the shop containers and their
+# content remain in the world, but are no longer protected.
+# Be careful when reducing this duration on an existing server: Shops that are
+# already older than the new duration will expire within the next few minutes,
+# without any prior expiration notifications.
+player-shop-expiration-days: 0
+# Like 'player-shop-expiration-days', but only applies to hired shopkeepers.
+# When the hired shopkeeper expires, instead of being deleted, it reverts back
+# to the 'for-hire' state. The previous owner can still access the shop
+# containers until another player hires the shopkeeper.
+hired-player-shop-expiration-days: 0
+
+# Whether to inform shop owners and other members about their shops that are
+# about to expire. Online players are notified at the configured thresholds
+# (see 'player-shop-expiration-notification-thresholds') as the expiration
+# approaches. Players are notified at most once per shop and threshold.
+# Regardless of this setting, players are always informed about a shop's
+# expiration when they create, hire, or are transferred a shop, and when one of
+# their shops expires while they are online.
+notify-shop-members-about-expiration: true
+# The thresholds in minutes before expiration at which shop members are
+# reminded about an approaching expiration, as a comma-separated list.
+# These thresholds are only estimates. The actual notifications can be delayed
+# by several minutes. Thresholds below 5 minutes might have no effect.
+# Default: 7 days, 3 days, 1 day, 12 hours, 1 hour, and 10 minutes before
+# expiration.
+player-shop-expiration-notification-thresholds: "10080,4320,1440,720,60,10"
 
 # *~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*
 # Shop (Object) Types
@@ -612,8 +670,11 @@ book-empty-trade-item2: 'minecraft:gray_stained_glass_pane'
 book-empty-item1: 'minecraft:barrier'
 book-empty-item2: 'minecraft:barrier'
 
-# The number of pages that can be filled with trades. The maximum is 10.
+# The number of pages that can be filled with trades in admin shops and the villager editor.
+# The maximum is 10.
 max-trades-pages: 5
+# The number of pages that can be filled with trades in player shops. The maximum is 10.
+max-player-shop-trades-pages: 5
 
 # The items used for the buttons and icons in the trades page row.
 # The display name and lore of these items get set via the corresponding
@@ -684,11 +745,25 @@ members-item: 'minecraft:player_head'
 # The item used for the add-member shop editor button.
 add-member-item: 'minecraft:name_tag'
 
-# Whether the editor menu of player shops contains an option to open the shop's
-# container.
-enable-container-option-on-player-shop: true
-# The item used for the 'open container' editor button.
+# The maximum number of containers a single player shop can use. Double chests
+# count as a single container.
+# Must be at least 1. The maximum supported value is 36.
+# Prefer a small value: Additional containers have a performance impact, e.g.
+# when processing trades.
+# When this setting is reduced, existing shops still use all their previously
+# added containers, but no new containers can be added. When set to 1, all
+# existing containers are treated as type "stock-and-earnings".
+# If set to 1 and a shop only has a single container, the editor shows that
+# single container instead of a button to open the containers menu.
+max-containers-per-player-shop: 9
+# The item used to represent shop containers in the editor.
 container-item: 'minecraft:chest'
+# The item used for the add-container shop editor button.
+add-container-item: 'minecraft:lime_stained_glass_pane'
+# Whether players can remotely open the inventory of shop containers from the
+# shop editor. If disabled, the shop containers are still shown in the editor,
+# but they cannot be opened.
+enable-player-shop-open-container: true
 
 # The item used for the trade notifications editor button in player shops.
 trade-notifications-item: 'minecraft:bell'
