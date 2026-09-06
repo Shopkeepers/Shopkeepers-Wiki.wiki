@@ -20,6 +20,9 @@
 
 #### Other Features
 
+* [[Hiring Player Shops]]
+* [[Player Shop Expiration]]
+* [[Player Inactivity]]
 * [[Trade Logging]]
 * [[Trade Notifications]]
 * [[Selling Commands]]
