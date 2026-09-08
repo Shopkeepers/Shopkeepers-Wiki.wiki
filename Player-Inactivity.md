@@ -1,6 +1,8 @@
 The plugin can automatically clean up the shops of players who have not logged in for a long time. This feature is **disabled by default**.
 
-## [[Configuration]]
+## Configuration
+
+See [[Configuration]] for details. Relevant settings:
 
 * `player-shopkeeper-inactive-days` (default: `0`, disabled): The number of days a player's last login has to be in the past for them to be considered inactive.
 
