@@ -20,7 +20,7 @@
 
 #### Other Features
 
-* [[Hiring Player Shops]]
+* [[Hireable Player Shops]]
 * [[Player Shop Expiration]]
 * [[Player Inactivity]]
 * [[Trade Logging]]
