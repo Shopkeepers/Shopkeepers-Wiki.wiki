@@ -16,7 +16,7 @@ Only the activity of the shop owner matters. The activity of other [[shop member
 
 Normal player shops are deleted. Their containers and contents remain in the world, but they are no longer protected by the plugin.
 
-If `hired-player-shop-expiration-days` is enabled, hired shops revert to the for-hire state instead of being deleted. Any shops that are already for hire are not affected by this feature. The inactive player remains the shop owner until the shop is hired. See [[Hiring Player Shops]] and [[Player Shop Expiration]].
+If `hired-player-shop-expiration-days` is enabled, hired shops revert to the for-hire state instead of being deleted. Any shops that are already for hire are not affected by this feature. The inactive player remains the shop owner until the shop is hired. See [[Hireable Player Shops]] and [[Player Shop Expiration]].
 
 Every deletion and for-hire reversion is logged to the server log.
 
