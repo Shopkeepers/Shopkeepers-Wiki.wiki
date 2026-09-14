@@ -56,7 +56,7 @@ If you like this plugin, consider supporting its developers by making a donation
 | Dimo (Beyond Vanilla) | RefugiaCraft | Frilioth |
 | Tabletopcheese / Ghostmuffin | Observant Minecraft Server | Ren B. |
 | BadWolfMC | Michael M. | Alejandro A. |
-| Michael B. | | |
+| Michael B. | Anton J. | |
 
 ### Want to help?
 
