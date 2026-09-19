@@ -95,7 +95,7 @@ Allows editing shopkeepers remotely by targeting them, or by referencing them by
 
 The executing player requires editing rights for the target shopkeeper.
 
-#### `/shopkeeper transfer <newOwner>`
+#### `/shopkeeper transfer [shop] <newOwner>`
 
 Transfers ownership of the targeted shopkeeper to another player. If the shop is currently for hire, this also marks the shop as hired, similar as if the new owner has just hired the shop. However, any previous trading offers are preserved.
 
@@ -129,7 +129,7 @@ Stops offering the targeted player shopkeeper for hire. Look at a shopkeeper or 
 
 The executing player requires editing rights for the target shopkeeper.
 
-#### `/shopkeeper teleport [player] <shop> ['force']`
+#### `/shopkeeper teleport [shop] [player] ['force']`
 
 Teleports a player near the specified shopkeeper.
 
