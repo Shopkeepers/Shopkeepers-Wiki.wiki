@@ -39,7 +39,9 @@ If the villager is killed or gets unloaded while editing, any changes in the edi
 
 Other supported villager editor options are:
 * **Deleting** the villager entity.
-* Opening a copy of the **villager's inventory**. Note that any changes to the opened inventory are not reflected in the villager's inventory currently (i.e. you can view, but not modify the villager inventory with this).
+* Opening a copy of the **villager's inventory**.  
+  Note: Any changes to the opened inventory are not reflected in the villager's inventory currently (i.e. you can view, but not modify the villager inventory with this).  
+  Important: This allows the viewing player to retrieve copies of the villager's inventory items, i.e. this duplicates items! Be sure to only allow admins on your server to edit normal villagers.
 * Changing the villager **profession**. Changing the profession via the editor will keep the current trades. We set the villager's xp to 1 so that it no longer naturally changes or resets its profession.  
 However, if you reset the villager's profession again via the editor, the villager will look for a nearby work block again and pick a new profession with new trades if it finds one, regardless of its current xp.
 * Changing the **villager type** (i.e. the biome specific outfit).
