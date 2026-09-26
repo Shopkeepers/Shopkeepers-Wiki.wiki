@@ -225,6 +225,12 @@ Note: The item's raw Minecraft NBT data can for example be inspected via Minecra
 
 Can be used to debug the performance of handling lots of damage events.
 
+#### `/shopkeeper testKill`
+
+Kills the targeted living entity.
+
+Can be used to simulate other plugins killing shopkeeper mobs directly (bypassing damage events).
+
 #### `/shopkeeper testSpawn [repetitions]`
 
 Measures the time it takes to respawn the active shopkeepers within the current chunk.
