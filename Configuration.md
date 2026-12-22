@@ -436,6 +436,7 @@ enabled-living-shops:
 - EVOKER
 - FOX
 - FROG
+- FROSTBITE
 - GHAST
 - GIANT
 - GLOW_SQUID
